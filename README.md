@@ -1,2 +1,2 @@
-# elite-nepse
+index.html
 Official NEPSE Technical Analysis
