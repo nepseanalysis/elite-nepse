@@ -14,18 +14,18 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           python3 - <<'PY'
-          import urllib.request, urllib.parse, xml.etree.ElementTree as ET, json, pathlib, email.utils
+          import urllib.request, urllib.parse, xml.etree.ElementTree as ET, json, pathlib, email.utils, re
           p=pathlib.Path('data');p.mkdir(exist_ok=True)
           success=0
           for lang,q in [('en','NEPSE OR Nepal stock market when:7d'),('ne','नेप्से OR शेयर बजार when:7d')]:
               try:
-                  url='https://news.google.com/rss/search?'+urllib.parse.urlencode(dict(q=q,hl=lang,gl='NP',ceid='NP:'+lang))
+                  url='https://news.google.com/rss/search?'+urllib.parse.urlencode(dict(q=q+' (site:sharesansar.com OR site:merolagani.com OR site:nepsealpha.com OR site:arthasarokar.com OR site:bizmandu.com OR site:arthapath.com OR site:nepalstock.com.np)',hl=lang,gl='NP',ceid='NP:'+lang))
                   req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})
                   with urllib.request.urlopen(req,timeout=30) as r: root=ET.fromstring(r.read())
                   items=[]
                   for x in root.findall('./channel/item'):
                       title=x.findtext('title'); link=x.findtext('link'); date=x.findtext('pubDate')
-                      if title and link and link.startswith('https://') and date:
+                      if title and link and link.startswith('https://') and date and not re.search(r'\b(nifty|sensex|BSE|NSE|Indian stock market)\b|भारतीय शेयर बजार',title,re.I):
                           items.append(dict(title=title,url=link,date=email.utils.parsedate_to_datetime(date).isoformat(),source=x.findtext('source') or 'Google News'))
                   if not items: raise ValueError('Empty feed')
                   (p/('news-'+lang+'.json')).write_text(json.dumps(items[:40],ensure_ascii=False,indent=2))
