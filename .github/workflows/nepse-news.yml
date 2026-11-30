@@ -16,22 +16,42 @@ jobs:
           python3 - <<'PY'
           import urllib.request, urllib.parse, xml.etree.ElementTree as ET, json, pathlib, email.utils, re
           p=pathlib.Path('data');p.mkdir(exist_ok=True)
+          from datetime import datetime, timezone, timedelta
+          sources={'sharesansar.com':'ShareSansar','merolagani.com':'Mero Lagani','nepsealpha.com':'Nepse Alpha','nepalstock.com.np':'Nepal Stock Exchange','chukul.com':'Chukul'}
+          now=datetime.now(timezone.utc)
           success=0
-          for lang,q in [('en','NEPSE OR Nepal stock market when:7d'),('ne','नेप्से OR शेयर बजार when:7d')]:
-              try:
-                  url='https://news.google.com/rss/search?'+urllib.parse.urlencode(dict(q=q+' (site:sharesansar.com OR site:merolagani.com OR site:nepsealpha.com OR site:arthasarokar.com OR site:bizmandu.com OR site:arthapath.com OR site:nepalstock.com.np)',hl=lang,gl='NP',ceid='NP:'+lang))
-                  req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})
-                  with urllib.request.urlopen(req,timeout=30) as r: root=ET.fromstring(r.read())
-                  items=[]
-                  for x in root.findall('./channel/item'):
-                      title=x.findtext('title'); link=x.findtext('link'); date=x.findtext('pubDate')
-                      if title and link and link.startswith('https://') and date and not re.search(r'\b(nifty|sensex|BSE|NSE|Indian stock market)\b|भारतीय शेयर बजार',title,re.I):
-                          items.append(dict(title=title,url=link,date=email.utils.parsedate_to_datetime(date).isoformat(),source=x.findtext('source') or 'Google News'))
-                  if not items: raise ValueError('Empty feed')
-                  (p/('news-'+lang+'.json')).write_text(json.dumps(items[:40],ensure_ascii=False,indent=2))
-                  success+=1
-              except Exception as e: print(lang,e)
-          if not success: raise SystemExit('Both feeds unavailable')
+          for lang in ('en','ne'):
+              path=p/('news-'+lang+'.json')
+              items={}
+              def add(x):
+                  try:
+                      t=datetime.fromisoformat(x['date'])
+                      title=x['title']
+                      if not now-timedelta(days=7)<=t<=now: return
+                      if x['source'] not in sources.values(): return
+                      if re.search(r'\b(sebi|nifty|sensex|BSE|NSE)\b|भारतीय|सेबी|निफ्टी',title,re.I): return
+                      if bool(re.search(r'[\u0900-\u097f]',title)) != (lang=='ne'): return
+                      items[x['url']]=x
+                  except (ValueError,KeyError,TypeError): pass
+              if path.exists():
+                  for x in json.loads(path.read_text()): add(x)
+              for domain,name in sources.items():
+                  try:
+                      url='https://news.google.com/rss/search?'+urllib.parse.urlencode(dict(q='site:'+domain+' when:7d',hl=lang,gl='NP',ceid='NP:'+lang))
+                      req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})
+                      with urllib.request.urlopen(req,timeout=20) as r: root=ET.fromstring(r.read())
+                      for x in root.findall('./channel/item'):
+                          publisher=x.find('source')
+                          host=urllib.parse.urlparse(publisher.get('url','') if publisher is not None else '').hostname or ''
+                          if host!=domain and not host.endswith('.'+domain): continue
+                          title=x.findtext('title'); link=x.findtext('link'); date=x.findtext('pubDate')
+                          if title and link and link.startswith('https://') and date:
+                              add(dict(title=title,url=link,date=email.utils.parsedate_to_datetime(date).isoformat(),source=name))
+                      print(lang,name,len(items))
+                      success+=1
+                  except Exception as e: print(lang,name,e)
+              path.write_text(json.dumps(sorted(items.values(),key=lambda x:x['date'],reverse=True)[:250],ensure_ascii=False,indent=2))
+          if not success: raise SystemExit('All feeds unavailable')
           PY
       - run: |
           git config user.name 'github-actions[bot]'
