@@ -1,0 +1,28 @@
+name: NEPSE market update
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: nepse-market-update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect official prices
+        env:
+          NEPSE_REQUEST_JSON: ${{ vars.NEPSE_REQUEST_JSON }}
+        run: python3 scripts/update_market.py
+      - name: Save validated data
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/market.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Update official NEPSE prices'
+          git push
