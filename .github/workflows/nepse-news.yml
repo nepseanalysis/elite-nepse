@@ -1,0 +1,44 @@
+name: NEPSE News
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '13,43 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: nepse-news
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import urllib.request, urllib.parse, xml.etree.ElementTree as ET, json, pathlib, email.utils
+          p=pathlib.Path('data');p.mkdir(exist_ok=True)
+          success=0
+          for lang,q in [('en','NEPSE OR Nepal stock market when:7d'),('ne','नेप्से OR शेयर बजार when:7d')]:
+              try:
+                  url='https://news.google.com/rss/search?'+urllib.parse.urlencode(dict(q=q,hl=lang,gl='NP',ceid='NP:'+lang))
+                  req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})
+                  with urllib.request.urlopen(req,timeout=30) as r: root=ET.fromstring(r.read())
+                  items=[]
+                  for x in root.findall('./channel/item'):
+                      title=x.findtext('title'); link=x.findtext('link'); date=x.findtext('pubDate')
+                      if title and link and link.startswith('https://') and date:
+                          items.append(dict(title=title,url=link,date=email.utils.parsedate_to_datetime(date).isoformat(),source=x.findtext('source') or 'Google News'))
+                  if not items: raise ValueError('Empty feed')
+                  (p/('news-'+lang+'.json')).write_text(json.dumps(items[:40],ensure_ascii=False,indent=2))
+                  success+=1
+              except Exception as e: print(lang,e)
+          if not success: raise SystemExit('Both feeds unavailable')
+          PY
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/news-*.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh NEPSE news"
+            git pull --rebase
+            git push
+          fi
