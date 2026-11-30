@@ -1,0 +1,46 @@
+name: NEPSE EOD update
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7,17,27,37,47,57 9-17 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: nepse-eod
+  cancel-in-progress: false
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and validate archive
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, pathlib, re, math
+          p = pathlib.Path('data/latest.json')
+          url = 'https://samirwagle.github.io/Nepse-All-Scraper/docs/api/latest.json'
+          with urllib.request.urlopen(url, timeout=30) as response:
+              raw = json.load(response)
+          assert isinstance(raw, dict)
+          def valid(k,v):
+              try:
+                  return bool(re.fullmatch(r'[A-Z0-9._-]{1,24}',k)) and math.isfinite(float(v['ltp'])) and float(v['ltp'])>0 and bool(re.fullmatch(r'\d{4}-\d{2}-\d{2}',v['date']))
+              except (ValueError,TypeError,KeyError):
+                  return False
+          data = {k:v for k,v in raw.items() if valid(k,v)}
+          assert data, 'No valid prices'
+          if p.exists():
+              old=json.loads(p.read_text())
+              assert max(v['date'] for v in data.values()) >= max(v['date'] for v in old.values()), 'Older data rejected'
+          p.parent.mkdir(exist_ok=True)
+          p.write_text(json.dumps(data,sort_keys=True,separators=(',',':'))+'\n')
+          PY
+      - name: Save changed snapshot
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/latest.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update NEPSE closing prices"
+            git push
+          fi
