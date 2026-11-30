@@ -48,7 +48,7 @@
       <button class="tab px-4 py-3 text-sm font-medium text-slate-400" data-tab="signals">Signals</button>
       <button class="tab px-4 py-3 text-sm font-medium text-slate-400" data-tab="brokers">Brokers</button>
       <button class="tab px-4 py-3 text-sm font-medium text-slate-400" data-tab="portfolio">Portfolio</button>
-      <button class="tab px-4 py-3 text-sm font-medium text-slate-400 whitespace-nowrap" data-tab="wave">Elliott Forecast</button>
+      <button class="tab px-4 py-3 text-sm font-medium text-slate-400 whitespace-nowrap" data-tab="wave">Wave Forecast &amp; Prospects</button>
       <button class="tab px-4 py-3 text-sm font-medium text-slate-400 whitespace-nowrap" data-tab="favourite">Broker Favourite</button>
 <button class="tab px-4 py-3 text-sm text-slate-400 whitespace-nowrap" data-tab="smart">Smart Money Scanner</button>
 <button class="tab px-4 py-3 text-sm whitespace-nowrap" data-tab="corner">Aggressive Buying</button>
@@ -717,6 +717,13 @@ async function runWave(){
  const panel=document.getElementById('nextForecast');panel.replaceChildren();
  const headline=document.createElement('h2');headline.className='text-2xl font-bold '+(f.direction>0?'positive':f.direction<0?'negative':'text-amber-400');headline.textContent=f.direction>0?'↑ UPWARD outlook':f.direction<0?'↓ DOWNWARD outlook':'↔ UNCLEAR outlook';panel.append(headline);
  for(const line of [f.reason,'Latest close: '+money(last)+' • '+rows.at(-1).date,...(f.direction?['Next target zone: '+money(Math.min(...f.targets))+' – '+money(Math.max(...f.targets)),'Invalidation: '+money(f.stop),'Alternative: '+(f.direction>0?'downward':'upward')+' scenario if invalidation is breached; reassess wave count.']:[]),'Conditional swing forecast, not a next-day prediction. No calibrated probability.']){const p=document.createElement('p');p.className='mt-2 text-sm';p.textContent=line;panel.append(p);}
+ const avg=n=>rows.length>=n?rows.slice(-n).reduce((s,r)=>s+r.p,0)/n:null;
+ const m20=avg(20),m50=avg(50);
+ const prospectLines=['20-session SMA: '+money(m20)+' • close '+(last>=m20?'above':'below'),m50===null?'50-session SMA: insufficient history':'50-session SMA: '+money(m50)+' • close '+(last>=m50?'above':'below')];
+ if(f.direction){const risk=Math.abs(last-f.stop);for(const [i,t] of f.targets.entries()){const change=(t/last-1)*100;prospectLines.push('Target '+(i+1)+': '+money(t)+' • price change '+(change>=0?'+':'')+change.toFixed(2)+'% • directional reward/risk '+(risk>0?(Math.abs(t-last)/risk).toFixed(2)+':1':'unavailable'));}prospectLines.push('Invalidation distance: '+(risk/last*100).toFixed(2)+'%');prospectLines.push('Trend context: '+(m50===null?'limited history':(f.direction>0?last>m20&&last>m50:last<m20&&last<m50)?'moving averages agree with wave direction':'moving averages do not fully agree'));}
+ else prospectLines.push('No valid directional target; wait for a clearer swing.');
+ prospectLines.push('Scenario only; excludes costs and corporate-action adjustments. No probability or target date implied.');
+ card('Wave prospects & risk assessment',prospectLines);
  if(count){datasets.push({label:'Candidate waves 0–5',data:rows.map((r,i)=>count.includes(i)?r.p:null),spanGaps:true,borderColor:'#22c55e',pointRadius:5,borderWidth:3});card('Confirmed impulse candidate',count.map((i,n)=>'Wave '+n+': '+rows[i].date+' — '+money(rows[i].p)));}
  if(f.direction){labels.push('Next swing target 1','Next swing target 2');datasets.push({label:'Projected '+(f.direction>0?'upward':'downward')+' path',data:[...Array(rows.length-1).fill(null),last,...f.targets],borderColor:f.direction>0?'#22c55e':'#ef4444',borderDash:[7,4],pointRadius:5,borderWidth:3});card('Fibonacci target levels',f.targets.map((x,i)=>'Target '+(i+1)+': '+money(x)));}
  if(typeof Chart==='undefined')throw Error('Chart library unavailable. Numeric results may still be visible.');
