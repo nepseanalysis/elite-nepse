@@ -34,7 +34,17 @@ def main():
         entries[day]=row
     limit=int(os.environ.get('V12_SESSIONS','3'))
     if limit not in (3,5,10,20,60,120,250): raise ValueError('Unsupported session limit')
+    previous=pathlib.Path("research/generated/broker_audit.json")
+    if previous.exists():
+        prior=json.loads(previous.read_text())
+        prior_dates=prior.get("archive_dates",[])
+        if not isinstance(prior_dates,list): raise ValueError("Invalid previous audit")
+        if len(prior_dates)>limit:
+            limit=len(prior_dates)
+        if len(entries)<len(prior_dates): raise ValueError("Archive coverage regressed")
     dates=sorted(entries)[-limit:]
+    if previous.exists() and prior_dates and dates[-1]<max(prior_dates):
+        raise ValueError("Archive latest date regressed")
     if len(dates)<3: raise ValueError("Insufficient archive sessions")
     cache=pathlib.Path("research/generated/daily")
     cache.mkdir(parents=True,exist_ok=True)
