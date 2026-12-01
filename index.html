@@ -559,11 +559,13 @@ main button{min-height:40px}
         document.getElementById('portfolioTable').innerHTML = '<p class="text-slate-500 text-sm">No holdings yet.</p>';
         return;
       }
-      let totalCost = 0, totalValue = 0;
+      let totalCost = 0, totalValue = 0, missing = 0;
       const rows = portfolio.map(p => {
         const d = marketData[p.symbol];
-        const ltp = d ? parseFloat(d.ltp) : 0;
-        const value = ltp * p.qty;
+        const ltp = d ? Number(d.ltp) : NaN;
+        const priced = Number.isFinite(ltp) && ltp > 0;
+        if (!priced) missing++;
+        const value = priced ? ltp * p.qty : 0;
         const cost = p.cost * p.qty;
         const pnl = value - cost;
         const pnlPct = cost ? (pnl / cost * 100) : 0;
@@ -574,9 +576,9 @@ main button{min-height:40px}
             <td class="py-2 font-medium cursor-pointer hover:text-emerald-400" onclick="quickDetail('${p.symbol}')">${p.symbol}</td>
             <td class="py-2 text-right">${p.qty}</td>
             <td class="py-2 text-right">${p.cost.toFixed(1)}</td>
-            <td class="py-2 text-right">${ltp ? ltp.toFixed(1) : '—'}</td>
-            <td class="py-2 text-right ${pnl >= 0 ? 'positive' : 'negative'}">${pnl ? (pnl >= 0 ? '+' : '') + pnl.toFixed(0) : '—'}</td>
-            <td class="py-2 text-right ${pnlPct >= 0 ? 'positive' : 'negative'}">${pnl ? pnlPct.toFixed(1) + '%' : '—'}</td>
+            <td class="py-2 text-right">${priced ? ltp.toFixed(1) : 'Price unavailable'}</td>
+            <td class="py-2 text-right ${pnl >= 0 ? 'positive' : 'negative'}">${priced ? (pnl >= 0 ? '+' : '') + pnl.toFixed(0) : '—'}</td>
+            <td class="py-2 text-right ${pnlPct >= 0 ? 'positive' : 'negative'}">${priced ? pnlPct.toFixed(1) + '%' : '—'}</td>
             <td class="py-2 text-right"><button onclick="removeFromPortfolio('${p.symbol}')" class="text-xs text-red-400">Remove</button></td>
           </tr>`;
       }).join('');
@@ -591,8 +593,8 @@ main button{min-height:40px}
           <tfoot>
             <tr class="border-t border-slate-700 font-medium">
               <td class="py-2" colspan="4">Total</td>
-              <td class="py-2 text-right ${totalPnl >= 0 ? 'positive' : 'negative'}">${totalPnl.toFixed(0)}</td>
-              <td class="py-2 text-right ${totalPnl >= 0 ? 'positive' : 'negative'}">${totalCost ? ((totalPnl/totalCost)*100).toFixed(1) : 0}%</td>
+              <td class="py-2 text-right ${totalPnl >= 0 ? 'positive' : 'negative'}">${missing ? 'Unavailable' : totalPnl.toFixed(0)}</td>
+              <td class="py-2 text-right ${totalPnl >= 0 ? 'positive' : 'negative'}">${missing ? '—' : (totalCost ? ((totalPnl/totalCost)*100).toFixed(1) : '0') + '%'}</td>
               <td></td>
             </tr>
           </tfoot>
