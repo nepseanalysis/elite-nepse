@@ -257,7 +257,12 @@
           fetch(STATUS_URL,{cache:"no-store",signal:AbortSignal.timeout(15000)})
         ]);
         if(!dataRes.ok || !statusRes.ok) throw Error("Market source unavailable");
-        marketData = await dataRes.json();
+        const incoming = await dataRes.json();
+        if(!incoming || Array.isArray(incoming) || typeof incoming!=='object') throw Error('Invalid market snapshot');
+        const validRows=Object.entries(incoming).filter(([symbol,d])=>{if(!d||!(/^[A-Z0-9_-]{1,24}$/).test(symbol)||!/^\d{4}-\d{2}-\d{2}$/.test(d.date))return false;const [o,h,l,c,q]=['open','high','low','ltp','qty'].map(k=>d[k]==null||String(d[k]).trim()===''?NaN:Number(d[k]));return [o,h,l,c,q].every(Number.isFinite)&&l>0&&l<=Math.min(o,c)&&h>=Math.max(o,c)&&q>=0});
+        if(!validRows.length)throw Error('No valid price rows');
+        marketData=Object.fromEntries(validRows);
+        window.v12SnapshotAudit={accepted:validRows.length,rejected:Object.keys(incoming).length-validRows.length,checkedAt:new Date().toISOString(),verified:false};
         const status = await statusRes.json();
         processMarket(status);
         await loadFloorsheetIndex();
@@ -775,9 +780,10 @@ async function eodCheck(force=false){
  const trading=['Sun','Mon','Tue','Wed','Thu'].includes(parts.weekday)&&+parts.hour>=11&&+parts.hour<15;
  if(!force&&Date.now()-lastPoll<900000)return;
  eodBusy=true;lastPoll=Date.now();const el=document.getElementById('eodStatus');
- try{const ok=await refreshData();const date=parts.year+'-'+parts.month+'-'+parts.day;const newest=sortedStocks.map(x=>String(x.date||'')).sort().pop()||'unknown';
+ try{const ok=await refreshData();const date=parts.year+'-'+parts.month+'-'+parts.day;const newest=sortedStocks.map(x=>String(x.date||'')).sort().pop()||'unknown';const counts={};for(const x of sortedStocks)counts[x.date]=(counts[x.date]||0)+1;const dominant=Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0]||'unknown';const floor=floorsheetIndex.map(x=>x.date).sort().pop()||'unknown';
  el.textContent='Checked '+new Date().toLocaleString()+' • archive session '+newest+' • '+(!ok?'OFFLINE / previous data may be stale':newest!==date?'Historical / delayed archive':'Current-date archive; live status unverified');
- if(ok){generateSignals();const signature=JSON.stringify(floorsheetIndex);if(force||(signature!==lastArchive&&Date.now()-lastScan>=300000)){lastScan=Date.now();lastArchive=signature;for(const [id,fn,filesId] of [['smRun',smScan,'smFiles'],['coRun',coScan,'coFiles'],['favRun',favAnalyze,'favFiles']]){if(!document.getElementById(id).disabled&&!document.getElementById(filesId).files.length)await fn();}}}
+ el.textContent+=' • dominant price date '+dominant+' • floorsheet '+floor+' • rejected rows '+(window.v12SnapshotAudit?.rejected??'unknown')+' • V12 signals unverified';
+ if(ok){const signature=JSON.stringify(floorsheetIndex);if(dominant===floor&&floor!=='unknown'&&(force||(signature!==lastArchive&&Date.now()-lastScan>=300000))){lastScan=Date.now();lastArchive=signature;for(const [id,fn,filesId] of [['smRun',smScan,'smFiles'],['coRun',coScan,'coFiles'],['favRun',favAnalyze,'favFiles']]){if(!document.getElementById(id).disabled&&!document.getElementById(filesId).files.length)await fn();}}}
  }catch(e){el.textContent='Update failed: '+e.message;}finally{eodBusy=false;}
 }
 document.getElementById('eodRun').onclick=()=>{eodCheck(true);updateNews()};setInterval(()=>eodCheck(),60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){eodCheck(true);updateNews();}});eodCheck(true);
