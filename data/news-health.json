@@ -1,0 +1,223 @@
+{
+  "checked_at": "2026-12-01T12:53:09.806759+00:00",
+  "languages": {
+    "en": {
+      "count": 471,
+      "publishers": {
+        "ShareSansar": {
+          "status": "reachable",
+          "new_unique": 92
+        },
+        "Mero Lagani": {
+          "status": "reachable",
+          "new_unique": 9
+        },
+        "Nepse Alpha": {
+          "status": "reachable",
+          "new_unique": 2
+        },
+        "Nepal Stock Exchange": {
+          "status": "reachable",
+          "new_unique": 1
+        },
+        "Chukul": {
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
+        },
+        "Bizshala": {
+          "status": "reachable",
+          "new_unique": 0
+        },
+        "Share Hub": {
+          "status": "reachable",
+          "new_unique": 15
+        },
+        "Bizmandu": {
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
+        },
+        "Artha Sarokar": {
+          "status": "reachable",
+          "new_unique": 5
+        },
+        "Arthapath": {
+          "status": "reachable",
+          "new_unique": 0
+        },
+        "Clickmandu": {
+          "status": "reachable",
+          "new_unique": 1
+        },
+        "Financial Notices": {
+          "status": "reachable",
+          "new_unique": 13
+        },
+        "Bizpati": {
+          "status": "reachable",
+          "new_unique": 0
+        },
+        "Bikash News": {
+          "status": "reachable",
+          "new_unique": 0
+        },
+        "Arthasansar": {
+          "status": "reachable",
+          "new_unique": 0
+        },
+        "Aarthik Abhiyan": {
+          "status": "reachable",
+          "new_unique": 0
+        },
+        "Banking Khabar": {
+          "status": "reachable",
+          "new_unique": 2
+        },
+        "Aarthik News": {
+          "status": "reachable",
+          "new_unique": 0
+        },
+        "Corporate Nepal": {
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
+        },
+        "Corporate Khabar": {
+          "status": "reachable",
+          "new_unique": 2
+        },
+        "Insurance Khabar": {
+          "status": "reachable",
+          "new_unique": 9
+        },
+        "Onlinekhabar": {
+          "status": "reachable",
+          "new_unique": 3
+        },
+        "Kantipur": {
+          "status": "reachable",
+          "new_unique": 10
+        },
+        "Kathmandu Post": {
+          "status": "reachable",
+          "new_unique": 6
+        },
+        "Nepal Rastra Bank": {
+          "status": "reachable",
+          "new_unique": 5
+        },
+        "SEBON": {
+          "status": "reachable",
+          "new_unique": 103
+        }
+      }
+    },
+    "ne": {
+      "count": 5,
+      "publishers": {
+        "ShareSansar": {
+          "status": "reachable",
+          "new_unique": 0
+        },
+        "Mero Lagani": {
+          "status": "reachable",
+          "new_unique": 0
+        },
+        "Nepse Alpha": {
+          "status": "reachable",
+          "new_unique": 0
+        },
+        "Nepal Stock Exchange": {
+          "status": "reachable",
+          "new_unique": 0
+        },
+        "Chukul": {
+          "status": "reachable",
+          "new_unique": 0
+        },
+        "Bizshala": {
+          "status": "reachable",
+          "new_unique": 0
+        },
+        "Share Hub": {
+          "status": "reachable",
+          "new_unique": 0
+        },
+        "Bizmandu": {
+          "status": "reachable",
+          "new_unique": 0
+        },
+        "Artha Sarokar": {
+          "status": "reachable",
+          "new_unique": 0
+        },
+        "Arthapath": {
+          "status": "reachable",
+          "new_unique": 0
+        },
+        "Clickmandu": {
+          "status": "reachable",
+          "new_unique": 0
+        },
+        "Financial Notices": {
+          "status": "reachable",
+          "new_unique": 4
+        },
+        "Bizpati": {
+          "status": "reachable",
+          "new_unique": 0
+        },
+        "Bikash News": {
+          "status": "reachable",
+          "new_unique": 0
+        },
+        "Arthasansar": {
+          "status": "reachable",
+          "new_unique": 0
+        },
+        "Aarthik Abhiyan": {
+          "status": "reachable",
+          "new_unique": 0
+        },
+        "Banking Khabar": {
+          "status": "reachable",
+          "new_unique": 0
+        },
+        "Aarthik News": {
+          "status": "reachable",
+          "new_unique": 0
+        },
+        "Corporate Nepal": {
+          "status": "reachable",
+          "new_unique": 0
+        },
+        "Corporate Khabar": {
+          "status": "reachable",
+          "new_unique": 0
+        },
+        "Insurance Khabar": {
+          "status": "reachable",
+          "new_unique": 0
+        },
+        "Onlinekhabar": {
+          "status": "reachable",
+          "new_unique": 0
+        },
+        "Kantipur": {
+          "status": "reachable",
+          "new_unique": 0
+        },
+        "Kathmandu Post": {
+          "status": "reachable",
+          "new_unique": 0
+        },
+        "Nepal Rastra Bank": {
+          "status": "reachable",
+          "new_unique": 0
+        },
+        "SEBON": {
+          "status": "reachable",
+          "new_unique": 0
+        }
+      }
+    }
+  }
+}
