@@ -1,0 +1,27 @@
+name: V12 broker archive pilot
+on:
+  push:
+    branches: [v12-pro-development]
+    paths:
+      - 'scripts/v12_fetch_broker_summary.py'
+      - 'scripts/v12_broker_flow.py'
+      - '.github/workflows/v12-broker-pilot.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  summarize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/v12_fetch_broker_summary.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v12-broker-summary-unverified
+          path: research/generated/broker_summary.json
+          if-no-files-found: error
+          retention-days: 7
