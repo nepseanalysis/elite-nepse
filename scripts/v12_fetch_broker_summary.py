@@ -1,5 +1,5 @@
 """Download bounded archive files and produce unverified broker summaries."""
-import datetime,json,tempfile,pathlib,urllib.request
+import datetime,json,tempfile,pathlib,urllib.request,os
 from v12_broker_flow import analyze
 ROOT="https://raw.githubusercontent.com/SamirWagle/Nepse-All-Scraper/main/"
 INDEX=ROOT+"docs/api/floorsheet/index.json"
@@ -17,8 +17,10 @@ def main():
         day=row["date"]
         if datetime.date.fromisoformat(day).isoformat()!=day or day in entries: raise ValueError("Invalid or duplicate date")
         entries[day]=row
-    dates=sorted(entries)[-3:]
-    if len(dates)!=3: raise ValueError("Insufficient archive sessions")
+    limit=int(os.environ.get('V12_SESSIONS','3'))
+    if limit not in (3,5,10,20,60,120,250): raise ValueError('Unsupported session limit')
+    dates=sorted(entries)[-limit:]
+    if len(dates)<3: raise ValueError("Insufficient archive sessions")
     with tempfile.TemporaryDirectory() as tmp:
         files=[]
         for day in dates:
@@ -33,6 +35,9 @@ def main():
         report=analyze(files)
     report["source"]=INDEX
     report["archive_dates"]=dates
+    report["requested_sessions"]=limit
+    report["available_archive_sessions"]=len(entries)
+    report["missing_windows"]=[n for n in (1,3,5,10,20,60,120,250) if n>len(dates)]
     report["generated_at"]=datetime.datetime.now(datetime.timezone.utc).isoformat()
     report["verified"]=False
     dest=pathlib.Path("research/generated/broker_summary.json")
