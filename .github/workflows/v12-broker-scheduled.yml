@@ -22,7 +22,7 @@ jobs:
       - run: python -m unittest discover -s scripts -p test_broker_aggregation.py
       - run: python scripts/v12_fetch_broker_summary.py
         env:
-          V12_SESSIONS: '20'
+          V12_SESSIONS: '60'
       - uses: actions/upload-artifact@v4
         with:
           name: v12-broker-summary-unverified
