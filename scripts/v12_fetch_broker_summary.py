@@ -78,5 +78,24 @@ def main():
         if not balances or any(q!=0 or v!=0 for q,v in balances.values()): raise ValueError("Unbalanced broker flows")
         audit["windows"][n]={"dates":w["dates"],"symbols":len(balances),"broker_rows":len(w["flows"]),"balanced":True}
     (dest.parent/"broker_audit.json").write_text(json.dumps(audit,indent=2))
+    # Publish stock-specific bundles so mobile clients need not download the full report.
+    shards=dest.parent/"stocks"
+    shards.mkdir(exist_ok=True)
+    by_symbol=defaultdict(dict)
+    for n,w in report["windows"].items():
+        grouped=defaultdict(list)
+        for x in w["flows"]:
+            grouped[x["symbol"]].append(x)
+        for symbol,flows in grouped.items():
+            if not __import__("re").fullmatch(r"[A-Z0-9_-]{1,24}",symbol): raise ValueError("Invalid shard symbol")
+            by_symbol[symbol][n]={"dates":w["dates"],"flows":flows}
+    for symbol,windows in by_symbol.items():
+        # Empty windows are valid for stocks with no transactions in that period.
+        for n,w in report["windows"].items():
+            windows.setdefault(n,{"dates":w["dates"],"flows":[]})
+        (shards/(symbol+".json")).write_text(json.dumps({"verified":False,"generated_at":report["generated_at"],"windows":windows},separators=(",",":"),allow_nan=False))
+    for old in shards.glob("*.json"):
+        if old.stem not in by_symbol: old.unlink()
+
 
 if __name__=="__main__": main()
