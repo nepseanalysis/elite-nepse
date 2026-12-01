@@ -1,0 +1,31 @@
+{
+  "verified": false,
+  "archive_dates": [
+    "2026-11-26",
+    "2026-11-27",
+    "2026-12-01"
+  ],
+  "generated_at": "2026-12-01T17:37:56.097505+00:00",
+  "summary_bytes": 4011211,
+  "summary_sha256": "ebf864ce25a03fabf1441297b6f5d7f934cc586008dd98e2b22cc3209d85623b",
+  "windows": {
+    "1": {
+      "dates": [
+        "2026-12-01"
+      ],
+      "symbols": 356,
+      "broker_rows": 11763,
+      "balanced": true
+    },
+    "3": {
+      "dates": [
+        "2026-11-26",
+        "2026-11-27",
+        "2026-12-01"
+      ],
+      "symbols": 374,
+      "broker_rows": 17325,
+      "balanced": true
+    }
+  }
+}
