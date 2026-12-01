@@ -37,4 +37,12 @@ class Tests(unittest.TestCase):
         rows=[{"date":str(date(2025,1,1)+timedelta(days=i)),"ltp":100+i/10,"qty":100} for i in range(21)]
         flows={"dates":[r["date"] for r in rows[-3:]],"flows":[{"symbol":"TEST","broker":"1","buy_qty":100,"sell_qty":0,"net_qty":100,"net_buy_days":4,"net_sell_days":0},{"symbol":"TEST","broker":"2","buy_qty":0,"sell_qty":100,"net_qty":-100,"net_buy_days":0,"net_sell_days":2}]}
         self.assertEqual(screen(rows,flows,verified=True)["reason"],"Invalid or mismatched input")
+    def test_broker_strategy_gate(self):
+        from v12_broker_strategy import evaluate
+        r=evaluate({"TEST":[]},{"verified":True,"windows":{"3":{"dates":["2026-01-01","2026-01-02","2026-01-03"],"flows":[{"symbol":"TEST"}]}}})
+        self.assertFalse(r["verified"])
+        self.assertEqual(r["results"][0]["status"],"NO TRADE")
+    def test_broker_strategy_missing_coverage(self):
+        from v12_broker_strategy import evaluate
+        self.assertEqual(evaluate({"TEST":[]},{})["results"][0]["reason"],"Missing three-session broker coverage")
 if __name__=="__main__": unittest.main()
