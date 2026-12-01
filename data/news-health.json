@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-01T17:27:51.753410+00:00",
+  "checked_at": "2026-12-01T19:30:05.039734+00:00",
   "languages": {
     "en": {
-      "count": 538,
+      "count": 602,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
-          "new_unique": 6
+          "new_unique": 4
         },
         "Mero Lagani": {
           "status": "reachable",
@@ -22,7 +22,7 @@
         },
         "Chukul": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 2
         },
         "Bizshala": {
           "status": "reachable",
@@ -30,7 +30,7 @@
         },
         "Share Hub": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 56
         },
         "Bizmandu": {
           "status": "reachable",
@@ -38,7 +38,7 @@
         },
         "Artha Sarokar": {
           "status": "reachable",
-          "new_unique": 3
+          "new_unique": 1
         },
         "Arthapath": {
           "status": "reachable",
@@ -50,7 +50,7 @@
         },
         "Financial Notices": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 1
         },
         "Bizpati": {
           "status": "reachable",
@@ -90,15 +90,15 @@
         },
         "Onlinekhabar": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Kantipur": {
           "status": "reachable",
-          "new_unique": 4
+          "new_unique": 0
         },
         "Kathmandu Post": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Nepal Rastra Bank": {
           "status": "reachable",
@@ -106,7 +106,7 @@
         },
         "SEBON": {
           "status": "reachable",
-          "new_unique": 7
+          "new_unique": 0
         }
       }
     },
