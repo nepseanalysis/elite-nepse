@@ -1,0 +1,36 @@
+name: V12 scheduled broker synchronization
+on:
+  schedule:
+    - cron: '30 10,12 * * 0-4'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: v12-broker-publish
+  cancel-in-progress: false
+jobs:
+  summarize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v12-pro-development
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s scripts -p test_broker_aggregation.py
+      - run: python scripts/v12_fetch_broker_summary.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v12-broker-summary-unverified
+          path: research/generated/broker_summary.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Publish successful summary to development branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/generated/broker_summary.json research/generated/broker_audit.json research/generated/daily
+          git diff --cached --quiet || git commit -m "Update unverified broker summary"
+          git push origin HEAD:v12-pro-development
