@@ -21,6 +21,12 @@ jobs:
           sources.update({"bizmandu.com":"Bizmandu","arthasarokar.com":"Artha Sarokar","arthapath.com":"Arthapath","clickmandu.com":"Clickmandu","financialnotices.com":"Financial Notices","bizpati.com":"Bizpati","bikashnews.com":"Bikash News","arthasansar.com":"Arthasansar","abhiyandaily.com":"Aarthik Abhiyan","bankingkhabar.com":"Banking Khabar","aarthiknews.com":"Aarthik News","corporatenepal.com":"Corporate Nepal","corporatekhabar.com":"Corporate Khabar","insurancekhabar.com":"Insurance Khabar","onlinekhabar.com":"Onlinekhabar","ekantipur.com":"Kantipur","kathmandupost.com":"Kathmandu Post","nrb.org.np":"Nepal Rastra Bank","sebon.gov.np":"SEBON"})
           now=datetime.now(timezone.utc)
           success=0
+          # Rotate historical monthly queries daily; recent feeds still refresh every run.
+          month_offset=(now.date().toordinal()%12)
+          end=now.replace(day=1)
+          for _ in range(month_offset): end=(end-timedelta(days=1)).replace(day=1)
+          start=(end-timedelta(days=1)).replace(day=1)
+          history_query=' after:'+start.date().isoformat()+' before:'+end.date().isoformat()
           report={'checked_at':now.isoformat(),'languages':{}}
           for lang in ('en','ne'):
               path=p/('news-'+lang+'.json')
@@ -30,35 +36,36 @@ jobs:
                   try:
                       t=datetime.fromisoformat(x['date'])
                       title=x['title']
-                      if not now-timedelta(days=7)<=t<=now: return
+                      if not now-timedelta(days=365)<=t<=now: return
                       if x['source'] not in sources.values(): return
                       if x['source'] not in ('ShareSansar','Mero Lagani','Nepse Alpha','Nepal Stock Exchange','Chukul') and not re.search(r'NEPSE|SEBON|NRB|stock|share|dividend|IPO|FPO|bank|market|finance|नेप्से|सेयर|शेयर|लाभांश|बैंक|कारोबार|आईपीओ|अर्थतन्त्र|बीमा|ब्रोकर|धितोपत्र|राष्ट्र बैंक|मौद्रिक|जलविद्युत|नाफा',title,re.I): return
                       if re.search(r'\b(sebi|nifty|sensex|BSE|NSE)\b|भारतीय|सेबी|निफ्टी',title,re.I): return
                       if bool(re.search(r'[\u0900-\u097f]',title)) != (lang=='ne'): return
-                      items[re.sub(r'\W+','',title.casefold())]=x
+                      items[' '.join(title.casefold().split())]=x
                   except (ValueError,KeyError,TypeError): pass
               if path.exists():
                   for x in json.loads(path.read_text()): add(x)
               for domain,name in sources.items():
                   before=len(items)
                   try:
-                      url='https://news.google.com/rss/search?'+urllib.parse.urlencode(dict(q='site:'+domain+' when:7d'+(' (नेप्से OR शेयर OR सेयर OR बैंक OR लाभांश OR कारोबार OR अर्थ)' if lang=='ne' else ''),hl=lang,gl='NP',ceid='NP:'+lang))
-                      req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})
-                      with urllib.request.urlopen(req,timeout=20) as r: root=ET.fromstring(r.read())
-                      for x in root.findall('./channel/item'):
-                          publisher=x.find('source')
-                          host=urllib.parse.urlparse(publisher.get('url','') if publisher is not None else '').hostname or ''
-                          if host!=domain and not host.endswith('.'+domain): continue
-                          title=x.findtext('title'); link=x.findtext('link'); date=x.findtext('pubDate')
-                          if title and link and link.startswith('https://') and date:
-                              add(dict(title=title,url=link,date=email.utils.parsedate_to_datetime(date).isoformat(),source=name))
+                      for window in (' when:7d',history_query):
+                          url='https://news.google.com/rss/search?'+urllib.parse.urlencode(dict(q='site:'+domain+window+(' (नेप्से OR शेयर OR सेयर OR बैंक OR लाभांश OR कारोबार OR अर्थ)' if lang=='ne' else ''),hl=lang,gl='NP',ceid='NP:'+lang))
+                          req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})
+                          with urllib.request.urlopen(req,timeout=20) as r: root=ET.fromstring(r.read())
+                          for x in root.findall('./channel/item'):
+                              publisher=x.find('source')
+                              host=urllib.parse.urlparse(publisher.get('url','') if publisher is not None else '').hostname or ''
+                              if host!=domain and not host.endswith('.'+domain): continue
+                              title=x.findtext('title'); link=x.findtext('link'); date=x.findtext('pubDate')
+                              if title and link and link.startswith('https://') and date:
+                                  add(dict(title=title,url=link,date=email.utils.parsedate_to_datetime(date).isoformat(),source=name))
                       print(lang,name,len(items))
                       success+=1
                       checks[name]={'status':'reachable','new_unique':len(items)-before}
                   except Exception as e:
                       checks[name]={'status':'error','message':str(e)[:160]}
                       print(lang,name,e)
-              path.write_text(json.dumps(sorted(items.values(),key=lambda x:x['date'],reverse=True)[:500],ensure_ascii=False,indent=2))
+              path.write_text(json.dumps(sorted(items.values(),key=lambda x:x['date'],reverse=True),ensure_ascii=False,indent=2))
               report['languages'][lang]={'count':len(items),'publishers':checks}
           (p/'news-health.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
           if not success: raise SystemExit('All feeds unavailable')
