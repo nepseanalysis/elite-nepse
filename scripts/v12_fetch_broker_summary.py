@@ -98,7 +98,7 @@ def main():
         for x in w["flows"]:
             grouped[x["symbol"]].append(x)
         for symbol,flows in grouped.items():
-            if not __import__("re").fullmatch(r"[A-Z0-9_-]{1,24}",symbol):
+            if not __import__("re").fullmatch(r"[A-Z0-9_-]{1,24}(?:/[A-Z0-9_-]{1,24})?",symbol):
                 unsupported_symbols.add(symbol)
                 continue
             by_symbol[symbol][n]={"dates":w["dates"],"flows":flows}
@@ -106,12 +106,12 @@ def main():
         # Empty windows are valid for stocks with no transactions in that period.
         for n,w in report["windows"].items():
             windows.setdefault(n,{"dates":w["dates"],"flows":[]})
-        (shards/(symbol+".json")).write_text(json.dumps({"verified":False,"generated_at":report["generated_at"],"windows":windows},separators=(",",":"),allow_nan=False))
+        (shards/(symbol.replace("/","~")+".json")).write_text(json.dumps({"verified":False,"generated_at":report["generated_at"],"windows":windows},separators=(",",":"),allow_nan=False))
     audit["stock_bundles"]={"published":len(by_symbol),"unsupported_symbols":sorted(unsupported_symbols)}
     (dest.parent/"broker_audit.json").write_text(json.dumps(audit,indent=2))
     print("Stock bundles:",len(by_symbol),"Unsupported symbols:",repr(sorted(unsupported_symbols)))
     for old in shards.glob("*.json"):
-        if old.stem not in by_symbol: old.unlink()
+        if old.stem.replace("~","/") not in by_symbol: old.unlink()
 
 
 if __name__=="__main__": main()
