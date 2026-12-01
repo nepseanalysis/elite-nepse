@@ -31,4 +31,10 @@ class Tests(unittest.TestCase):
         self.assertEqual(classify([{"date":"invalid","ltp":100}]*60)["regime"],"UNKNOWN")
     def test_duplicate_regime_dates(self):
         self.assertEqual(classify([{"date":"2025-01-01","ltp":100}]*60)["regime"],"UNKNOWN")
+    def test_scanner_malformed_dates(self):
+        self.assertEqual(screen([{"ltp":100}]*21,{},verified=True)["status"],"NO TRADE")
+    def test_scanner_broker_days(self):
+        rows=[{"date":str(date(2025,1,1)+timedelta(days=i)),"ltp":100+i/10,"qty":100} for i in range(21)]
+        flows={"dates":[r["date"] for r in rows[-3:]],"flows":[{"symbol":"TEST","broker":"1","buy_qty":100,"sell_qty":0,"net_qty":100,"net_buy_days":4,"net_sell_days":0},{"symbol":"TEST","broker":"2","buy_qty":0,"sell_qty":100,"net_qty":-100,"net_buy_days":0,"net_sell_days":2}]}
+        self.assertEqual(screen(rows,flows,verified=True)["reason"],"Invalid or mismatched input")
 if __name__=="__main__": unittest.main()
