@@ -63,7 +63,12 @@ def main():
                 if len(data)!=row["size_bytes"]: raise ValueError("Archive size mismatch")
                 path=pathlib.Path(tmp)/(day+".csv")
                 path.write_bytes(data)
-                item={"schema":1,"size":len(data),"sha256":hashlib.sha256(data).hexdigest(),"flows":analyze([(day,path)])["windows"][1]["flows"]}
+                print("Validating floorsheet:",day,flush=True)
+                try:
+                    flows=analyze([(day,path)])["windows"][1]["flows"]
+                except ValueError as exc:
+                    raise ValueError(f"Floorsheet {day}: {exc}") from exc
+                item={"schema":1,"size":len(data),"sha256":hashlib.sha256(data).hexdigest(),"flows":flows}
                 saved.write_text(json.dumps(item,separators=(",",":"),allow_nan=False))
             if item["sha256"] in hashes: raise ValueError("Repeated file content")
             hashes.add(item["sha256"])
