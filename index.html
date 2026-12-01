@@ -65,7 +65,7 @@ main button{min-height:40px}
   </header>
 
   <!-- Navigation Tabs -->
-  <nav class="border-b border-slate-800 bg-slate-950">
+  <div class="max-w-7xl mx-auto px-4 py-2"><label for="v12Language">Language / भाषा </label><select id="v12Language" class="bg-slate-800 p-2 rounded"><option value="en">English</option><option value="ne">नेपाली</option></select></div><nav class="border-b border-slate-800 bg-slate-950">
     <div class="max-w-7xl mx-auto px-4 flex gap-1 overflow-x-auto scroll-thin">
       <button class="tab tab-active px-4 py-3 text-sm font-medium" data-tab="market">Market</button>
       <button class="tab px-4 py-3 text-sm font-medium text-slate-400" data-tab="detail">NEPSE Chart</button>
@@ -877,5 +877,7 @@ $('v12BrokerFile').addEventListener('change',async e=>{manual=true;report=null;b
 async function refresh(){if(manual||busy)return;busy=true;try{const res=await fetch('research/generated/broker_summary.json',{cache:'no-store',signal:AbortSignal.timeout(15000)});if(!res.ok)throw Error('HTTP '+res.status);const blob=await res.blob();if(blob.size>15000000)throw Error('Oversized summary');const j=JSON.parse(await blob.text());validate(j);if(!manual){report=j;render()}}catch(e){if(!manual){if(report)render();status.textContent+=(report?' | Refresh failed; showing previous archive':' | Online summary unavailable');}}finally{busy=false}}
 refresh();setInterval(refresh,900000);
 })();
+</script><script>
+(()=>{const select=document.getElementById('v12Language'),tabs=[...document.querySelectorAll('nav .tab[data-tab]')],ne={"market":"बजार","detail":"नेप्से चार्ट","signals":"संकेतहरू","brokers":"दलालहरू","portfolio":"पोर्टफोलियो","wave":"इलियट पूर्वानुमान","favourite":"दलालको रोजाइ","smart":"स्मार्ट मनी स्क्यानर","corner":"आक्रामक खरिद","tools":"विश्लेषण उपकरण","news":"समाचार तथा तथ्याङ्क","fundamental":"आधारभूत विश्लेषण","performance":"सेयर प्रदर्शन","evidence":"सेयरका आधारहरू"},en=Object.fromEntries(tabs.map(t=>[t.dataset.tab,t.textContent]));const headings=[...document.querySelectorAll('main section.tab-content')].map(section=>({key:section.id.slice(4),el:section.querySelector('h2')})).filter(x=>x.el&&ne[x.key]).map(x=>({...x,original:x.el.textContent}));function apply(lang){lang=lang==='ne'?'ne':'en';select.value=lang;document.documentElement.lang=lang;for(const t of tabs)t.textContent=(lang==='ne'?ne:en)[t.dataset.tab];for(const o of document.querySelectorAll('#v12NavSelect option'))if(en[o.value])o.textContent=(lang==='ne'?ne:en)[o.value];for(const h of headings)h.el.textContent=lang==='ne'?ne[h.key]:h.original;try{localStorage.setItem('v12Language',lang)}catch{}}let saved='en';try{saved=localStorage.getItem('v12Language')||'en'}catch{}select.addEventListener('change',()=>apply(select.value));apply(saved);})();
 </script></body>
 </html>
