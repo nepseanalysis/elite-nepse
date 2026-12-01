@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Elite NEPSE V10.0 — Free Market Alerts & Broker Holding</title>
+  <title>Elite NEPSE V11.5 — Free Market Alerts & Broker Holding</title>
   
   
   <style>
@@ -28,7 +28,7 @@
       <div class="flex items-center gap-3">
         <div class="w-9 h-9 rounded-lg bg-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold text-lg">E</div>
         <div>
-          <h1 class="text-lg font-bold tracking-tight">Elite NEPSE V10.0</h1>
+          <h1 class="text-lg font-bold tracking-tight">Elite NEPSE V11.5</h1>
           
         </div>
       </div>
@@ -208,7 +208,7 @@
 
   <section id="tab-performance" class="tab-content hidden"><div class="card p-4 space-y-4"><h2 class="text-xl font-bold">Stock Performance &amp; Profit Targets</h2><p>Historical closing-price backtest, last 252 available observations. Every eligible entry is tested over a complete forward window; overlapping samples are not independent. Days are observed trading sessions, not calendar days. Gross price returns exclude fees, taxes, dividends and corporate-action adjustments unless supplied in adjusted prices. No forecast guarantee.</p><div class="flex flex-wrap gap-3"><label>Profit target % <input id="perfTarget" type="number" min="1" max="100" value="5" class="bg-slate-800 p-2 rounded"></label><label>Trading sessions <select id="perfHorizon" class="bg-slate-800 p-2 rounded"><option>5</option><option selected>10</option><option>20</option><option>30</option><option>60</option></select></label><label>Optional CSV (symbol,date,close,sector) <input id="perfFile" type="file" accept=".csv"></label><button id="perfRun" class="bg-emerald-700 p-2 rounded">Scan all stocks / refresh</button><input id="perfSearch" placeholder="Stock symbol" class="bg-slate-800 p-2 rounded"><select id="perfSector" class="bg-slate-800 p-2 rounded"><option value="">All sectors</option></select></div><p id="perfStatus">Scan archive or import historical prices. Minimum 20 complete entry windows.</p><div style="overflow-x:auto"><table class="w-full text-sm"><thead><tr><th>Stock</th><th>Sector</th><th>Last date</th><th>Samples</th><th>Target hit rate</th><th>Median days (hits only)</th><th>Mean horizon return</th><th>Worst entry-relative loss</th></tr></thead><tbody id="perfBody"></tbody></table></div></div></section><section id="tab-evidence" class="tab-content hidden"><div class="card p-4 space-y-4"><h2 class="text-xl font-bold">Evidence-Based Stock Reasons</h2><p>Run Stock Performance, import Fundamental Analysis reports and scan Smart Money first. News matches are candidates for review, not proof of causation. No missing evidence is treated as positive.</p><div class="flex gap-3 flex-wrap"><input id="evSymbol" class="bg-slate-800 p-2" placeholder="Stock symbol"><button id="evRun" class="bg-emerald-700 p-2 rounded">Explain stock</button></div><div id="evOut" class="space-y-3"></div></div></section>
 <footer class="border-t border-slate-800 mt-12 py-6 text-center text-xs text-slate-500">
-    © 2026 fix.hub. All Rights Reserved. • Elite NEPSE V10.0 • Data from public EOD archives (SamirWagle / ShareSansar derived) • Educational use only • Not financial advice
+    © 2026 fix.hub. All Rights Reserved. • Elite NEPSE V11.5 • Data from public EOD archives (SamirWagle / ShareSansar derived) • Educational use only • Not financial advice
   </footer>
 
   <script>
