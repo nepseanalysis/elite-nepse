@@ -17,7 +17,7 @@ jobs:
           import urllib.request, urllib.parse, xml.etree.ElementTree as ET, json, pathlib, email.utils, re
           p=pathlib.Path('data');p.mkdir(exist_ok=True)
           from datetime import datetime, timezone, timedelta
-          sources={'sharesansar.com':'ShareSansar','merolagani.com':'Mero Lagani','nepsealpha.com':'Nepse Alpha','nepalstock.com.np':'Nepal Stock Exchange','chukul.com':'Chukul'}
+          sources={'sharesansar.com':'ShareSansar','merolagani.com':'Mero Lagani','nepsealpha.com':'Nepse Alpha','nepalstock.com.np':'Nepal Stock Exchange','chukul.com':'Chukul','bizshala.com':'Bizshala','sharehubnepal.com':'Share Hub'}
           now=datetime.now(timezone.utc)
           success=0
           for lang in ('en','ne'):
@@ -29,6 +29,7 @@ jobs:
                       title=x['title']
                       if not now-timedelta(days=7)<=t<=now: return
                       if x['source'] not in sources.values(): return
+                      if x['source'] in ('Bizshala','Share Hub') and not re.search(r'NEPSE|stock|share|dividend|IPO|FPO|bank|market|finance|नेप्से|सेयर|शेयर|लाभांश|बैंक|कारोबार|आईपीओ|अर्थतन्त्र|बीमा|ब्रोकर',title,re.I): return
                       if re.search(r'\b(sebi|nifty|sensex|BSE|NSE)\b|भारतीय|सेबी|निफ्टी',title,re.I): return
                       if bool(re.search(r'[\u0900-\u097f]',title)) != (lang=='ne'): return
                       items[x['url']]=x
