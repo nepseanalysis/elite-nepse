@@ -26,4 +26,9 @@ class Tests(unittest.TestCase):
             rows=[{"date":str(date(2025,1,1)+timedelta(days=i)),"ltp":100+direction*i} for i in range(60)]
             self.assertEqual(classify(rows)["regime"],expected)
         self.assertEqual(classify([])["regime"],"UNKNOWN")
+    def test_malformed_regime_dates(self):
+        self.assertEqual(classify([{"ltp":100}]*60)["regime"],"UNKNOWN")
+        self.assertEqual(classify([{"date":"invalid","ltp":100}]*60)["regime"],"UNKNOWN")
+    def test_duplicate_regime_dates(self):
+        self.assertEqual(classify([{"date":"2025-01-01","ltp":100}]*60)["regime"],"UNKNOWN")
 if __name__=="__main__": unittest.main()
