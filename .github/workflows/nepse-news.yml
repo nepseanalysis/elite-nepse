@@ -21,9 +21,11 @@ jobs:
           sources.update({"bizmandu.com":"Bizmandu","arthasarokar.com":"Artha Sarokar","arthapath.com":"Arthapath","clickmandu.com":"Clickmandu","financialnotices.com":"Financial Notices","bizpati.com":"Bizpati","bikashnews.com":"Bikash News","arthasansar.com":"Arthasansar","abhiyandaily.com":"Aarthik Abhiyan","bankingkhabar.com":"Banking Khabar","aarthiknews.com":"Aarthik News","corporatenepal.com":"Corporate Nepal","corporatekhabar.com":"Corporate Khabar","insurancekhabar.com":"Insurance Khabar","onlinekhabar.com":"Onlinekhabar","ekantipur.com":"Kantipur","kathmandupost.com":"Kathmandu Post","nrb.org.np":"Nepal Rastra Bank","sebon.gov.np":"SEBON"})
           now=datetime.now(timezone.utc)
           success=0
+          report={'checked_at':now.isoformat(),'languages':{}}
           for lang in ('en','ne'):
               path=p/('news-'+lang+'.json')
               items={}
+              checks={}
               def add(x):
                   try:
                       t=datetime.fromisoformat(x['date'])
@@ -38,8 +40,9 @@ jobs:
               if path.exists():
                   for x in json.loads(path.read_text()): add(x)
               for domain,name in sources.items():
+                  before=len(items)
                   try:
-                      url='https://news.google.com/rss/search?'+urllib.parse.urlencode(dict(q='site:'+domain+' when:7d',hl=lang,gl='NP',ceid='NP:'+lang))
+                      url='https://news.google.com/rss/search?'+urllib.parse.urlencode(dict(q='site:'+domain+' when:7d'+(' (नेप्से OR शेयर OR सेयर OR बैंक OR लाभांश OR कारोबार OR अर्थ)' if lang=='ne' else ''),hl=lang,gl='NP',ceid='NP:'+lang))
                       req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})
                       with urllib.request.urlopen(req,timeout=20) as r: root=ET.fromstring(r.read())
                       for x in root.findall('./channel/item'):
@@ -51,8 +54,13 @@ jobs:
                               add(dict(title=title,url=link,date=email.utils.parsedate_to_datetime(date).isoformat(),source=name))
                       print(lang,name,len(items))
                       success+=1
-                  except Exception as e: print(lang,name,e)
+                      checks[name]={'status':'reachable','new_unique':len(items)-before}
+                  except Exception as e:
+                      checks[name]={'status':'error','message':str(e)[:160]}
+                      print(lang,name,e)
               path.write_text(json.dumps(sorted(items.values(),key=lambda x:x['date'],reverse=True)[:500],ensure_ascii=False,indent=2))
+              report['languages'][lang]={'count':len(items),'publishers':checks}
+          (p/'news-health.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
           if not success: raise SystemExit('All feeds unavailable')
           PY
       - run: |
