@@ -22,9 +22,9 @@
     "2026-11-27",
     "2026-12-01"
   ],
-  "generated_at": "2026-12-01T18:28:50.061571+00:00",
+  "generated_at": "2026-12-01T18:52:52.809569+00:00",
   "summary_bytes": 13393259,
-  "summary_sha256": "96199c5639e64c7296ebe106f60083c66d8be10c088d213f46bff0588ba93242",
+  "summary_sha256": "3a0b8cc81d27fd166ae1662da266fc50934876e63f5e48f9a55188dfc1d86abe",
   "windows": {
     "1": {
       "dates": [
@@ -100,5 +100,16 @@
       "broker_rows": 24591,
       "balanced": true
     }
+  },
+  "stock_bundles": {
+    "published": 396,
+    "unsupported_symbols": [
+      "GBILD84/85",
+      "GBILD86/87",
+      "MND84/85",
+      "NIFRAUR85/86",
+      "NMBD87/88",
+      "NMBUR93/94"
+    ]
   }
 }
