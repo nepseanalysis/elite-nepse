@@ -1,5 +1,7 @@
 """Download bounded archive files and produce unverified broker summaries."""
-import datetime,json,tempfile,pathlib,urllib.request,os
+import datetime,json,tempfile,pathlib,urllib.request,os,hashlib
+from decimal import Decimal
+from collections import defaultdict
 from v12_broker_flow import analyze
 ROOT="https://raw.githubusercontent.com/SamirWagle/Nepse-All-Scraper/main/"
 INDEX=ROOT+"docs/api/floorsheet/index.json"
@@ -9,6 +11,19 @@ def download(url,limit):
         data=response.read(limit+1)
     if len(data)>limit: raise ValueError("Download exceeds limit")
     return data
+def aggregate(daily):
+    windows={}
+    for n in (1,3,5,10,20,60,120,250):
+        dates=sorted(daily)[-n:]
+        if len(dates)<n: continue
+        totals=defaultdict(lambda:[0,0,Decimal(0),0,0])
+        for day in dates:
+            for x in daily[day]:
+                t=totals[x["symbol"],x["broker"]]
+                t[0]+=x["buy_qty"];t[1]+=x["sell_qty"];t[2]+=Decimal(x["net_value_npr"])
+                t[3]+=x["net_buy_days"];t[4]+=x["net_sell_days"]
+        windows[n]={"dates":dates,"flows":[{"symbol":s,"broker":b,"buy_qty":t[0],"sell_qty":t[1],"net_qty":t[0]-t[1],"net_value_npr":str(t[2]),"net_buy_days":t[3],"net_sell_days":t[4]} for (s,b),t in sorted(totals.items())]}
+    return {"windows":windows,"verified":False,"note":"Observed transaction flows, not holdings; archive completeness unverified."}
 def main():
     index=json.loads(download(INDEX,2_000_000))
     if not isinstance(index,list): raise ValueError("Invalid index")
@@ -21,18 +36,29 @@ def main():
     if limit not in (3,5,10,20,60,120,250): raise ValueError('Unsupported session limit')
     dates=sorted(entries)[-limit:]
     if len(dates)<3: raise ValueError("Insufficient archive sessions")
+    cache=pathlib.Path("research/generated/daily")
+    cache.mkdir(parents=True,exist_ok=True)
+    daily={}
+    hashes=set()
     with tempfile.TemporaryDirectory() as tmp:
-        files=[]
         for day in dates:
             row=entries[day]
             url=ROOT+"data/floorsheet/floorsheet_"+day+".csv"
             if row["csv_url"]!=url: raise ValueError("Unexpected archive URL")
-            data=download(url,30_000_000)
-            if len(data)!=row["size_bytes"]: raise ValueError("Archive size mismatch")
-            path=pathlib.Path(tmp)/(day+".csv")
-            path.write_bytes(data)
-            files.append((day,path))
-        report=analyze(files)
+            saved=cache/(day+".json")
+            item=json.loads(saved.read_text()) if saved.exists() else {}
+            # Size is a weak revision marker; always refresh newest session.
+            if day==dates[-1] or item.get("size")!=row["size_bytes"] or item.get("schema")!=1:
+                data=download(url,30_000_000)
+                if len(data)!=row["size_bytes"]: raise ValueError("Archive size mismatch")
+                path=pathlib.Path(tmp)/(day+".csv")
+                path.write_bytes(data)
+                item={"schema":1,"size":len(data),"sha256":hashlib.sha256(data).hexdigest(),"flows":analyze([(day,path)])["windows"][1]["flows"]}
+                saved.write_text(json.dumps(item,separators=(",",":"),allow_nan=False))
+            if item["sha256"] in hashes: raise ValueError("Repeated file content")
+            hashes.add(item["sha256"])
+            daily[day]=item["flows"]
+    report=aggregate(daily)
     report["source"]=INDEX
     report["archive_dates"]=dates
     report["requested_sessions"]=limit
