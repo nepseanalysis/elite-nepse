@@ -3,10 +3,12 @@ import math
 def classify(rows):
     if len(rows)<60:
         return {"regime":"UNKNOWN","reason":"Need at least 60 verified sessions"}
-    rows=sorted(rows,key=lambda r:r["date"])
-    if len({r["date"] for r in rows})!=len(rows):
-        return {"regime":"UNKNOWN","reason":"Duplicate sessions"}
     try:
+        from datetime import date
+        if any(date.fromisoformat(r["date"]).isoformat()!=r["date"] for r in rows): raise ValueError()
+        rows=sorted(rows,key=lambda r:r["date"])
+        if len({r["date"] for r in rows})!=len(rows):
+            return {"regime":"UNKNOWN","reason":"Duplicate sessions"}
         c=[float(r["ltp"]) for r in rows]
         if any(not math.isfinite(x) or x<=0 for x in c): raise ValueError()
     except (ValueError,TypeError,KeyError):
