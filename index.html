@@ -197,7 +197,7 @@ main button{min-height:40px}
     </section>
 
     <!-- ELITE TOOLS TAB -->
-    <section id="tab-tools" class="tab-content hidden">
+    <section id="tab-tools" class="tab-content hidden"><section class="card" id="v12ResearchPanel"><h3>V12 PRO · Research and risk planner</h3><p>NO TRADE — independent verification pending. Historical pilot: 69 of 112 five-percent rally events had negative returns over the following five sessions. This is not a forecast.</p><form id="v12PlanForm" class="grid md:grid-cols-2"><label>Capital (NPR)<input name="capital" type="number" min="1" value="100000" required></label><label>Entry price<input name="entry" type="number" min="0.01" step="any" required></label><label>Stop price<input name="stop" type="number" min="0.01" step="any" required></label><label>Risk (%)<input name="risk" type="number" min="0.01" max="100" step="any" value="1" required></label><label>Target gain (%)<select name="target"><option>2</option><option>3</option><option selected>5</option><option>7</option><option>10</option></select></label><label>Estimated fee per side (%)<input name="fee" type="number" min="0" max="99" step="any" required placeholder="Enter assumption"></label><button type="submit">Calculate research plan</button></form><p id="v12PlanResult" role="status"></p><small>Illustrative long-only calculation, excludes tax, fixed charges and slippage. Stops are not guaranteed. No order is placed.</small></section>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div class="card p-4">
           <h3 class="font-semibold mb-2">Accumulation / Distribution</h3>
@@ -862,5 +862,7 @@ for(const tab of tabs){menu.add(new Option(tab.textContent.trim(),tab.dataset.ta
 function sync(){const active=tabs.find(t=>t.classList.contains('tab-active'));if(!active)return;menu.value=active.dataset.tab;for(const t of tabs){if(t===active)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')}}
 menu.addEventListener('change',()=>tabs.find(t=>t.dataset.tab===menu.value)?.click());for(const t of tabs)t.addEventListener('click',sync);sync();
 })();
+</script><script>
+(()=>{const f=document.getElementById('v12PlanForm'),out=document.getElementById('v12PlanResult');f.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(f),[c,p,z,r,t,b]=['capital','entry','stop','risk','target','fee'].map(k=>Number(d.get(k)));if(![c,p,z,r,t,b].every(Number.isFinite)||!(c>0&&p>z&&z>0&&r>0&&r<=100&&t>0&&b>=0&&b<100)){out.textContent='Invalid assumptions: stop must be below entry.';return}const cost=p*(1+b/100),loss=cost-z*(1-b/100),q=Math.max(0,Math.floor(Math.min(c/cost,c*r/100/loss))),target=p*(1+t/100),profit=q*(target*(1-b/100)-cost);if(![q,target,profit,q*loss].every(Number.isFinite)||!Number.isSafeInteger(q)){out.textContent='Inputs outside supported range.';return}out.textContent='Research only | Shares: '+q+' | Target: NPR '+target.toFixed(2)+' | Capital used: NPR '+(q*cost).toFixed(2)+' | Estimated loss: NPR '+(q*loss).toFixed(2)+' | Estimated net gain before tax: NPR '+profit.toFixed(2)+' | Reward/risk: '+(q?(profit/(q*loss)).toFixed(2):'N/A');});})();
 </script></body>
 </html>
