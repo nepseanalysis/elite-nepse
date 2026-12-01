@@ -40,6 +40,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add research/generated/broker_summary.json research/generated/broker_audit.json research/generated/daily
+          git add research/generated/broker_summary.json research/generated/broker_audit.json research/generated/daily research/generated/stocks
           git diff --cached --quiet || git commit -m "Update unverified broker summary"
           git push origin HEAD:v12-pro-development
