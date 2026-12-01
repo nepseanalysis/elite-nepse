@@ -1,0 +1,29 @@
+import unittest
+from decimal import Decimal
+from datetime import date,timedelta
+from v12_trade_planner import plan
+from v12_market_regime import classify
+from v12_smart_money import screen
+from v12_research_report import report
+class Tests(unittest.TestCase):
+    def test_basic(self):
+        r=plan(100000,1,500,480,5)
+        self.assertEqual(r["quantity"],50)
+        self.assertEqual(Decimal(r["estimated_profit"]),1250)
+    def test_costs(self):
+        r=plan(100000,1,500,480,5,.5,.5,7.5,25,.2)
+        self.assertLessEqual(Decimal(r["estimated_loss"]),1000)
+        self.assertLessEqual(Decimal(r["capital_used"]),100000)
+    def test_no_affordable_shares(self):
+        self.assertEqual(plan(100,1,500,480,5)["quantity"],0)
+    def test_invalid_stop(self):
+        with self.assertRaises(ValueError): plan(100000,1,500,510,5)
+    def test_unverified(self):
+        self.assertEqual(screen([],{},verified=False)["status"],"NO TRADE")
+        self.assertFalse(report({"verified":True})["verified"])
+    def test_regimes(self):
+        for direction,expected in [(1,"BULLISH"),(-1,"BEARISH"),(0,"SIDEWAYS_OR_MIXED")]:
+            rows=[{"date":str(date(2025,1,1)+timedelta(days=i)),"ltp":100+direction*i} for i in range(60)]
+            self.assertEqual(classify(rows)["regime"],expected)
+        self.assertEqual(classify([])["regime"],"UNKNOWN")
+if __name__=="__main__": unittest.main()
