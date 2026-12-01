@@ -69,4 +69,14 @@ def main():
     dest=pathlib.Path("research/generated/broker_summary.json")
     dest.parent.mkdir(parents=True,exist_ok=True)
     dest.write_text(json.dumps(report,separators=(",",":"),allow_nan=False))
+    audit={"verified":False,"archive_dates":dates,"generated_at":report["generated_at"],"summary_bytes":dest.stat().st_size,"summary_sha256":hashlib.sha256(dest.read_bytes()).hexdigest(),"windows":{}}
+    for n,w in report["windows"].items():
+        balances=defaultdict(lambda:[0,Decimal(0)])
+        for x in w["flows"]:
+            t=balances[x["symbol"]]
+            t[0]+=x["net_qty"];t[1]+=Decimal(x["net_value_npr"])
+        if not balances or any(q!=0 or v!=0 for q,v in balances.values()): raise ValueError("Unbalanced broker flows")
+        audit["windows"][n]={"dates":w["dates"],"symbols":len(balances),"broker_rows":len(w["flows"]),"balanced":True}
+    (dest.parent/"broker_audit.json").write_text(json.dumps(audit,indent=2))
+
 if __name__=="__main__": main()
