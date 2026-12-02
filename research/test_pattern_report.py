@@ -33,3 +33,11 @@ class PatternReportTests(unittest.TestCase):
             for w in d['walk_forward']:
                 self.assertIsNone(w['selected'])
                 self.assertIsNone(w['selected_test'])
+            self.assertEqual(set(d['inference']['block_sensitivity']),{'5','15','20'})
+            for report in [d['inference'],*d['inference']['block_sensitivity'].values()]:
+                self.assertEqual(report['family_size'],9)
+                self.assertEqual(report['qualified'],[])
+                for row in report['results']:
+                    self.assertIsNone(row['holm_p'])
+                    self.assertIsNone(row['ci95'])
+                    self.assertTrue(row['block_coverage_only'])
