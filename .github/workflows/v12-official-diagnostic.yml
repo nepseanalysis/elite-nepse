@@ -1,0 +1,50 @@
+name: V12 official endpoint diagnostic
+on:
+  push:
+    branches: [v12-pro-development]
+    paths: ['.github/workflows/v12-official-diagnostic.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recovery regression tests
+        run: python -m unittest discover -s scripts -p test_recovery.py -v
+      - name: Probe official endpoint without writing market data
+        run: |
+          python - <<'PY'
+          import sys, json, urllib.request, urllib.error, datetime
+          from zoneinfo import ZoneInfo
+          sys.path.insert(0,'scripts')
+          from update_market import fetch_page
+          url='https://www.nepalstock.com.np/api/nots/nepse-data/today-price?page=0&size=20'
+          req=urllib.request.Request(url,data=b'{"id":1509509}',headers={'Content-Type':'application/json','Accept':'application/json'},method='POST')
+          try:
+              with urllib.request.urlopen(req,timeout=30) as response:
+                  print('HTTP status:',response.status,flush=True)
+                  obj=json.loads(response.read(2000000))
+              rows=obj.get('content',[])
+              dates=sorted({datetime.date.fromisoformat(r['businessDate']) for r in rows})
+              now=datetime.datetime.now(ZoneInfo('Asia/Kathmandu'))
+              print('Rows on first page:',len(rows),'Total reported:',obj.get('totalElements'))
+              print('Business dates:',[d.isoformat() for d in dates])
+              print('Nepal time:',now.isoformat())
+              if not rows or len(dates)!=1 or dates[0]>now.date():
+                  raise ValueError('Invalid sample dates or empty rows')
+              print('Calendar age:',(now.date()-dates[0]).days)
+              if dates[0]!=now.date() or now.hour<15:
+                  raise ValueError('Current closed session not confirmed')
+          except urllib.error.HTTPError as exc:
+              print('HTTP failure:',exc.code)
+              raise
+          except Exception as exc:
+              print('Diagnostic failure:',type(exc).__name__,str(exc))
+              raise
+          PY
