@@ -1,0 +1,144 @@
+{
+  "as_of": "2026-12-01",
+  "checked_at": "2026-12-02T16:11:18.512819+05:45",
+  "officially_verified": false,
+  "published_signals": [],
+  "benchmark": {
+    "close": 2628.51,
+    "rsi": 48.75450960839764,
+    "sma20": 2646.25,
+    "macd": 0.6978174182509065,
+    "histogram": -3.671797264385729,
+    "upper": 2689.351057991655,
+    "lower": 2603.148942008345,
+    "corporate_actions_verified": false
+  },
+  "stocks": [
+    {
+      "symbol": "LSL",
+      "as_of": "2026-12-01",
+      "technical": {
+        "close": 281.9,
+        "rsi": 57.989368625563316,
+        "sma20": 277.945,
+        "macd": 6.120787790797294,
+        "histogram": -0.7038830067791695,
+        "upper": 290.78267502314964,
+        "lower": 265.10732497685035,
+        "corporate_actions_verified": false
+      }
+    },
+    {
+      "symbol": "PHCL",
+      "as_of": "2026-12-01",
+      "technical": {
+        "close": 386.9,
+        "rsi": 71.58356974375658,
+        "sma20": 367.63,
+        "macd": 11.42885863342002,
+        "histogram": 0.6932765609450318,
+        "upper": 387.9737557987703,
+        "lower": 347.2862442012297,
+        "corporate_actions_verified": false
+      }
+    },
+    {
+      "symbol": "PCBL",
+      "as_of": "2026-12-01",
+      "technical": {
+        "close": 285.0,
+        "rsi": 68.21204424836488,
+        "sma20": 275.25,
+        "macd": 4.391738212539622,
+        "histogram": 0.4442229448204702,
+        "upper": 285.3812388186243,
+        "lower": 265.1187611813757,
+        "corporate_actions_verified": false
+      }
+    },
+    {
+      "symbol": "SAHAS",
+      "as_of": "2026-12-01",
+      "technical": {
+        "close": 757.0,
+        "rsi": 76.01485660322533,
+        "sma20": 729.59,
+        "macd": 13.253718146429605,
+        "histogram": 2.45690132312156,
+        "upper": 757.0029093676684,
+        "lower": 702.1770906323317,
+        "corporate_actions_verified": false
+      }
+    },
+    {
+      "symbol": "GBIME",
+      "as_of": "2026-12-01",
+      "technical": {
+        "close": 281.0,
+        "rsi": 68.85727855704287,
+        "sma20": 270.62,
+        "macd": 7.135332949922542,
+        "histogram": 0.571901695278922,
+        "upper": 285.92994448063087,
+        "lower": 255.31005551936912,
+        "corporate_actions_verified": false
+      }
+    },
+    {
+      "symbol": "CITY",
+      "as_of": "2026-12-01",
+      "technical": {
+        "close": 316.0,
+        "rsi": 47.80980167629671,
+        "sma20": 314.99,
+        "macd": -6.054470696459646,
+        "histogram": 1.5360526058018937,
+        "upper": 333.4849614760345,
+        "lower": 296.4950385239655,
+        "corporate_actions_verified": false
+      }
+    },
+    {
+      "symbol": "SHIVM",
+      "as_of": "2026-12-01",
+      "technical": {
+        "close": 667.0,
+        "rsi": 44.07291475218377,
+        "sma20": 676.795,
+        "macd": -4.499124306113686,
+        "histogram": -1.4673467834318612,
+        "upper": 704.3682098240303,
+        "lower": 649.2217901759697,
+        "corporate_actions_verified": false
+      }
+    },
+    {
+      "symbol": "HURJA",
+      "as_of": "2026-12-01",
+      "technical": {
+        "close": 280.0,
+        "rsi": 60.708284440575824,
+        "sma20": 271.36,
+        "macd": 6.210501632470482,
+        "histogram": 1.1722259954264942,
+        "upper": 288.92888158079506,
+        "lower": 253.79111841920496,
+        "corporate_actions_verified": false
+      }
+    },
+    {
+      "symbol": "SHPC",
+      "as_of": "2026-12-01",
+      "technical": {
+        "close": 571.8,
+        "rsi": 62.903647050028965,
+        "sma20": 561.745,
+        "macd": 9.257804555624489,
+        "histogram": 0.17585197735646219,
+        "upper": 578.5882152512518,
+        "lower": 544.9017847487482,
+        "corporate_actions_verified": false
+      }
+    }
+  ]
+}
