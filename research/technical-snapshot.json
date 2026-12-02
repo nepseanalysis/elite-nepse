@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-01",
-  "checked_at": "2026-12-02T16:29:25.534400+05:45",
+  "checked_at": "2026-12-02T16:36:04.858701+05:45",
   "officially_verified": false,
   "published_signals": [],
   "benchmark": {
@@ -58,7 +58,7 @@
         "resistance": 360.0
       },
       "sector": "Commercial Bank",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "AHL",
@@ -205,7 +205,7 @@
         "resistance": 4974.0
       },
       "sector": "Microfinance",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "APHL",
@@ -247,7 +247,7 @@
         "resistance": 364.3
       },
       "sector": "Hydropower",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "AVYAN",
@@ -310,7 +310,7 @@
         "resistance": 342.0
       },
       "sector": "Hydropower",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "BBC",
@@ -399,7 +399,7 @@
         "resistance": 539.0
       },
       "sector": "Hydropower",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "BHCL",
@@ -525,7 +525,7 @@
         "resistance": 286.6
       },
       "sector": "Hydropower",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "BNL",
@@ -551,7 +551,7 @@
         "resistance": 13596.0
       },
       "sector": "Manufacturing and Processing",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "BPCL",
@@ -593,7 +593,7 @@
         "resistance": 491.0
       },
       "sector": "Hydropower",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "CBBL",
@@ -614,7 +614,7 @@
         "resistance": 1033.0
       },
       "sector": "Microfinance",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "CFCL",
@@ -635,7 +635,7 @@
         "resistance": 650.0
       },
       "sector": "Finance",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "CFL",
@@ -661,7 +661,7 @@
         "resistance": 753.0
       },
       "sector": "Hotel & Tourism",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "CHCL",
@@ -766,7 +766,7 @@
         "resistance": 339.0
       },
       "sector": "Hotel & Tourism",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "CKHL",
@@ -876,7 +876,7 @@
         "resistance": 1490.0
       },
       "sector": "Microfinance",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "CZBIL",
@@ -897,7 +897,7 @@
         "resistance": 237.3
       },
       "sector": "Commercial Bank",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "DDBL",
@@ -918,7 +918,7 @@
         "resistance": 885.0
       },
       "sector": "Microfinance",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "DHEL",
@@ -960,7 +960,7 @@
         "resistance": 286.0
       },
       "sector": "Hydropower",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "DLBS",
@@ -981,7 +981,7 @@
         "resistance": 1105.0
       },
       "sector": "Microfinance",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "DOLTI",
@@ -1044,7 +1044,7 @@
         "resistance": 740.0
       },
       "sector": "Commercial Bank",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "ECL",
@@ -1128,7 +1128,7 @@
         "resistance": 500.0
       },
       "sector": "Investment",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "FMDBL",
@@ -1149,7 +1149,7 @@
         "resistance": 740.0
       },
       "sector": "Microfinance",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "FOWAD",
@@ -1191,7 +1191,7 @@
         "resistance": 428.0
       },
       "sector": "Development Bank",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "GBIME",
@@ -1275,7 +1275,7 @@
         "resistance": 586.0
       },
       "sector": "Finance",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "GHL",
@@ -1380,7 +1380,7 @@
         "resistance": 1089.0
       },
       "sector": "Microfinance",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "GMFIL",
@@ -1422,7 +1422,7 @@
         "resistance": 940.3
       },
       "sector": "Life Insurance",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "GRDBL",
@@ -1695,7 +1695,7 @@
         "resistance": 892.0
       },
       "sector": "Microfinance",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "HLI",
@@ -1737,7 +1737,7 @@
         "resistance": 441.0
       },
       "sector": "Hydropower",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "HRL",
@@ -1758,7 +1758,7 @@
         "resistance": 550.0
       },
       "sector": "Unknown",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "HURJA",
@@ -1800,7 +1800,7 @@
         "resistance": 637.8
       },
       "sector": "Finance",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "IGI",
@@ -1968,7 +1968,7 @@
         "resistance": 977.9
       },
       "sector": "Unknown",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "JOSHI",
@@ -1989,7 +1989,7 @@
         "resistance": 268.9
       },
       "sector": "Hydropower",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "JSLBB",
@@ -2010,7 +2010,7 @@
         "resistance": 945.0
       },
       "sector": "Microfinance",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "KAHL",
@@ -2073,7 +2073,7 @@
         "resistance": 928.0
       },
       "sector": "Hydropower",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "KDL",
@@ -2094,7 +2094,7 @@
         "resistance": 545.0
       },
       "sector": "Hotel & Tourism",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "KHPL",
@@ -2157,7 +2157,7 @@
         "resistance": 821.0
       },
       "sector": "Microfinance",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "KPCL",
@@ -2288,7 +2288,7 @@
         "resistance": 826.0
       },
       "sector": "Microfinance",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "LSL",
@@ -2351,7 +2351,7 @@
         "resistance": 470.0
       },
       "sector": "Hydropower",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "MANDU",
@@ -2372,7 +2372,7 @@
         "resistance": 898.0
       },
       "sector": "Hydropower",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "MATRI",
@@ -2393,7 +2393,7 @@
         "resistance": 725.0
       },
       "sector": "Microfinance",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "MBJC",
@@ -2435,7 +2435,7 @@
         "resistance": 290.4
       },
       "sector": "Commercial Bank",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "MCHL",
@@ -2456,7 +2456,7 @@
         "resistance": 283.2
       },
       "sector": "Hydropower",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "MDB",
@@ -2582,7 +2582,7 @@
         "resistance": 656.0
       },
       "sector": "Microfinance",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "MFIL",
@@ -2645,7 +2645,7 @@
         "resistance": 535.0
       },
       "sector": "Hydropower",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "MHNL",
@@ -2666,7 +2666,7 @@
         "resistance": 297.0
       },
       "sector": "Hydropower",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "MKCL",
@@ -2687,7 +2687,7 @@
         "resistance": 788.0
       },
       "sector": "Unknown",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "MKHC",
@@ -2750,7 +2750,7 @@
         "resistance": 321.0
       },
       "sector": "Hydropower",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "MLBBL",
@@ -2792,7 +2792,7 @@
         "resistance": 395.9
       },
       "sector": "Development Bank",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "MLBS",
@@ -2813,7 +2813,7 @@
         "resistance": 1025.0
       },
       "sector": "Microfinance",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "MLBSL",
@@ -3044,7 +3044,7 @@
         "resistance": 1350.0
       },
       "sector": "Microfinance",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "NFS",
@@ -3065,7 +3065,7 @@
         "resistance": 515.0
       },
       "sector": "Finance",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "NGPL",
@@ -3170,7 +3170,7 @@
         "resistance": 451.5
       },
       "sector": "Non-Life Insurance",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "NICLBSL",
@@ -3275,7 +3275,7 @@
         "resistance": 533.4
       },
       "sector": "Non-Life Insurance",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "NLIC",
@@ -3364,7 +3364,7 @@
         "resistance": 625.0
       },
       "sector": "Microfinance",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "NMFBS",
@@ -3406,7 +3406,7 @@
         "resistance": 836.5
       },
       "sector": "Non-Life Insurance",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "NMLBBL",
@@ -3511,7 +3511,7 @@
         "resistance": 968.0
       },
       "sector": "Unknown",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "NUBL",
@@ -3553,7 +3553,7 @@
         "resistance": 538.7
       },
       "sector": "Unknown",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "NYADI",
@@ -3574,7 +3574,7 @@
         "resistance": 362.0
       },
       "sector": "Hydropower",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "OHL",
@@ -3616,7 +3616,7 @@
         "resistance": 849.0
       },
       "sector": "Manufacturing and Processing",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "PCBL",
@@ -3679,7 +3679,7 @@
         "resistance": 347.0
       },
       "sector": "Finance",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "PHCL",
@@ -3700,7 +3700,7 @@
         "resistance": 390.0
       },
       "sector": "Hydropower",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "PMHPL",
@@ -3721,7 +3721,7 @@
         "resistance": 323.0
       },
       "sector": "Hydropower",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "PMLI",
@@ -3742,7 +3742,7 @@
         "resistance": 439.0
       },
       "sector": "Life Insurance",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "PPCL",
@@ -3868,7 +3868,7 @@
         "resistance": 800.5
       },
       "sector": "Unknown",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "RADHI",
@@ -3889,7 +3889,7 @@
         "resistance": 770.0
       },
       "sector": "Hydropower",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "RAWA",
@@ -3910,7 +3910,7 @@
         "resistance": 446.9
       },
       "sector": "Hydropower",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "RBCL",
@@ -3931,7 +3931,7 @@
         "resistance": 14496.0
       },
       "sector": "Non-Life Insurance",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "RFPL",
@@ -4078,7 +4078,7 @@
         "resistance": 463.0
       },
       "sector": "Life Insurance",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "RSDC",
@@ -4141,7 +4141,7 @@
         "resistance": 649.0
       },
       "sector": "Hydropower",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "SABBL",
@@ -4162,7 +4162,7 @@
         "resistance": 850.0
       },
       "sector": "Development Bank",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "SADBL",
@@ -4204,7 +4204,7 @@
         "resistance": 1642.2
       },
       "sector": "Manufacturing and Processing",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "SAHAS",
@@ -4225,7 +4225,7 @@
         "resistance": 763.0
       },
       "sector": "Hydropower",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "SAIL",
@@ -4309,7 +4309,7 @@
         "resistance": 527.0
       },
       "sector": "Hydropower",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "SAPDBL",
@@ -4372,7 +4372,7 @@
         "resistance": 829.8
       },
       "sector": "Manufacturing and Processing",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "SBI",
@@ -4414,7 +4414,7 @@
         "resistance": 456.7
       },
       "sector": "Commercial Bank",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "SCB",
@@ -4435,7 +4435,7 @@
         "resistance": 691.0
       },
       "sector": "Commercial Bank",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "SGHC",
@@ -4582,7 +4582,7 @@
         "resistance": 571.5
       },
       "sector": "Hotel & Tourism",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "SHLB",
@@ -4666,7 +4666,7 @@
         "resistance": 494.0
       },
       "sector": "Finance",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "SIKLES",
@@ -4750,7 +4750,7 @@
         "resistance": 267.0
       },
       "sector": "Hydropower",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "SJLIC",
@@ -4771,7 +4771,7 @@
         "resistance": 444.1
       },
       "sector": "Life Insurance",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "SKBBL",
@@ -4813,7 +4813,7 @@
         "resistance": 799.9
       },
       "sector": "Hydropower",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "SKHL",
@@ -4876,7 +4876,7 @@
         "resistance": 909.0
       },
       "sector": "Microfinance",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "SMATA",
@@ -4939,7 +4939,7 @@
         "resistance": 1528.0
       },
       "sector": "Microfinance",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "SMH",
@@ -5107,7 +5107,7 @@
         "resistance": 483.5
       },
       "sector": "Manufacturing and Processing",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "SOPL",
@@ -5170,7 +5170,7 @@
         "resistance": 375.0
       },
       "sector": "Hydropower",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "SPHL",
@@ -5191,7 +5191,7 @@
         "resistance": 552.0
       },
       "sector": "Hydropower",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "SPIL",
@@ -5212,7 +5212,7 @@
         "resistance": 633.0
       },
       "sector": "Non-Life Insurance",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "SPL",
@@ -5233,7 +5233,7 @@
         "resistance": 599.5
       },
       "sector": "Hydropower",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "SRLI",
@@ -5254,7 +5254,7 @@
         "resistance": 395.0
       },
       "sector": "Life Insurance",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "SSHL",
@@ -5317,7 +5317,7 @@
         "resistance": 1740.0
       },
       "sector": "Microfinance",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "SWBBL",
@@ -5338,7 +5338,7 @@
         "resistance": 740.0
       },
       "sector": "Microfinance",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "SWMF",
@@ -5359,7 +5359,7 @@
         "resistance": 644.0
       },
       "sector": "Microfinance",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "SYPNL",
@@ -5527,7 +5527,7 @@
         "resistance": 314.8
       },
       "sector": "Hydropower",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "UAIL",
@@ -5548,7 +5548,7 @@
         "resistance": 375.0
       },
       "sector": "Non-Life Insurance",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "UHEWA",
@@ -5590,7 +5590,7 @@
         "resistance": 2700.0
       },
       "sector": "Microfinance",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "ULHC",
@@ -5632,7 +5632,7 @@
         "resistance": 592.2
       },
       "sector": "Hydropower",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "UMRH",
@@ -5674,7 +5674,7 @@
         "resistance": 381.0
       },
       "sector": "Hydropower",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "UNL",
@@ -5721,7 +5721,7 @@
         "resistance": 353.9
       },
       "sector": "Hydropower",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "UPPER",
@@ -5784,7 +5784,7 @@
         "resistance": 519.0
       },
       "sector": "Hydropower",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "USLB",
@@ -5805,7 +5805,7 @@
         "resistance": 1053.0
       },
       "sector": "Microfinance",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "VLBS",
@@ -5826,7 +5826,7 @@
         "resistance": 637.0
       },
       "sector": "Microfinance",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "VLUCL",
@@ -5847,7 +5847,7 @@
         "resistance": 390.0
       },
       "sector": "Hydropower",
-      "chart_error": "Indicator mismatch: rsi"
+      "chart_available": true
     },
     {
       "symbol": "WNLB",
