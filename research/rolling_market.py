@@ -10,6 +10,7 @@ from audit_floorsheet import BASE
 from multi_factor import BASE as PRICE
 from broker_intelligence import aggregate
 from recover_floorsheet import recover
+from benchmark_provenance import verify_evidence
 
 def select_sessions(rows, now):
     today=now.date().isoformat()
@@ -88,6 +89,9 @@ def main():
         expected=next(r["traded_amount"] for r in rows if r["published_date"]==day)
         try:
             count,market_turnover=market_benchmark(day,evidence)
+            registry=json.loads(Path("research/approved-benchmark-providers.json").read_text())
+            for source in evidence[day]["sources"]:
+                verify_evidence(source,registry,Path("research/benchmark-evidence"))
             files[day],report=recover(day,manifest,read,BASE,market_turnover,expected_count=count)
             report["index_turnover"]=str(expected)
             report["benchmark_sources"]=evidence[day]["sources"]
