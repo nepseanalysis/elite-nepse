@@ -39,7 +39,8 @@ def main():
     Path("rolling-status.json").write_text(json.dumps(dict(checked_at=now.isoformat(),sessions=days,missing=missing,officially_verified=False,status="blocked" if missing else "checking"),indent=2))
     files={}; reports=[]; seen=set()
     for day in days:
-        files[day],report=recover(day,manifest,read,BASE)
+        expected=next(r["traded_amount"] for r in rows if r["published_date"]==day)
+        files[day],report=recover(day,manifest,read,BASE,expected)
         reports.append(report)
     flows=aggregate(files,days,confirmed_complete=True)
     if sum(r["buy_quantity"] for r in flows)!=sum(r["quantity"] for r in reports): raise ValueError("Quantity mismatch")
