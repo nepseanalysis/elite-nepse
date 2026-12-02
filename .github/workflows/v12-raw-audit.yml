@@ -1,0 +1,56 @@
+name: V12 raw floorsheet audit
+on:
+  push:
+    branches: [v12-pro-development]
+    paths: ['.github/workflows/v12-raw-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit archive and benchmark sources
+        run: |
+          python - <<'PY'
+          import csv,io,json,hashlib,collections,decimal,urllib.request
+          from pathlib import Path
+          D=decimal.Decimal
+          day='2026-12-02'
+          def read(url):
+              with urllib.request.urlopen(url,timeout=60) as r:
+                  b=r.read(30000001)
+              if len(b)>30000000: raise ValueError('oversize')
+              return b
+          report={}
+          try:
+              raw=read('https://raw.githubusercontent.com/SamirWagle/Nepse-All-Scraper/main/data/floorsheet/floorsheet_'+day+'.csv')
+              cache=json.loads(Path('research/generated/daily/'+day+'.json').read_text())
+              dates=collections.Counter(); declared=collections.Counter(); seen=set(); duplicates=0; quantity=0; turnover=D(0); invalid=0
+              for r in csv.DictReader(io.StringIO(raw.decode('utf-8-sig'))):
+                  k=r['contract_no'].strip()
+                  dates[k[:8]]+=1
+                  declared[r.get('date','')]+=1
+                  if k in seen: duplicates+=1; continue
+                  seen.add(k)
+                  q=int(r['quantity'].replace(',','')); rate=D(r['rate'].replace(',','')); amount=D(r['amount'].replace(',',''))
+                  if q<=0 or not rate.is_finite() or not amount.is_finite() or rate<=0 or amount<=0 or abs(q*rate-amount)>D('.01'): invalid+=1; continue
+                  quantity+=q; turnover+=amount
+              digest=hashlib.sha256(raw).hexdigest()
+              report['archive']=dict(label=day,contract_prefixes=dict(dates),declared_dates=dict(declared),unique=len(seen),duplicates=duplicates,invalid=invalid,quantity=quantity,turnover=str(turnover),sha256=digest,cache_match=digest==cache['sha256'],size=len(raw),size_match=len(raw)==cache['size'],officially_verified=False)
+          except Exception as e: report['archive_error']=str(e)
+          report['benchmark']={}
+          for url in ['https://raw.githubusercontent.com/binayabaral/nepal-market-data/main/data/nepse/NEPSE_INDEX.csv','https://raw.githubusercontent.com/SauravBhattarai19/trial_nepse/main/data/nepse-index.csv']:
+              try:
+                  report['benchmark'][url]=[r for r in csv.DictReader(io.StringIO(read(url).decode('utf-8-sig'))) if r['published_date']==day]
+              except Exception as e: report['benchmark'][url]={'error':str(e)}
+          print(json.dumps(report,indent=2))
+          Path('raw-audit.json').write_text(json.dumps(report,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw-audit
+          path: raw-audit.json
