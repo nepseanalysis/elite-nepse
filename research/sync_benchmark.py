@@ -1,0 +1,60 @@
+import csv, io, json, math, datetime as dt
+from pathlib import Path
+from urllib.request import urlopen
+from zoneinfo import ZoneInfo
+
+PATH = Path("research/benchmark_nepse.json")
+URLS = [
+ "https://raw.githubusercontent.com/binayabaral/nepal-market-data/main/data/nepse/NEPSE_INDEX.csv",
+ "https://raw.githubusercontent.com/SauravBhattarai19/trial_nepse/main/data/nepse-index.csv",
+]
+
+def parse(raw, cutoff):
+    result = {}
+    for row in csv.DictReader(io.StringIO(raw)):
+        day = dt.date.fromisoformat(row["published_date"])
+        if day > cutoff or day < dt.date(2025,1,1):
+            continue
+        o,h,l,c = (float(row[k]) for k in ("open","high","low","close"))
+        if not all(math.isfinite(v) and v > 0 for v in (o,h,l,c)) or not l <= min(o,c) <= max(o,c) <= h:
+            raise ValueError(f"Invalid OHLC: {day}")
+        key = day.isoformat()
+        value = dict(date=key,open=o,high=h,low=l,ltp=c)
+        if key in result and result[key] != value:
+            raise ValueError(f"Conflicting duplicate: {key}")
+        result[key] = value
+    return result
+
+def merge(old, a, b):
+    rows = {r["date"]:r for r in old["rows"]}
+    latest = max(rows)
+    for day in sorted(a.keys() & b.keys()):
+        if a[day] != b[day]:
+            if day > latest:
+                raise ValueError(f"New source disagreement: {day}")
+            continue
+        if day in rows and rows[day] != a[day]:
+            raise ValueError(f"Historical revision requires review: {day}")
+        if day > latest:
+            rows[day] = a[day]
+    if len(rows) == len(old["rows"]):
+        return old
+    return dict(old, verified=False, matched_rows=len(rows), rows=[rows[k] for k in sorted(rows)])
+
+def main():
+    now = dt.datetime.now(ZoneInfo("Asia/Kathmandu"))
+    cutoff = now.date() if now.hour >= 16 else now.date()-dt.timedelta(days=1)
+    old = json.loads(PATH.read_text())
+    feeds = []
+    for url in URLS:
+        with urlopen(url, timeout=45) as response:
+            feeds.append(parse(response.read().decode("utf-8-sig"), cutoff))
+    new = merge(old, *feeds)
+    if new != old:
+        tmp = PATH.with_suffix(".tmp")
+        tmp.write_text(json.dumps(new, indent=2)+"\n")
+        tmp.replace(PATH)
+    print(f"Rows: {len(new['rows'])}; latest: {new['rows'][-1]['date']}; official verification: false")
+
+if __name__ == "__main__":
+    main()
