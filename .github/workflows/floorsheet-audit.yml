@@ -6,6 +6,8 @@ on:
       - 'research/audit_floorsheet.py'
       - 'research/report_broker_flow.py'
       - 'research/multi_factor.py'
+      - 'research/full_market.py'
+      - 'research/test_full_market.py'
       - 'research/broker_intelligence.py'
       - 'research/test_broker_intelligence.py'
       - '.github/workflows/floorsheet-audit.yml'
@@ -15,7 +17,7 @@ permissions:
 jobs:
   audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -25,6 +27,8 @@ jobs:
       - run: python research/audit_floorsheet.py
       - run: python research/report_broker_flow.py
       - run: python research/multi_factor.py
+      - run: python -m unittest discover -s research -p 'test_full_market.py'
+      - run: python research/full_market.py
       - uses: actions/upload-artifact@v4
         with:
           name: floorsheet-audit
@@ -32,3 +36,4 @@ jobs:
             floorsheet-audit.json
             broker-flow-report.json
             multi-factor-report.json
+            full-market-report.json
