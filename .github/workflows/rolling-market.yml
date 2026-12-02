@@ -5,6 +5,7 @@ on:
     paths:
       - research/rolling_market.py
       - research/recover_floorsheet.py
+      - research/parquet_probe.py
       - research/test_recover_floorsheet.py
       - research/test_rolling_market.py
       - .github/workflows/rolling-market.yml
