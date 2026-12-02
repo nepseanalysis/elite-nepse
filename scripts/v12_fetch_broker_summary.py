@@ -49,6 +49,7 @@ def main():
     cache=pathlib.Path("research/generated/daily")
     cache.mkdir(parents=True,exist_ok=True)
     daily={}
+    rejected={}
     hashes=set()
     with tempfile.TemporaryDirectory() as tmp:
         for day in dates:
@@ -67,15 +68,27 @@ def main():
                 try:
                     flows=analyze([(day,path)])["windows"][1]["flows"]
                 except ValueError as exc:
-                    raise ValueError(f"Floorsheet {day}: {exc}") from exc
+                    if str(exc)!="Missing or repeated contract":
+                        raise ValueError(f"Floorsheet {day}: {exc}") from exc
+                    rejected[day]=str(exc)
+                    print(f"Quarantined floorsheet {day}: {exc}",flush=True)
+                    continue
                 item={"schema":1,"size":len(data),"sha256":hashlib.sha256(data).hexdigest(),"flows":flows}
                 saved.write_text(json.dumps(item,separators=(",",":"),allow_nan=False))
             if item["sha256"] in hashes: raise ValueError("Repeated file content")
             hashes.add(item["sha256"])
             daily[day]=item["flows"]
+    # Never label a window complete if a rejected session falls inside it.
+    if rejected:
+        cutoff=max(rejected)
+        daily={day:flows for day,flows in daily.items() if day>cutoff}
+    dates=sorted(daily)
+    if len(dates)<3 or (previous.exists() and len(dates)<len(prior_dates)):
+        raise ValueError(f"Cannot preserve published coverage; rejected sessions: {rejected}")
     report=aggregate(daily)
     report["source"]=INDEX
     report["archive_dates"]=dates
+    report["rejected_sessions"]=rejected
     report["requested_sessions"]=limit
     report["available_archive_sessions"]=len(entries)
     report["missing_windows"]=[n for n in (1,3,5,10,20,60,120,250) if n>len(dates)]
@@ -112,6 +125,8 @@ def main():
         for n,w in report["windows"].items():
             windows.setdefault(n,{"dates":w["dates"],"flows":[]})
         (shards/(symbol.replace("/","~")+".json")).write_text(json.dumps({"verified":False,"generated_at":report["generated_at"],"windows":windows},separators=(",",":"),allow_nan=False))
+    audit["rejected_sessions"]=rejected
+    audit["requested_sessions"]=limit
     audit["stock_bundles"]={"published":len(by_symbol),"unsupported_symbols":sorted(unsupported_symbols)}
     (dest.parent/"broker_audit.json").write_text(json.dumps(audit,indent=2))
     print("Stock bundles:",len(by_symbol),"Unsupported symbols:",repr(sorted(unsupported_symbols)))
