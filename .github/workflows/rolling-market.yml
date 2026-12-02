@@ -1,0 +1,52 @@
+name: V12 rolling market research
+on:
+  push:
+    branches: [v12-pro-development]
+    paths:
+      - research/rolling_market.py
+      - research/test_rolling_market.py
+      - .github/workflows/rolling-market.yml
+  workflow_dispatch:
+  schedule:
+    - cron: '30 10,12,14 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: rolling-market-development
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/v12-pro-development' || (github.event_name == 'schedule' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v12-pro-development
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s research -p 'test_rolling_market.py'
+      - run: python -m unittest discover -s research -p 'test_broker_intelligence.py'
+      - run: python -m unittest discover -s research -p 'test_full_market.py'
+      - run: python research/rolling_market.py
+      - run: python research/full_market.py
+      - run: python research/build_scanner_dashboard.py
+      - name: Publish only validated development research
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/scanner-dashboard.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh rolling research bundle"
+            git push origin HEAD:refs/heads/v12-pro-development
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rolling-market-report
+          path: |
+            rolling-status.json
+            floorsheet-audit.json
+            broker-flow-report.json
+            full-market-report.json
