@@ -12,3 +12,11 @@ class RollingTests(unittest.TestCase):
         with self.assertRaises(ValueError): audit(raw,"2026-11-27",len(raw),set())
     def test_size(self):
         with self.assertRaises(ValueError): audit(b"x","2026-11-27",2,set())
+    def test_benchmark_count_gate(self):
+        from rolling_market import benchmark_count
+        day="2026-11-30"
+        record=dict(independently_verified=True,source="synthetic test source",contract_count=2,turnover="1000.00")
+        self.assertEqual(benchmark_count(day,"1000",{day:record}),2)
+        for bad in ({}, {day:{**record,"independently_verified":False}}, {day:{**record,"contract_count":True}}, {day:{**record,"turnover":"1000.01"}}, {day:{**record,"source":""}}):
+            with self.assertRaises(ValueError):
+                benchmark_count(day,"1000",bad)
