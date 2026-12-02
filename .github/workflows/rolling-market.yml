@@ -44,6 +44,7 @@ jobs:
         with:
           name: rolling-market-report
           path: |
+            rolling-status.json
             floorsheet-audit.json
             broker-flow-report.json
             full-market-report.json
