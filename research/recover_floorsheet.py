@@ -9,15 +9,26 @@ from broker_intelligence import aggregate
 DATASET="urekmazino69/Nepse-floorsheet-and-indices"
 ALT="https://huggingface.co/datasets/"+DATASET+"/resolve/main/"
 
+def parquet_csv(raw,day):
+    import pyarrow.parquet as pq
+    mapping=["business_date","contract_id","stock_symbol","buyer_member_id","seller_member_id","contract_quantity","contract_rate","contract_amount"]
+    table=pq.read_table(io.BytesIO(raw),columns=mapping)
+    buf=io.StringIO(); w=csv.writer(buf); w.writerow(FIELDS)
+    for row in table.to_pylist(): w.writerow([row[k] for k in mapping])
+    result=buf.getvalue().encode()
+    normalize(result,day)
+    return result
+
 def secondary(read,day):
     errors=[]
     for dataset in (DATASET,"AnkitSanjyal/nepse-market-data"):
         try:
             meta=json.loads(read("https://huggingface.co/api/datasets/"+dataset))
-            paths=[r["rfilename"] for r in meta.get("siblings",[]) if r["rfilename"].lower().endswith((".csv",".csv.gz")) and (day in r["rfilename"] or day.replace("-","") in r["rfilename"])]
+            paths=[r["rfilename"] for r in meta.get("siblings",[]) if (r["rfilename"].lower().endswith((".csv",".csv.gz")) or (r["rfilename"].startswith("floorsheet/") and r["rfilename"].endswith(".parquet"))) and (day in r["rfilename"] or day.replace("-","") in r["rfilename"])]
             if len(paths)!=1: raise ValueError("dated CSV matches="+str(paths)+"; sample files="+str([r["rfilename"] for r in meta.get("siblings",[])][:12]))
             raw=read("https://huggingface.co/datasets/"+dataset+"/resolve/main/"+quote(paths[0],safe="/"))
             if paths[0].endswith(".gz"): raw=gzip.decompress(raw)
+            if paths[0].endswith(".parquet"): raw=parquet_csv(raw,day)
             normalize(raw,day)
             return raw
         except Exception as e: errors.append(dataset+": "+str(e))
