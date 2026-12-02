@@ -61,36 +61,39 @@ def build():
         chosen=max(candidates,key=lambda k:train[k]['mean_net_long'],default=None)
         walk.append(dict(start=start,end_exclusive=end,train=train,test=test,selected=chosen,selected_test=test.get(chosen) if chosen else None,minimum_test=20))
     # Resample shared contiguous calendar blocks, preserving cross-stock clustering.
-    rng=random.Random(777)
-    calendar=[d for d in dates if d>=cutoff]
-    block=10; reps=1999
-    results=[]
-    for scope, g in sorted(daily.items()):
-        for k in ('doji','bullish','bearish'):
-            a=[g.get(k,{}).get(d,[0.,0]) for d in calendar]
-            b=[g.get('baseline',{}).get(d,[0.,0]) for d in calendar]
-            na=sum(x[1] for x in a); nb=sum(x[1] for x in b)
-            effective=sum(any(x[1] for x in a[i:i+block]) and any(x[1] for x in b[i:i+block]) for i in range(0,len(calendar),block))
-            row=dict(scope=scope,pattern=k,n=na,baseline_n=nb,effective_blocks=effective,ci95=None,p=None,holm_p=None)
-            if na>=30 and nb>=30 and effective>=8 and len(calendar)>=block:
-                observed=sum(x[0] for x in a)/na-sum(x[0] for x in b)/nb
-                sims=[]
-                for _ in range(reps):
-                    ids=[]
-                    while len(ids)<len(calendar):
-                        j=rng.randrange(len(calendar)-block+1); ids.extend(range(j,j+block))
-                    ids=ids[:len(calendar)]
-                    an=sum(a[i][1] for i in ids); bn=sum(b[i][1] for i in ids)
-                    if an and bn:sims.append(sum(a[i][0] for i in ids)/an-sum(b[i][0] for i in ids)/bn)
-                if len(sims)>=.95*reps:
-                    sims.sort()
-                    row.update(excess=observed,ci95=[sims[int(.025*(len(sims)-1))],sims[int(.975*(len(sims)-1))]],p=(1+sum(abs(x-observed)>=abs(observed) for x in sims))/(1+len(sims)))
-            results.append(row)
-    family=3*(len(sector_results)+1)
-    running=0.
-    for i,row in enumerate(sorted((r for r in results if r['p'] is not None),key=lambda r:r['p'])):
-        running=max(running,min(1.,(family-i)*row['p']));row['holm_p']=running
-    inference=dict(status='withheld',reason='Exploratory bootstrap; independent validation and official data verification pending',family_size=family,alpha=.05,adjustment='Holm',block_sessions=block,replicates=reps,minimum_effective_blocks=8,results=results,qualified=[])
+    def infer(block):
+        rng=random.Random(777+block)
+        calendar=[d for d in dates if d>=cutoff]
+        reps=1999
+        results=[]
+        for scope, g in sorted(daily.items()):
+            for k in ('doji','bullish','bearish'):
+                a=[g.get(k,{}).get(d,[0.,0]) for d in calendar]
+                b=[g.get('baseline',{}).get(d,[0.,0]) for d in calendar]
+                na=sum(x[1] for x in a); nb=sum(x[1] for x in b)
+                effective=sum(any(x[1] for x in a[i:i+block]) and any(x[1] for x in b[i:i+block]) for i in range(0,len(calendar),block))
+                row=dict(scope=scope,pattern=k,n=na,baseline_n=nb,effective_blocks=effective,calendar_sessions=len(calendar),block_coverage_only=True,ci95=None,p=None,holm_p=None)
+                if na>=30 and nb>=30 and effective>=8 and len(calendar)>=block:
+                    observed=sum(x[0] for x in a)/na-sum(x[0] for x in b)/nb
+                    sims=[]
+                    for _ in range(reps):
+                        ids=[]
+                        while len(ids)<len(calendar):
+                            j=rng.randrange(len(calendar)-block+1); ids.extend(range(j,j+block))
+                        ids=ids[:len(calendar)]
+                        an=sum(a[i][1] for i in ids); bn=sum(b[i][1] for i in ids)
+                        if an and bn:sims.append(sum(a[i][0] for i in ids)/an-sum(b[i][0] for i in ids)/bn)
+                    if len(sims)>=.95*reps:
+                        sims.sort()
+                        row.update(excess=observed,ci95=[sims[int(.025*(len(sims)-1))],sims[int(.975*(len(sims)-1))]],p=(1+sum(abs(x-observed)>=abs(observed) for x in sims))/(1+len(sims)))
+                results.append(row)
+        family=3*(len(sector_results)+1)
+        running=0.
+        for i,row in enumerate(sorted((r for r in results if r['p'] is not None),key=lambda r:r['p'])):
+            running=max(running,min(1.,(family-i)*row['p']));row['holm_p']=running
+        return dict(status='withheld',reason='Exploratory bootstrap; independent validation and official data verification pending',family_size=family,alpha=.05,adjustment='Holm',block_sessions=block,replicates=reps,minimum_effective_blocks=8,results=results,qualified=[])
+    inference=infer(10)
+    inference['block_sensitivity']={str(b):infer(b) for b in (5,15,20)}
     return dict(inference=inference,walk_forward=walk,walk_forward_windows=[dict(start=boundaries[j],end_exclusive=boundaries[j+1],groups={k:summary(v) for k,v in folds.get(str(j),{}).items()}) for j in range(4)],as_of=snap['as_of'],generated_at=datetime.now(timezone.utc).isoformat(),cutoff=cutoff,stocks=len(charts),candles=sum(len(a) for s,a in charts),signals=[],groups=out,sectors=sector_results,cost_per_side=.005,minimum_per_stock={'train':30,'holdout':20},method='common calendar; non-overlapping per stock and pattern')
 if __name__=='__main__':
     (ROOT/'pattern-audit.json').write_text(json.dumps(build(),allow_nan=False,indent=2))
