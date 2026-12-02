@@ -3,6 +3,7 @@ on:
   push:
     branches: [v12-pro-development]
     paths:
+      - research/pattern_report.py
       - research/technical_snapshot.py
       - research/test_technical_snapshot.py
       - .github/workflows/technical-snapshot.yml
@@ -27,10 +28,11 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest discover -s research -p 'test_technical_snapshot.py'
       - run: python research/technical_snapshot.py
+      - run: python research/pattern_report.py
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add research/technical-snapshot.json research/charts
+          git add research/technical-snapshot.json research/charts research/pattern-audit.json
           if ! git diff --cached --quiet; then
             git commit -m "Refresh independent technical snapshot"
             for attempt in 1 2 3; do
@@ -48,3 +50,4 @@ jobs:
           path: |
             research/technical-snapshot.json
             research/charts/
+            research/pattern-audit.json
