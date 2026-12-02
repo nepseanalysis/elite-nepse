@@ -104,3 +104,34 @@ def recover(day,manifest,read,base,expected_turnover=None):
             return buf,dict(date=day,collection_date=label,unique_contracts=len(alt),quantity=sum(int(v[5]) for v in alt.values()),turnover=str(sum(Decimal(v[7]) for v in alt.values())),added_contracts=len(alt)-len(primary),benchmark_turnover=str(expected_turnover),sha256=hashlib.sha256(raw).hexdigest(),independently_verified=False,agreement="third-party contract overlap; benchmark turnover checked when supplied")
         except Exception as e: errors.append(label+": "+str(e))
     raise ValueError("Unreconciled "+day+": "+"; ".join(errors))
+
+def compare_authorized_csv(primary_raw, secondary_raw, day, expected_turnover):
+    """Compare locally supplied canonical CSVs; caller must have data usage rights.
+    No network access or publication is performed here.
+    """
+    primary = normalize(primary_raw, day, collection_label=True)
+    secondary_rows = normalize(secondary_raw, day)
+    missing = secondary_rows.keys() - primary.keys()
+    absent = primary.keys() - secondary_rows.keys()
+    conflicts = sorted(k for k in primary.keys() & secondary_rows.keys()
+                       if primary[k] != secondary_rows[k])
+    expected = Decimal(str(expected_turnover))
+    if not expected.is_finite() or expected <= 0:
+        raise ValueError("Invalid expected turnover")
+    primary_total = sum(Decimal(v[7]) for v in primary.values())
+    secondary_total = sum(Decimal(v[7]) for v in secondary_rows.values())
+    report = dict(date=day, primary_contracts=len(primary),
+                  secondary_contracts=len(secondary_rows),
+                  additional_ids=sorted(missing), absent_ids=sorted(absent),
+                  conflict_ids=conflicts,
+                  additional_turnover=str(sum((Decimal(secondary_rows[k][7]) for k in missing), Decimal(0))),
+                  primary_gap=str(expected-primary_total),
+                  secondary_gap=str(expected-secondary_total),
+                  officially_verified=False)
+    try:
+        validated_superset(primary, secondary_rows, day, expected)
+    except ValueError as exc:
+        report.update(status="blocked", reason=str(exc))
+    else:
+        report.update(status="reconciled")
+    return report
