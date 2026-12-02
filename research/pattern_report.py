@@ -56,6 +56,9 @@ def build():
         candidates=[k for k in ('doji','bullish') if train.get(k,{}).get('n',0)>=30 and baseline is not None and train[k]['mean_net_long']>max(0,baseline)]
         chosen=max(candidates,key=lambda k:train[k]['mean_net_long'],default=None)
         walk.append(dict(start=start,end_exclusive=end,train=train,test=test,selected=chosen,selected_test=test.get(chosen) if chosen else None,minimum_test=20))
-    return dict(walk_forward=walk,walk_forward_windows=[dict(start=boundaries[j],end_exclusive=boundaries[j+1],groups={k:summary(v) for k,v in folds.get(str(j),{}).items()}) for j in range(4)],as_of=snap['as_of'],generated_at=datetime.now(timezone.utc).isoformat(),cutoff=cutoff,stocks=len(charts),candles=sum(len(a) for s,a in charts),signals=[],groups=out,sectors=sector_results,cost_per_side=.005,minimum_per_stock={'train':30,'holdout':20},method='common calendar; non-overlapping per stock and pattern')
+    # Dependence across stocks and dates invalidates naive independent-event p-values.
+    # Fail closed until a calendar-block inference procedure is validated.
+    inference=dict(status='withheld',reason='Cross-stock dependence, serial dependence and multiple comparisons require validated calendar-block inference',family_size=3*len(sector_results)+3,alpha=.05,adjustment='Holm required before qualification',qualified=[])
+    return dict(inference=inference,walk_forward=walk,walk_forward_windows=[dict(start=boundaries[j],end_exclusive=boundaries[j+1],groups={k:summary(v) for k,v in folds.get(str(j),{}).items()}) for j in range(4)],as_of=snap['as_of'],generated_at=datetime.now(timezone.utc).isoformat(),cutoff=cutoff,stocks=len(charts),candles=sum(len(a) for s,a in charts),signals=[],groups=out,sectors=sector_results,cost_per_side=.005,minimum_per_stock={'train':30,'holdout':20},method='common calendar; non-overlapping per stock and pattern')
 if __name__=='__main__':
     (ROOT/'pattern-audit.json').write_text(json.dumps(build(),allow_nan=False,indent=2))
