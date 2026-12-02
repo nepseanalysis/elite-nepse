@@ -34,5 +34,8 @@ def main():
         except Exception: return symbol,[]
     with ThreadPoolExecutor(max_workers=6) as pool: rows=dict(pool.map(load,symbols))
     out=snapshot(benchmark,rows,datetime.now(ZoneInfo("Asia/Kathmandu")))
+    metadata={r["symbol"]:r for r in ref}
+    for stock in out["stocks"]:
+        stock["sector"]=metadata.get(stock["symbol"],{}).get("sector") or "Unknown"
     Path("research/technical-snapshot.json").write_text(json.dumps(out,indent=2,allow_nan=False))
 if __name__=="__main__": main()
