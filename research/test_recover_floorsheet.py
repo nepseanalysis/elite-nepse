@@ -29,3 +29,15 @@ class RecoveryTests(unittest.TestCase):
         def read(url):
             return json.dumps({"siblings":[{"rfilename":"floorsheet/"+D+".csv.gz"}]}).encode() if "/api/" in url else gzip.compress((H+R).encode())
         self.assertEqual(secondary(read,D),(H+R).encode())
+    def test_parquet_mapping(self):
+        import io, pyarrow as pa, pyarrow.parquet as pq
+        from recover_floorsheet import parquet_csv
+        row=dict(business_date=D,contract_id="20261130001",stock_symbol="ABC",buyer_member_id=1,seller_member_id=2,contract_quantity=10,contract_rate=100,contract_amount=1000)
+        buf=io.BytesIO(); pq.write_table(pa.Table.from_pylist([row]),buf)
+        self.assertEqual(normalize(parquet_csv(buf.getvalue(),D),D),normalize((H+R).encode(),D))
+    def test_parquet_wrong_date(self):
+        import io, pyarrow as pa, pyarrow.parquet as pq
+        from recover_floorsheet import parquet_csv
+        row=dict(business_date="2026-12-01",contract_id="20261130001",stock_symbol="ABC",buyer_member_id=1,seller_member_id=2,contract_quantity=10,contract_rate=100,contract_amount=1000)
+        buf=io.BytesIO(); pq.write_table(pa.Table.from_pylist([row]),buf)
+        with self.assertRaises(ValueError): parquet_csv(buf.getvalue(),D)
