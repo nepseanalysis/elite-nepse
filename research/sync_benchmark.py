@@ -1,6 +1,7 @@
 import csv, io, json, math, datetime as dt
 from pathlib import Path
 from urllib.request import urlopen
+from urllib.error import URLError
 from zoneinfo import ZoneInfo
 from decimal import Decimal
 
@@ -56,18 +57,34 @@ def merge(old, *feeds):
         return old
     return dict(old, verified=False, matched_rows=len(rows), rows=[rows[k] for k in sorted(rows)])
 
+def load_feeds(old, cutoff, opener=urlopen):
+    feeds = []
+    for i, url in enumerate(URLS):
+        try:
+            with opener(url, timeout=45) as response:
+                raw = response.read().decode("utf-8-sig")
+        except (URLError, TimeoutError, ConnectionError) as exc:
+            print(f"Provider unavailable: {url}: {exc}")
+            continue
+        # Invalid data is not an outage: fail closed on schema or validation errors.
+        feed = parse(raw, cutoff,
+                     dt.date.fromisoformat(old["rows"][-1]["date"]),
+                     {r["date"] for r in old["rows"]},
+                     "date" if i == 2 else "published_date",
+                     "traded_amount" if i == 0 else "turnover")
+        if feed:
+            feeds.append(feed)
+        else:
+            print(f"Provider returned no eligible rows: {url}")
+    if len(feeds) < 2:
+        raise ValueError("Insufficient benchmark providers; existing file preserved")
+    return feeds
+
 def main():
     now = dt.datetime.now(ZoneInfo("Asia/Kathmandu"))
     cutoff = now.date() if now.hour >= 16 else now.date()-dt.timedelta(days=1)
     old = json.loads(PATH.read_text())
-    feeds = []
-    for i, url in enumerate(URLS):
-        with urlopen(url, timeout=45) as response:
-            feeds.append(parse(response.read().decode("utf-8-sig"), cutoff,
-                               dt.date.fromisoformat(old["rows"][-1]["date"]),
-                               {r["date"] for r in old["rows"]},
-                               "date" if i == 2 else "published_date",
-                               "traded_amount" if i == 0 else "turnover"))
+    feeds = load_feeds(old, cutoff)
     new = merge(old, *feeds)
     if new != old:
         tmp = PATH.with_suffix(".tmp")
