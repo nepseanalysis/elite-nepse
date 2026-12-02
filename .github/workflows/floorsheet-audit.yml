@@ -5,6 +5,7 @@ on:
     paths:
       - 'research/audit_floorsheet.py'
       - 'research/report_broker_flow.py'
+      - 'research/multi_factor.py'
       - 'research/broker_intelligence.py'
       - 'research/test_broker_intelligence.py'
       - '.github/workflows/floorsheet-audit.yml'
@@ -23,9 +24,11 @@ jobs:
       - run: python -m unittest discover -s research -p 'test_broker_intelligence.py'
       - run: python research/audit_floorsheet.py
       - run: python research/report_broker_flow.py
+      - run: python research/multi_factor.py
       - uses: actions/upload-artifact@v4
         with:
           name: floorsheet-audit
           path: |
             floorsheet-audit.json
             broker-flow-report.json
+            multi-factor-report.json
