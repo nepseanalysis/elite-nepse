@@ -55,7 +55,7 @@ def normalize(raw, day, collection_label=False):
     for r in csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))):
         key=r["contract_no"].strip()
         declared=r.get("calculation_date",r.get("date",""))[:10]
-        if not key.startswith(day.replace("-","")) or (not collection_label and declared!=day):
+        if not key.isascii() or not key.isdigit() or len(key) <= 8 or not key.startswith(day.replace("-","")) or (not collection_label and declared!=day):
             raise ValueError("Contract date mismatch")
         v=(day,key,r["stock_symbol"].strip().upper(),str(int(r["buyer"])),str(int(r["seller"])),str(int(r["quantity"].replace(",",""))),str(Decimal(r["rate"].replace(",","")).normalize()),str(Decimal(r["amount"].replace(",","")).normalize()))
         q=int(v[5]); rate=Decimal(v[6]); amount=Decimal(v[7])
@@ -80,7 +80,20 @@ def validated_superset(primary,alt,day,expected_turnover):
     return reconcile(alt,alt,day)
 
 def recover(day,manifest,read,base,expected_turnover=None):
-    alt=normalize(secondary(read,day),day)
+    try:
+        alt=normalize(secondary(read,day),day)
+    except Exception as exc:
+        evidence=[]
+        for label in sorted(k for k in manifest if day<=k)[:4]:
+            try:
+                raw=read(base+"data/floorsheet/floorsheet_"+label+".csv")
+                if len(raw)!=manifest[label]["size_bytes"]: raise ValueError("Size mismatch")
+                primary=normalize(raw,day,collection_label=True)
+                total=sum(Decimal(v[7]) for v in primary.values())
+                evidence.append(dict(collection_date=label,contracts=len(primary),turnover=str(total),sha256=hashlib.sha256(raw).hexdigest(),gap=str(Decimal(str(expected_turnover))-total) if expected_turnover is not None else None))
+            except Exception as err:
+                evidence.append(dict(collection_date=label,error=str(err)))
+        raise ValueError(f"{exc}; primary evidence={json.dumps(evidence)}") from exc
     errors=[]
     for label in sorted(k for k in manifest if day<=k)[:4]:
         try:
