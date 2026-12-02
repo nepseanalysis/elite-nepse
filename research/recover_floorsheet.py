@@ -2,6 +2,7 @@ import csv, io, hashlib
 from decimal import Decimal
 from urllib.request import urlopen
 import json
+import gzip
 from urllib.parse import quote
 from broker_intelligence import aggregate
 
@@ -13,9 +14,10 @@ def secondary(read,day):
     for dataset in (DATASET,"AnkitSanjyal/nepse-market-data"):
         try:
             meta=json.loads(read("https://huggingface.co/api/datasets/"+dataset))
-            paths=[r["rfilename"] for r in meta.get("siblings",[]) if r["rfilename"].lower().endswith(".csv") and (day in r["rfilename"] or day.replace("-","") in r["rfilename"])]
+            paths=[r["rfilename"] for r in meta.get("siblings",[]) if r["rfilename"].lower().endswith((".csv",".csv.gz")) and (day in r["rfilename"] or day.replace("-","") in r["rfilename"])]
             if len(paths)!=1: raise ValueError("dated CSV matches="+str(paths)+"; sample files="+str([r["rfilename"] for r in meta.get("siblings",[])][:12]))
             raw=read("https://huggingface.co/datasets/"+dataset+"/resolve/main/"+quote(paths[0],safe="/"))
+            if paths[0].endswith(".gz"): raw=gzip.decompress(raw)
             normalize(raw,day)
             return raw
         except Exception as e: errors.append(dataset+": "+str(e))
