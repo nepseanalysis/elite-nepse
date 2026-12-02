@@ -1,0 +1,36 @@
+name: V12 scanner browser tests
+on:
+  push:
+    branches: [v12-pro-development]
+    paths:
+      - scanner.html
+      - index.html
+      - tests/scanner.spec.cjs
+      - research/scanner-dashboard.json
+      - .github/workflows/scanner-browser-tests.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    if: github.ref == 'refs/heads/v12-pro-development'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save @playwright/test@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/scanner-server.log 2>&1 &
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/scanner.html >/dev/null && break; sleep 1; done
+          npx playwright test tests/scanner.spec.cjs --reporter=list,html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scanner-browser-report
+          path: |
+            playwright-report/
+            test-results/
