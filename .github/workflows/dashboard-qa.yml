@@ -1,0 +1,53 @@
+name: Dashboard quality checks
+on:
+  push:
+    paths: ['index.html', '.github/workflows/dashboard-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate dashboard scripts and technical calculations
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const vm = require('node:vm');
+          const assert = require('node:assert/strict');
+          const html = fs.readFileSync('index.html','utf8');
+          const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(m=>m[1]);
+          assert(scripts.length >= 3);
+          scripts.forEach((s,i)=>new vm.Script(s,{filename:'inline-'+i+'.js'}));
+          const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
+          for(const id of ['v11Canvas','v11Range','v64Signal','v66Integrated','coSignal','coRows']) assert.equal(ids.filter(x=>x===id).length,1,id);
+          const chart = scripts.find(s=>s.includes('function technical(i)'));
+          const start=chart.indexOf('function sma('), end=chart.indexOf('function technical(');
+          assert(start>=0 && end>start);
+          const ctx=vm.createContext({valid:Number.isFinite});
+          vm.runInContext(chart.slice(start,end),ctx);
+          const rows=Array.from({length:220},(_,i)=>({c:100+i,v:1000}));
+          const a=ctx.calc(rows);
+          assert.equal(a.rsi[219],100);
+          assert.equal(a.SMA20[219],309.5);
+          assert.equal(a.SMA200[219],219.5);
+          assert(Math.abs(a.mac[219]-7)<1e-8);
+          assert.equal(a.vol[219],1000);
+          assert(a.upper[219]>a.SMA20[219] && a.lower[219]<a.SMA20[219]);
+          const main=scripts.find(s=>s.includes('function coScore('));
+          const co=main.slice(main.indexOf('function coScore('),main.indexOf('function coRender('));
+          vm.runInContext(co,ctx);
+          const session=()=>new Map([['TEST',{volume:10000,same:0,brokers:new Map([[1,{buy:2000,sell:0,buyValue:200000,sellValue:0}]])}]]);
+          const sessions=[session(),session(),session()];
+          const b=ctx.coScore(sessions,true)[0];
+          assert.equal(b.signal,'BUY');
+          assert.equal(b.net,6000);
+          assert.equal(b.netValue,600000);
+          assert.equal(ctx.coScore(sessions,false)[0].signal,'INSUFFICIENT');
+          console.log('Dashboard syntax, required IDs, indicators and broker fixtures passed');
+          NODE
