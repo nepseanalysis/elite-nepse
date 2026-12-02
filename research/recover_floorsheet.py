@@ -32,6 +32,12 @@ def secondary(read,day):
             normalize(raw,day)
             return raw
         except Exception as e: errors.append(dataset+": "+str(e))
+    try:
+        raw=read("https://raw.githubusercontent.com/socrateai-official/nepse-open-data/main/floorsheet/floorsheet_"+day+".csv")
+        normalize(raw,day)
+        return raw
+    except Exception as e:
+        errors.append("socrateai-official/nepse-open-data: "+str(e))
     raise ValueError("Secondary archive unavailable for "+day+": "+"; ".join(errors))
 FIELDS=["date","contract_no","stock_symbol","buyer","seller","quantity","rate","amount"]
 
