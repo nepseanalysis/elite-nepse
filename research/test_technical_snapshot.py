@@ -23,3 +23,15 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(t["relative_volume"],1)
         self.assertIn("ema50",t)
         self.assertIn("support",t)
+
+    def test_chart_matches_snapshot(self):
+        from technical_snapshot import chart_history
+        from full_market import extra
+        now=datetime(2026,12,2,17)
+        rows=[dict(published_date=(now.date()-timedelta(days=79-i)).isoformat(),close=100+i%7+i/2,open=100+i%7+i/2,high=102+i%7+i/2,low=98+i%7+i/2,traded_quantity=100+i) for i in range(80)]
+        day=now.date().isoformat()
+        bars=chart_history(rows,day)
+        t=extra(rows,day)
+        for key in ("close","rsi","macd","histogram","ema20","ema50","upper","lower"):
+            self.assertAlmostEqual(bars[-1][key],t[key])
+        self.assertEqual(bars[-1]["date"],day)
