@@ -17,6 +17,7 @@
         "effective_blocks": 9,
         "calendar_sessions": 95,
         "block_coverage_only": true,
+        "estimated_effective_sessions": 95.0,
         "ci95": [
           -0.8690067860284659,
           0.29086273590278316
@@ -33,6 +34,7 @@
         "effective_blocks": 9,
         "calendar_sessions": 95,
         "block_coverage_only": true,
+        "estimated_effective_sessions": 95.0,
         "ci95": [
           -0.5438698192470626,
           0.44055058037728223
@@ -49,6 +51,7 @@
         "effective_blocks": 9,
         "calendar_sessions": 95,
         "block_coverage_only": true,
+        "estimated_effective_sessions": 95.0,
         "ci95": [
           -0.7821279677250701,
           0.40222276380320415
@@ -65,6 +68,7 @@
         "effective_blocks": 9,
         "calendar_sessions": 95,
         "block_coverage_only": true,
+        "estimated_effective_sessions": 95.0,
         "ci95": [
           -0.8819985094267513,
           0.9642241749433191
@@ -81,6 +85,7 @@
         "effective_blocks": 9,
         "calendar_sessions": 95,
         "block_coverage_only": true,
+        "estimated_effective_sessions": 95.0,
         "ci95": [
           -1.006588103933083,
           0.5215734855357166
@@ -97,6 +102,7 @@
         "effective_blocks": 9,
         "calendar_sessions": 95,
         "block_coverage_only": true,
+        "estimated_effective_sessions": 95.0,
         "ci95": [
           -2.1141645104548146,
           0.10669042420498709
@@ -113,6 +119,7 @@
         "effective_blocks": 9,
         "calendar_sessions": 95,
         "block_coverage_only": true,
+        "estimated_effective_sessions": 95.0,
         "ci95": [
           -1.3871975321201941,
           0.17446166675128572
@@ -129,6 +136,7 @@
         "effective_blocks": 9,
         "calendar_sessions": 95,
         "block_coverage_only": true,
+        "estimated_effective_sessions": 95.0,
         "ci95": [
           -1.9076180352542615,
           0.13796149882247466
@@ -145,6 +153,7 @@
         "effective_blocks": 9,
         "calendar_sessions": 95,
         "block_coverage_only": true,
+        "estimated_effective_sessions": 95.0,
         "ci95": [
           -2.4215161039685267,
           0.17952362528893195
@@ -161,6 +170,7 @@
         "effective_blocks": 9,
         "calendar_sessions": 95,
         "block_coverage_only": true,
+        "estimated_effective_sessions": 95.0,
         "ci95": [
           -0.901936505362066,
           0.8334957476892292
@@ -177,6 +187,7 @@
         "effective_blocks": 9,
         "calendar_sessions": 95,
         "block_coverage_only": true,
+        "estimated_effective_sessions": 95.0,
         "ci95": [
           -0.75473624536769,
           1.4460311189977677
@@ -193,6 +204,7 @@
         "effective_blocks": 9,
         "calendar_sessions": 95,
         "block_coverage_only": true,
+        "estimated_effective_sessions": 84.49923465989623,
         "ci95": [
           -1.5649982967538192,
           1.4141779023314542
@@ -209,6 +221,7 @@
         "effective_blocks": 9,
         "calendar_sessions": 95,
         "block_coverage_only": true,
+        "estimated_effective_sessions": 95.0,
         "ci95": [
           -1.2354479735381496,
           0.743663999626204
@@ -225,6 +238,7 @@
         "effective_blocks": 9,
         "calendar_sessions": 95,
         "block_coverage_only": true,
+        "estimated_effective_sessions": 95.0,
         "ci95": [
           -1.935316338010454,
           0.902123785547361
@@ -241,6 +255,7 @@
         "effective_blocks": 9,
         "calendar_sessions": 95,
         "block_coverage_only": true,
+        "estimated_effective_sessions": 95.0,
         "ci95": [
           -0.7927062828273108,
           2.329304473819786
@@ -257,6 +272,7 @@
         "effective_blocks": 9,
         "calendar_sessions": 95,
         "block_coverage_only": true,
+        "estimated_effective_sessions": 95.0,
         "ci95": [
           -1.2547569184655625,
           0.6592542481558129
@@ -273,6 +289,7 @@
         "effective_blocks": 9,
         "calendar_sessions": 95,
         "block_coverage_only": true,
+        "estimated_effective_sessions": 95.0,
         "ci95": [
           -0.6400411617515864,
           0.6562653224100048
@@ -289,6 +306,7 @@
         "effective_blocks": 9,
         "calendar_sessions": 95,
         "block_coverage_only": true,
+        "estimated_effective_sessions": 95.0,
         "ci95": [
           -0.9790375807633656,
           0.8996923499803704
@@ -305,6 +323,7 @@
         "effective_blocks": 9,
         "calendar_sessions": 95,
         "block_coverage_only": true,
+        "estimated_effective_sessions": 95.0,
         "ci95": [
           -1.0855247657988545,
           1.6152872539790597
@@ -321,6 +340,7 @@
         "effective_blocks": 9,
         "calendar_sessions": 95,
         "block_coverage_only": true,
+        "estimated_effective_sessions": 95.0,
         "ci95": null,
         "p": null,
         "holm_p": null
@@ -333,6 +353,7 @@
         "effective_blocks": 9,
         "calendar_sessions": 95,
         "block_coverage_only": true,
+        "estimated_effective_sessions": 95.0,
         "ci95": null,
         "p": null,
         "holm_p": null
@@ -345,6 +366,7 @@
         "effective_blocks": 9,
         "calendar_sessions": 95,
         "block_coverage_only": true,
+        "estimated_effective_sessions": 95.0,
         "ci95": [
           -1.0568351956891655,
           0.3934033001378161
@@ -361,6 +383,7 @@
         "effective_blocks": 9,
         "calendar_sessions": 95,
         "block_coverage_only": true,
+        "estimated_effective_sessions": 95.0,
         "ci95": [
           -1.8417504117590529,
           0.21019835369634232
@@ -377,6 +400,7 @@
         "effective_blocks": 9,
         "calendar_sessions": 95,
         "block_coverage_only": true,
+        "estimated_effective_sessions": 95.0,
         "ci95": [
           -1.5585028845071478,
           0.5000441832005958
@@ -393,6 +417,7 @@
         "effective_blocks": 9,
         "calendar_sessions": 95,
         "block_coverage_only": true,
+        "estimated_effective_sessions": 90.09980774774813,
         "ci95": [
           -3.1854925466775206,
           0.04068568478415702
@@ -409,6 +434,7 @@
         "effective_blocks": 9,
         "calendar_sessions": 95,
         "block_coverage_only": true,
+        "estimated_effective_sessions": 87.11321878238323,
         "ci95": [
           -1.9554362882560787,
           1.1786794695876828
@@ -425,6 +451,7 @@
         "effective_blocks": 9,
         "calendar_sessions": 95,
         "block_coverage_only": true,
+        "estimated_effective_sessions": 92.50252352674993,
         "ci95": [
           -2.7516595616338106,
           1.6561569759509651
@@ -441,6 +468,7 @@
         "effective_blocks": 9,
         "calendar_sessions": 95,
         "block_coverage_only": true,
+        "estimated_effective_sessions": 95.0,
         "ci95": [
           -0.518063960502825,
           0.37381914357911805
@@ -457,6 +485,7 @@
         "effective_blocks": 9,
         "calendar_sessions": 95,
         "block_coverage_only": true,
+        "estimated_effective_sessions": 95.0,
         "ci95": [
           -0.8718133057636458,
           0.37243956339070156
@@ -473,6 +502,7 @@
         "effective_blocks": 9,
         "calendar_sessions": 95,
         "block_coverage_only": true,
+        "estimated_effective_sessions": 95.0,
         "ci95": [
           -1.1006889868816576,
           0.5535381644025097
@@ -489,6 +519,7 @@
         "effective_blocks": 9,
         "calendar_sessions": 95,
         "block_coverage_only": true,
+        "estimated_effective_sessions": 95.0,
         "ci95": [
           -0.86524012558239,
           0.8671876209242275
@@ -505,6 +536,7 @@
         "effective_blocks": 9,
         "calendar_sessions": 95,
         "block_coverage_only": true,
+        "estimated_effective_sessions": 95.0,
         "ci95": [
           0.037730012084263465,
           2.501766419826709
@@ -521,6 +553,7 @@
         "effective_blocks": 9,
         "calendar_sessions": 95,
         "block_coverage_only": true,
+        "estimated_effective_sessions": 95.0,
         "ci95": [
           -0.3752114825102507,
           1.335274443274593
@@ -537,6 +570,7 @@
         "effective_blocks": 9,
         "calendar_sessions": 95,
         "block_coverage_only": true,
+        "estimated_effective_sessions": 95.0,
         "ci95": null,
         "p": null,
         "holm_p": null
@@ -549,6 +583,7 @@
         "effective_blocks": 3,
         "calendar_sessions": 95,
         "block_coverage_only": true,
+        "estimated_effective_sessions": 84.52704426649566,
         "ci95": null,
         "p": null,
         "holm_p": null
@@ -561,6 +596,7 @@
         "effective_blocks": 5,
         "calendar_sessions": 95,
         "block_coverage_only": true,
+        "estimated_effective_sessions": 78.13368892977094,
         "ci95": null,
         "p": null,
         "holm_p": null
@@ -573,6 +609,7 @@
         "effective_blocks": 9,
         "calendar_sessions": 95,
         "block_coverage_only": true,
+        "estimated_effective_sessions": 95.0,
         "ci95": [
           -1.3854286773549065,
           0.7226550162773449
@@ -589,6 +626,7 @@
         "effective_blocks": 8,
         "calendar_sessions": 95,
         "block_coverage_only": true,
+        "estimated_effective_sessions": 95.0,
         "ci95": null,
         "p": null,
         "holm_p": null
@@ -601,6 +639,7 @@
         "effective_blocks": 9,
         "calendar_sessions": 95,
         "block_coverage_only": true,
+        "estimated_effective_sessions": 95.0,
         "ci95": [
           -1.1879897392964323,
           2.0680000351129517
@@ -630,6 +669,7 @@
             "effective_blocks": 18,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": [
               -1.0768415354142962,
               0.48780767361491884
@@ -646,6 +686,7 @@
             "effective_blocks": 18,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": [
               -0.8113180524484976,
               0.6281868091465959
@@ -662,6 +703,7 @@
             "effective_blocks": 18,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": [
               -1.1745200865865426,
               0.6167438669435654
@@ -678,6 +720,7 @@
             "effective_blocks": 15,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": [
               -1.0070935899636773,
               0.9953884805535852
@@ -694,6 +737,7 @@
             "effective_blocks": 15,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": [
               -1.1990149671148338,
               0.7814205068030156
@@ -710,6 +754,7 @@
             "effective_blocks": 15,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": [
               -2.1095762225366803,
               0.19073456217032825
@@ -726,6 +771,7 @@
             "effective_blocks": 15,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": [
               -1.5646722265842017,
               0.29474280952018117
@@ -742,6 +788,7 @@
             "effective_blocks": 14,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": [
               -2.208938316778478,
               0.22486034021346324
@@ -758,6 +805,7 @@
             "effective_blocks": 13,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": [
               -2.633208602333293,
               0.46338303142121473
@@ -774,6 +822,7 @@
             "effective_blocks": 17,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": [
               -1.1035757189495927,
               0.9755269309767014
@@ -790,6 +839,7 @@
             "effective_blocks": 16,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": [
               -0.8688434005970138,
               1.5917678213947055
@@ -806,6 +856,7 @@
             "effective_blocks": 12,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 84.49923465989623,
             "ci95": [
               -1.551362722802532,
               1.674024247517571
@@ -822,6 +873,7 @@
             "effective_blocks": 17,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": [
               -1.5279285721629812,
               0.8503791436772381
@@ -838,6 +890,7 @@
             "effective_blocks": 15,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": [
               -2.0306921208202318,
               0.7934012438648996
@@ -854,6 +907,7 @@
             "effective_blocks": 13,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": [
               -0.9149402474664812,
               2.69058221765427
@@ -870,6 +924,7 @@
             "effective_blocks": 18,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": [
               -1.4027553011068932,
               0.8371751700338333
@@ -886,6 +941,7 @@
             "effective_blocks": 18,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": [
               -0.9119659484871635,
               0.9008201576311239
@@ -902,6 +958,7 @@
             "effective_blocks": 18,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": [
               -1.448728968980325,
               1.0503647773638316
@@ -918,6 +975,7 @@
             "effective_blocks": 15,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": [
               -1.1771923693706308,
               1.7398255554392705
@@ -934,6 +992,7 @@
             "effective_blocks": 13,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -946,6 +1005,7 @@
             "effective_blocks": 10,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -958,6 +1018,7 @@
             "effective_blocks": 15,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": [
               -1.2799318885889768,
               0.43335192605007045
@@ -974,6 +1035,7 @@
             "effective_blocks": 13,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": [
               -1.9478131591033927,
               0.4547544333508602
@@ -990,6 +1052,7 @@
             "effective_blocks": 14,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": [
               -1.4542313967602327,
               0.6626343677314032
@@ -1006,6 +1069,7 @@
             "effective_blocks": 18,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 90.09980774774813,
             "ci95": [
               -3.087234657817872,
               0.0425068235053776
@@ -1022,6 +1086,7 @@
             "effective_blocks": 18,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 87.11321878238323,
             "ci95": [
               -1.7945396931239692,
               1.2235782342954953
@@ -1038,6 +1103,7 @@
             "effective_blocks": 16,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 92.50252352674993,
             "ci95": [
               -2.9060560743428567,
               1.5316214924712024
@@ -1054,6 +1120,7 @@
             "effective_blocks": 18,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": [
               -0.7569446597208345,
               0.4794509845307303
@@ -1070,6 +1137,7 @@
             "effective_blocks": 18,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": [
               -1.194186384854681,
               0.3926640104882073
@@ -1086,6 +1154,7 @@
             "effective_blocks": 18,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": [
               -1.3826967720475822,
               0.5419835493852849
@@ -1102,6 +1171,7 @@
             "effective_blocks": 15,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": [
               -1.1308129697389573,
               1.239211065933303
@@ -1118,6 +1188,7 @@
             "effective_blocks": 15,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": [
               -0.15277308924105326,
               2.7882002665592824
@@ -1134,6 +1205,7 @@
             "effective_blocks": 14,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": [
               -0.7242756103921844,
               1.7163056100305272
@@ -1150,6 +1222,7 @@
             "effective_blocks": 10,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1162,6 +1235,7 @@
             "effective_blocks": 3,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 84.52704426649566,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1174,6 +1248,7 @@
             "effective_blocks": 4,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 78.13368892977094,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1186,6 +1261,7 @@
             "effective_blocks": 15,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": [
               -1.8998480876960402,
               1.1396638069691645
@@ -1202,6 +1278,7 @@
             "effective_blocks": 12,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1214,6 +1291,7 @@
             "effective_blocks": 14,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": [
               -1.5292530192038414,
               2.2392201347789014
@@ -1243,6 +1321,7 @@
             "effective_blocks": 6,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1255,6 +1334,7 @@
             "effective_blocks": 6,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1267,6 +1347,7 @@
             "effective_blocks": 6,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1279,6 +1360,7 @@
             "effective_blocks": 6,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1291,6 +1373,7 @@
             "effective_blocks": 6,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1303,6 +1386,7 @@
             "effective_blocks": 6,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1315,6 +1399,7 @@
             "effective_blocks": 6,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1327,6 +1412,7 @@
             "effective_blocks": 6,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1339,6 +1425,7 @@
             "effective_blocks": 6,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1351,6 +1438,7 @@
             "effective_blocks": 6,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1363,6 +1451,7 @@
             "effective_blocks": 6,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1375,6 +1464,7 @@
             "effective_blocks": 6,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 84.49923465989623,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1387,6 +1477,7 @@
             "effective_blocks": 6,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1399,6 +1490,7 @@
             "effective_blocks": 6,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1411,6 +1503,7 @@
             "effective_blocks": 6,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1423,6 +1516,7 @@
             "effective_blocks": 6,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1435,6 +1529,7 @@
             "effective_blocks": 6,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1447,6 +1542,7 @@
             "effective_blocks": 6,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1459,6 +1555,7 @@
             "effective_blocks": 6,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1471,6 +1568,7 @@
             "effective_blocks": 6,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1483,6 +1581,7 @@
             "effective_blocks": 6,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1495,6 +1594,7 @@
             "effective_blocks": 6,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1507,6 +1607,7 @@
             "effective_blocks": 6,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1519,6 +1620,7 @@
             "effective_blocks": 6,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1531,6 +1633,7 @@
             "effective_blocks": 6,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 90.09980774774813,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1543,6 +1646,7 @@
             "effective_blocks": 6,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 87.11321878238323,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1555,6 +1659,7 @@
             "effective_blocks": 6,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 92.50252352674993,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1567,6 +1672,7 @@
             "effective_blocks": 6,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1579,6 +1685,7 @@
             "effective_blocks": 6,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1591,6 +1698,7 @@
             "effective_blocks": 6,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1603,6 +1711,7 @@
             "effective_blocks": 6,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1615,6 +1724,7 @@
             "effective_blocks": 6,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1627,6 +1737,7 @@
             "effective_blocks": 6,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1639,6 +1750,7 @@
             "effective_blocks": 6,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1651,6 +1763,7 @@
             "effective_blocks": 3,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 84.52704426649566,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1663,6 +1776,7 @@
             "effective_blocks": 4,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 78.13368892977094,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1675,6 +1789,7 @@
             "effective_blocks": 6,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1687,6 +1802,7 @@
             "effective_blocks": 6,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1699,6 +1815,7 @@
             "effective_blocks": 6,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1724,6 +1841,7 @@
             "effective_blocks": 5,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1736,6 +1854,7 @@
             "effective_blocks": 5,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1748,6 +1867,7 @@
             "effective_blocks": 5,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1760,6 +1880,7 @@
             "effective_blocks": 5,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1772,6 +1893,7 @@
             "effective_blocks": 5,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1784,6 +1906,7 @@
             "effective_blocks": 5,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1796,6 +1919,7 @@
             "effective_blocks": 5,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1808,6 +1932,7 @@
             "effective_blocks": 5,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1820,6 +1945,7 @@
             "effective_blocks": 5,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1832,6 +1958,7 @@
             "effective_blocks": 5,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1844,6 +1971,7 @@
             "effective_blocks": 5,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1856,6 +1984,7 @@
             "effective_blocks": 5,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 84.49923465989623,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1868,6 +1997,7 @@
             "effective_blocks": 5,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1880,6 +2010,7 @@
             "effective_blocks": 5,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1892,6 +2023,7 @@
             "effective_blocks": 5,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1904,6 +2036,7 @@
             "effective_blocks": 5,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1916,6 +2049,7 @@
             "effective_blocks": 5,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1928,6 +2062,7 @@
             "effective_blocks": 5,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1940,6 +2075,7 @@
             "effective_blocks": 5,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1952,6 +2088,7 @@
             "effective_blocks": 5,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1964,6 +2101,7 @@
             "effective_blocks": 5,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1976,6 +2114,7 @@
             "effective_blocks": 5,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -1988,6 +2127,7 @@
             "effective_blocks": 5,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -2000,6 +2140,7 @@
             "effective_blocks": 5,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -2012,6 +2153,7 @@
             "effective_blocks": 5,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 90.09980774774813,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -2024,6 +2166,7 @@
             "effective_blocks": 5,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 87.11321878238323,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -2036,6 +2179,7 @@
             "effective_blocks": 5,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 92.50252352674993,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -2048,6 +2192,7 @@
             "effective_blocks": 5,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -2060,6 +2205,7 @@
             "effective_blocks": 5,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -2072,6 +2218,7 @@
             "effective_blocks": 5,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -2084,6 +2231,7 @@
             "effective_blocks": 5,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -2096,6 +2244,7 @@
             "effective_blocks": 5,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -2108,6 +2257,7 @@
             "effective_blocks": 5,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -2120,6 +2270,7 @@
             "effective_blocks": 5,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -2132,6 +2283,7 @@
             "effective_blocks": 3,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 84.52704426649566,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -2144,6 +2296,7 @@
             "effective_blocks": 4,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 78.13368892977094,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -2156,6 +2309,7 @@
             "effective_blocks": 5,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -2168,6 +2322,7 @@
             "effective_blocks": 5,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -2180,6 +2335,7 @@
             "effective_blocks": 5,
             "calendar_sessions": 95,
             "block_coverage_only": true,
+            "estimated_effective_sessions": 95.0,
             "ci95": null,
             "p": null,
             "holm_p": null
@@ -2886,7 +3042,7 @@
     }
   ],
   "as_of": "2026-12-01",
-  "generated_at": "2026-12-02T11:56:16.346889+00:00",
+  "generated_at": "2026-12-02T11:57:07.503427+00:00",
   "cutoff": "2026-07-01",
   "stocks": 277,
   "candles": 71352,
