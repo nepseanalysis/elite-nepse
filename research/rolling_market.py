@@ -7,6 +7,7 @@ from urllib.request import urlopen
 from audit_floorsheet import BASE
 from multi_factor import BASE as PRICE
 from broker_intelligence import aggregate
+from recover_floorsheet import recover
 
 def select_sessions(rows, now):
     today=now.date().isoformat()
@@ -36,14 +37,12 @@ def main():
     manifest={r["date"]:r for r in json.loads(read(BASE+"docs/api/floorsheet/index.json"))}
     missing=[day for day in days if day not in manifest]
     Path("rolling-status.json").write_text(json.dumps(dict(checked_at=now.isoformat(),sessions=days,missing=missing,officially_verified=False,status="blocked" if missing else "checking"),indent=2))
-    if missing: raise ValueError("Missing required floorsheets: "+", ".join(missing))
     files={}; reports=[]; seen=set()
     for day in days:
-        if day not in manifest: raise ValueError("Missing required floorsheet "+day)
-        files[day],report=audit(read(BASE+"data/floorsheet/floorsheet_"+day+".csv"),day,manifest[day]["size_bytes"],seen)
+        files[day],report=recover(day,manifest,read,BASE)
         reports.append(report)
     flows=aggregate(files,days,confirmed_complete=True)
     if sum(r["buy_quantity"] for r in flows)!=sum(r["quantity"] for r in reports): raise ValueError("Quantity mismatch")
     Path("floorsheet-audit.json").write_text(json.dumps(reports))
-    Path("broker-flow-report.json").write_text(json.dumps(dict(sessions=days,source="third-party archive; benchmark-aligned, not officially verified",independently_verified=False,signals=[],flows=flows)))
+    Path("broker-flow-report.json").write_text(json.dumps(dict(sessions=days,source="two reconciled third-party archives; not officially verified",independently_verified=False,signals=[],flows=flows)))
 if __name__=="__main__": main()
