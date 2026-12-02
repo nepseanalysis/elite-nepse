@@ -2,17 +2,19 @@ import csv, io, json, math, datetime as dt
 from pathlib import Path
 from urllib.request import urlopen
 from zoneinfo import ZoneInfo
+from decimal import Decimal
 
 PATH = Path("research/benchmark_nepse.json")
 URLS = [
  "https://raw.githubusercontent.com/binayabaral/nepal-market-data/main/data/nepse/NEPSE_INDEX.csv",
  "https://raw.githubusercontent.com/SauravBhattarai19/trial_nepse/main/data/nepse-index.csv",
+ "https://raw.githubusercontent.com/srijankarki07/nepse-data/main/data/indices/nepse.csv",
 ]
 
-def parse(raw, cutoff, historical_through=None, protected_dates=()):
+def parse(raw, cutoff, historical_through=None, protected_dates=(), date_field="published_date", turnover_field=None):
     result = {}
     for row in csv.DictReader(io.StringIO(raw)):
-        day = dt.date.fromisoformat(row["published_date"])
+        day = dt.date.fromisoformat(row[date_field])
         if day > cutoff or day < dt.date(2025,1,1):
             continue
         o,h,l,c = (float(row[k]) for k in ("open","high","low","close"))
@@ -23,23 +25,33 @@ def parse(raw, cutoff, historical_through=None, protected_dates=()):
             raise ValueError(f"Invalid OHLC: {day}")
         key = day.isoformat()
         value = dict(date=key,open=o,high=h,low=l,ltp=c)
+        if turnover_field and (not historical_through or day > historical_through):
+            amount = Decimal(row[turnover_field])
+            if not amount.is_finite() or amount <= 0:
+                raise ValueError(f"Invalid turnover: {day}")
+            value["turnover"] = amount
         if key in result and result[key] != value:
             raise ValueError(f"Conflicting duplicate: {key}")
         result[key] = value
     return result
 
-def merge(old, a, b):
+def merge(old, *feeds):
     rows = {r["date"]:r for r in old["rows"]}
     latest = max(rows)
-    for day in sorted(a.keys() & b.keys()):
-        if a[day] != b[day]:
+    for day in sorted(set().union(*(f.keys() for f in feeds))):
+        candidates = [f[day] for f in feeds if day in f]
+        if len(candidates) < 2:
+            continue
+        prices = [{k:v for k,v in r.items() if k != "turnover"} for r in candidates]
+        amounts = {r["turnover"] for r in candidates if "turnover" in r}
+        if any(p != prices[0] for p in prices) or len(amounts) > 1:
             if day > latest:
                 raise ValueError(f"New source disagreement: {day}")
             continue
-        if day in rows and rows[day] != a[day]:
+        if day in rows and rows[day] != prices[0]:
             raise ValueError(f"Historical revision requires review: {day}")
         if day > latest:
-            rows[day] = a[day]
+            rows[day] = prices[0]
     if len(rows) == len(old["rows"]):
         return old
     return dict(old, verified=False, matched_rows=len(rows), rows=[rows[k] for k in sorted(rows)])
@@ -49,11 +61,13 @@ def main():
     cutoff = now.date() if now.hour >= 16 else now.date()-dt.timedelta(days=1)
     old = json.loads(PATH.read_text())
     feeds = []
-    for url in URLS:
+    for i, url in enumerate(URLS):
         with urlopen(url, timeout=45) as response:
             feeds.append(parse(response.read().decode("utf-8-sig"), cutoff,
                                dt.date.fromisoformat(old["rows"][-1]["date"]),
-                               {r["date"] for r in old["rows"]}))
+                               {r["date"] for r in old["rows"]},
+                               "date" if i == 2 else "published_date",
+                               "traded_amount" if i == 0 else "turnover"))
     new = merge(old, *feeds)
     if new != old:
         tmp = PATH.with_suffix(".tmp")
