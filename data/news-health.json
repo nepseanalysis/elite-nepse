@@ -1,28 +1,28 @@
 {
-  "checked_at": "2026-12-02T01:17:18.497599+00:00",
+  "checked_at": "2026-12-02T03:57:15.119987+00:00",
   "languages": {
     "en": {
-      "count": 697,
+      "count": 734,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
-          "new_unique": 6
+          "new_unique": 31
         },
         "Mero Lagani": {
           "status": "reachable",
-          "new_unique": 9
+          "new_unique": 2
         },
         "Nepse Alpha": {
           "status": "reachable",
-          "new_unique": 2
+          "new_unique": 0
         },
         "Nepal Stock Exchange": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Chukul": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Bizshala": {
           "status": "reachable",
@@ -30,7 +30,7 @@
         },
         "Share Hub": {
           "status": "reachable",
-          "new_unique": 10
+          "new_unique": 1
         },
         "Bizmandu": {
           "status": "reachable",
@@ -38,7 +38,7 @@
         },
         "Artha Sarokar": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Arthapath": {
           "status": "reachable",
@@ -46,11 +46,11 @@
         },
         "Clickmandu": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Financial Notices": {
           "status": "reachable",
-          "new_unique": 9
+          "new_unique": 0
         },
         "Bizpati": {
           "status": "reachable",
@@ -86,7 +86,7 @@
         },
         "Insurance Khabar": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Onlinekhabar": {
           "status": "reachable",
@@ -102,11 +102,11 @@
         },
         "Nepal Rastra Bank": {
           "status": "reachable",
-          "new_unique": 3
+          "new_unique": 1
         },
         "SEBON": {
           "status": "reachable",
-          "new_unique": 23
+          "new_unique": 0
         }
       }
     },
@@ -199,7 +199,7 @@
         },
         "Onlinekhabar": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Kantipur": {
           "status": "reachable",
