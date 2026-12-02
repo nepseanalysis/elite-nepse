@@ -97,3 +97,28 @@ class RecoveryTests(unittest.TestCase):
         result=compare_authorized_csv(primary,conflict,D,"2000")
         self.assertEqual(result["status"],"blocked")
         self.assertEqual(result["conflict_ids"],["20261130001"])
+
+    def test_offline_cli(self):
+        import tempfile, io, contextlib
+        from pathlib import Path
+        from recover_floorsheet import main
+        with tempfile.TemporaryDirectory() as directory:
+            p=Path(directory)/"primary.csv"
+            q=Path(directory)/"secondary.csv"
+            p.write_text(H+R)
+            q.write_text(H+R+R.replace("20261130001","20261130002"))
+            args=["--primary",str(p),"--secondary",str(q),"--date",D,"--turnover","2000","--authorized"]
+            output=io.StringIO()
+            with contextlib.redirect_stdout(output):
+                self.assertEqual(main(args),0)
+            report=json.loads(output.getvalue())
+            self.assertEqual(report["additional_turnover"],"1000")
+            self.assertEqual(len(report["primary_sha256"]),64)
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(main([*args[:7],"2001","--authorized"]),2)
+            with contextlib.redirect_stderr(io.StringIO()):
+                with self.assertRaises(SystemExit):
+                    main(args[:-1])
+            q.write_text(H+R+R)
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(main(args),2)
