@@ -30,7 +30,7 @@ jobs:
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add research/technical-snapshot.json
+          git add research/technical-snapshot.json research/charts
           if ! git diff --cached --quiet; then
             git commit -m "Refresh independent technical snapshot"
             git push origin HEAD:refs/heads/v12-pro-development
@@ -39,4 +39,6 @@ jobs:
         if: always()
         with:
           name: technical-snapshot
-          path: research/technical-snapshot.json
+          path: |
+            research/technical-snapshot.json
+            research/charts/
