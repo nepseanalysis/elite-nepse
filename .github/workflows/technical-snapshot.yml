@@ -33,7 +33,13 @@ jobs:
           git add research/technical-snapshot.json research/charts
           if ! git diff --cached --quiet; then
             git commit -m "Refresh independent technical snapshot"
-            git push origin HEAD:refs/heads/v12-pro-development
+            for attempt in 1 2 3; do
+              git fetch origin v12-pro-development
+              git rebase origin/v12-pro-development || { git rebase --abort; exit 1; }
+              if git push origin HEAD:refs/heads/v12-pro-development; then exit 0; fi
+              sleep 5
+            done
+            exit 1
           fi
       - uses: actions/upload-artifact@v4
         if: always()
