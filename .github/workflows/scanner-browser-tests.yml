@@ -4,6 +4,8 @@ on:
     branches: [v12-pro-development]
     paths:
       - scanner.html
+      - technical.html
+      - tests/technical.spec.cjs
       - index.html
       - tests/scanner.spec.cjs
       - research/scanner-dashboard.json
@@ -26,7 +28,7 @@ jobs:
       - run: |
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/scanner-server.log 2>&1 &
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/scanner.html >/dev/null && break; sleep 1; done
-          npx playwright test tests/scanner.spec.cjs --reporter=list,html
+          npx playwright test tests/scanner.spec.cjs tests/technical.spec.cjs --reporter=list,html
       - uses: actions/upload-artifact@v4
         if: always()
         with:
