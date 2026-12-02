@@ -14,6 +14,7 @@ def chart_history(history,day):
     for r in rows:
         o,h,l,c,v=[float(r[k]) for k in ("open","high","low","close","traded_quantity")]
         if not all(math.isfinite(x) for x in (o,h,l,c,v)) or not 0<l<=min(o,c)<=max(o,c)<=h or v<0:
+            out.append(dict(date=r["published_date"],close=c,invalid=True))
             continue
         out.append(dict(date=r["published_date"],open=o,high=h,low=l,close=c,volume=v))
     if not out or out[-1]["date"]!=day: raise ValueError("Chart cutoff mismatch")
@@ -32,7 +33,7 @@ def chart_history(history,day):
     for i in range(14,len(x)):
         if i>14: g=(13*g+max(d[i-1],0))/14; l=(13*l+max(-d[i-1],0))/14
         out[i]["rsi"]=100-100/(1+g/l) if l else (100 if g else 50)
-    return out[-270:]
+    return [r for r in out[-270:] if not r.get("invalid")]
 
 def snapshot(benchmark,rows,now):
     day=benchmark["rows"][-1]["date"]
