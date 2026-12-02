@@ -7,6 +7,8 @@ on:
       - 'research/report_broker_flow.py'
       - 'research/multi_factor.py'
       - 'research/full_market.py'
+      - 'research/build_scanner_dashboard.py'
+      - 'scanner.html'
       - 'research/test_full_market.py'
       - 'research/broker_intelligence.py'
       - 'research/test_broker_intelligence.py'
@@ -16,6 +18,9 @@ permissions:
   contents: read
 jobs:
   audit:
+    if: github.ref == 'refs/heads/v12-pro-development'
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -29,6 +34,16 @@ jobs:
       - run: python research/multi_factor.py
       - run: python -m unittest discover -s research -p 'test_full_market.py'
       - run: python research/full_market.py
+      - run: python research/build_scanner_dashboard.py
+      - name: Publish historical bundle to development only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/scanner-dashboard.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh historical scanner bundle"
+            git push origin HEAD:refs/heads/v12-pro-development
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: floorsheet-audit
@@ -37,3 +52,4 @@ jobs:
             broker-flow-report.json
             multi-factor-report.json
             full-market-report.json
+            research/scanner-dashboard.json
