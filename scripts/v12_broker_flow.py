@@ -2,7 +2,8 @@
 import csv, sys, json, hashlib, datetime
 from decimal import Decimal
 from collections import defaultdict
-def analyze(files):
+def analyze(files, *, deduplicate=False):
+    repairs={}
     days={}
     hashes=set()
     for date,path in files:
@@ -12,7 +13,8 @@ def analyze(files):
         if digest in hashes: raise ValueError("Repeated file content")
         hashes.add(digest)
         flow=defaultdict(lambda:[0,0,Decimal(0),Decimal(0)])
-        seen=set()
+        seen={}
+        duplicates=0
         with open(path,encoding="utf-8-sig",newline="") as f:
             reader=csv.DictReader(f)
             names={k.strip().lower():k for k in reader.fieldnames or []}
@@ -30,10 +32,14 @@ def analyze(files):
                 if day and row[day].strip()[:10]!=date: raise ValueError("Session mismatch")
                 if contract:
                     key=row[contract].strip()
+                    fingerprint=tuple((k,v) for k,v in row.items() if k.strip().lower()!="sn")
+                    if key and key in seen and deduplicate and seen[key]==fingerprint:
+                        duplicates+=1
+                        continue
                     if not key or key in seen:
-                        print(f"Contract integrity failure: date={date}, CSV line={reader.line_num}, reason={'missing' if not key else 'repeated'}",file=sys.stderr,flush=True)
+                        print(f"Contract integrity failure: date={date}, CSV line={reader.line_num}",file=sys.stderr,flush=True)
                         raise ValueError("Missing or repeated contract")
-                    seen.add(key)
+                    seen[key]=fingerprint
                 s,b,z=(row[k].strip().upper() for k in (sym,buy,sell))
                 q=int(row[qty].replace(",",""))
                 p=Decimal(row[rate].replace(",",""))
@@ -44,6 +50,7 @@ def analyze(files):
                 flow[s,z][3]+=q*p
         if not flow: raise ValueError("Empty session")
         days[date]=flow
+        if duplicates: repairs[date]=duplicates
     result={}
     for window in (1,3,5,10,20,60,120,250):
         dates=sorted(days)[-window:]
@@ -54,6 +61,6 @@ def analyze(files):
                 t=totals[key]
                 t[0]+=b;t[1]+=s;t[2]+=bv;t[3]+=sv;t[4]+=int(b>s);t[5]+=int(s>b)
         result[window]={"dates":dates,"flows":[{"symbol":k[0],"broker":k[1],"buy_qty":t[0],"sell_qty":t[1],"net_qty":t[0]-t[1],"net_value_npr":str(t[2]-t[3]),"net_buy_days":t[4],"net_sell_days":t[5]} for k,t in sorted(totals.items())]}
-    return {"windows":result,"verified":False,"note":"Observed trade flows, not holdings. Session completeness and official reconciliation required."}
+    return {"duplicate_repairs":repairs,"windows":result,"verified":False,"note":"Observed trade flows, not holdings. Session completeness and official reconciliation required."}
 if __name__=="__main__":
     print(json.dumps(analyze([x.split("=",1) for x in sys.argv[1:]]),indent=2))
