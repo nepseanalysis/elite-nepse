@@ -19,6 +19,16 @@ def parquet_csv(raw,day):
     normalize(result,day)
     return result
 
+def socrate_csv(raw,day):
+    buf=io.StringIO(); w=csv.DictWriter(buf,fieldnames=FIELDS); w.writeheader()
+    for r in csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))):
+        q=Decimal(r["quantity"])
+        if not q.is_finite() or q<=0 or q!=q.to_integral_value(): raise ValueError("Invalid integral quantity")
+        w.writerow(dict(date=r["date"],contract_no=r["transaction"],stock_symbol=r["symbol"],buyer=r["buyer"],seller=r["seller"],quantity=str(int(q)),rate=r["rate"],amount=r["amount"]))
+    result=buf.getvalue().encode()
+    normalize(result,day)
+    return result
+
 def secondary(read,day):
     errors=[]
     for dataset in (DATASET,"AnkitSanjyal/nepse-market-data"):
@@ -34,8 +44,7 @@ def secondary(read,day):
         except Exception as e: errors.append(dataset+": "+str(e))
     try:
         raw=read("https://raw.githubusercontent.com/socrateai-official/nepse-open-data/main/floorsheet/floorsheet_"+day+".csv")
-        normalize(raw,day)
-        return raw
+        return socrate_csv(raw,day)
     except Exception as e:
         errors.append("socrateai-official/nepse-open-data: "+str(e))
     raise ValueError("Secondary archive unavailable for "+day+": "+"; ".join(errors))
