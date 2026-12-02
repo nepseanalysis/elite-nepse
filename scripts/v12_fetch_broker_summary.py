@@ -13,7 +13,7 @@ def download(url,limit):
     return data
 def aggregate(daily):
     windows={}
-    for n in (1,3,5,10,20,60,120,250):
+    for n in sorted(set((1,3,5,10,20,60,120,250,len(daily)))):
         dates=sorted(daily)[-n:]
         if len(dates)<n: continue
         totals=defaultdict(lambda:[0,0,Decimal(0),0,0])
