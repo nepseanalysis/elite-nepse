@@ -23,6 +23,8 @@ def aggregate(files, sessions, confirmed_complete=False):
             price=Decimal(r["rate"].replace(",",""))
             amount=Decimal(r["amount"].replace(",",""))
             contract=r["contract_no"].strip()
+            if not contract.isascii() or not contract.isdigit() or len(contract)<=8 or not contract.startswith(day.replace("-","")):
+                raise ValueError("Contract date mismatch")
             if not symbol or not contract or not buyer.isdigit() or not seller.isdigit() or int(buyer)<=0 or int(seller)<=0 or q<=0 or not price.is_finite() or price<=0 or not amount.is_finite() or amount<=0 or abs(q*price-amount)>Decimal("0.01"):
                 raise ValueError("Invalid transaction")
             value=(day,symbol,buyer,seller,q,price,amount)
