@@ -4,6 +4,8 @@ from zoneinfo import ZoneInfo
 from pathlib import Path
 from decimal import Decimal
 from urllib.request import urlopen
+from urllib.parse import urlsplit
+from decimal import InvalidOperation
 from audit_floorsheet import BASE
 from multi_factor import BASE as PRICE
 from broker_intelligence import aggregate
@@ -35,16 +37,34 @@ def market_benchmark(day, evidence):
     if not isinstance(record,dict) or record.get("independently_verified") is not True:
         raise ValueError("Independent contract count unavailable for "+day)
     count=record.get("contract_count")
-    turnover=Decimal(str(record.get("turnover","NaN")))
+    try:
+        turnover=Decimal(str(record.get("turnover","NaN")))
+    except InvalidOperation as exc:
+        raise ValueError("Malformed benchmark turnover") from exc
     sources=record.get("sources",[])
     if record.get("scope")!="total_market" or type(count) is not int or count<=0 or not turnover.is_finite() or turnover<=0:
         raise ValueError("Invalid market benchmark for "+day)
+    if not isinstance(sources,list):
+        raise ValueError("Malformed benchmark sources")
     origins=set()
+    hosts=set()
     for source in sources:
-        if source.get("date")!=day or source.get("scope")!="total_market" or source.get("contract_count")!=count or Decimal(str(source.get("turnover","NaN")))!=turnover or source.get("authorized") is not True or not source.get("url","").startswith("https://") or not source.get("origin"):
+        if not isinstance(source,dict) or not isinstance(source.get("url"),str) or not isinstance(source.get("origin"),str):
+            raise ValueError("Malformed benchmark source")
+        url=urlsplit(source["url"])
+        if url.scheme!="https" or not url.hostname or url.username or url.password:
+            raise ValueError("Invalid benchmark source URL")
+        try:
+            source_turnover=Decimal(str(source.get("turnover","NaN")))
+        except InvalidOperation as exc:
+            raise ValueError("Malformed source turnover") from exc
+        if not source_turnover.is_finite() or type(source.get("contract_count")) is not int:
+            raise ValueError("Invalid source totals")
+        hosts.add(url.hostname.lower().removeprefix("www."))
+        if source.get("date")!=day or source.get("scope")!="total_market" or source.get("contract_count")!=count or source_turnover!=turnover or source.get("authorized") is not True or not source.get("url","").startswith("https://") or not source.get("origin"):
             raise ValueError("Conflicting or unauthorized benchmark source")
         origins.add(source["origin"])
-    if len(origins)<2:
+    if len(origins)<2 or len(hosts)<2:
         raise ValueError("Two independent benchmark origins required")
     return count,turnover
 
