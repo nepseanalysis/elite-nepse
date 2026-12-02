@@ -12,7 +12,7 @@ ALT="https://huggingface.co/datasets/"+DATASET+"/resolve/main/"
 def parquet_csv(raw,day):
     import pyarrow.parquet as pq
     mapping=["business_date","contract_id","stock_symbol","buyer_member_id","seller_member_id","contract_quantity","contract_rate","contract_amount"]
-    table=pq.read_table(io.BytesIO(raw),columns=mapping)
+    table=pq.ParquetFile(io.BytesIO(raw)).read(columns=mapping,use_threads=False)
     buf=io.StringIO(); w=csv.writer(buf); w.writerow(FIELDS)
     for row in table.to_pylist(): w.writerow([row[k] for k in mapping])
     result=buf.getvalue().encode()
@@ -55,7 +55,16 @@ def reconcile(a,b,day):
     buf=io.StringIO(); w=csv.writer(buf); w.writerow(FIELDS); w.writerows(a[k] for k in sorted(a)); buf.seek(0)
     return buf
 
-def recover(day,manifest,read,base):
+def validated_superset(primary,alt,day,expected_turnover):
+    if not primary or not primary.keys() <= alt.keys() or any(alt[k]!=v for k,v in primary.items()):
+        raise ValueError("Provider contracts conflict or primary contracts missing")
+    expected=Decimal(str(expected_turnover))
+    total=sum(Decimal(v[7]) for v in alt.values())
+    if not expected.is_finite() or expected<=0 or abs(total-expected)>Decimal("0.02"):
+        raise ValueError("Benchmark turnover mismatch")
+    return reconcile(alt,alt,day)
+
+def recover(day,manifest,read,base,expected_turnover=None):
     alt=normalize(secondary(read,day),day)
     errors=[]
     for label in sorted(k for k in manifest if day<=k)[:4]:
@@ -63,7 +72,7 @@ def recover(day,manifest,read,base):
             raw=read(base+"data/floorsheet/floorsheet_"+label+".csv")
             if len(raw)!=manifest[label]["size_bytes"]: raise ValueError("Size mismatch")
             primary=normalize(raw,day,collection_label=True)
-            buf=reconcile(primary,alt,day)
-            return buf,dict(date=day,collection_date=label,unique_contracts=len(primary),quantity=sum(int(v[5]) for v in primary.values()),turnover=str(sum(Decimal(v[7]) for v in primary.values())),sha256=hashlib.sha256(raw).hexdigest(),independently_verified=False,agreement="two third-party archives")
+            buf=validated_superset(primary,alt,day,expected_turnover) if expected_turnover is not None else reconcile(primary,alt,day)
+            return buf,dict(date=day,collection_date=label,unique_contracts=len(alt),quantity=sum(int(v[5]) for v in alt.values()),turnover=str(sum(Decimal(v[7]) for v in alt.values())),added_contracts=len(alt)-len(primary),benchmark_turnover=str(expected_turnover),sha256=hashlib.sha256(raw).hexdigest(),independently_verified=False,agreement="third-party contract overlap; benchmark turnover checked when supplied")
         except Exception as e: errors.append(label+": "+str(e))
     raise ValueError("Unreconciled "+day+": "+"; ".join(errors))
