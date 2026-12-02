@@ -1,9 +1,18 @@
 import csv, io, hashlib
 from decimal import Decimal
 from urllib.request import urlopen
+import json
+from urllib.parse import quote
 from broker_intelligence import aggregate
 
-ALT="https://huggingface.co/datasets/urekmazino69/Nepse-floorsheet-and-indices/resolve/main/floorsheet/"
+DATASET="urekmazino69/Nepse-floorsheet-and-indices"
+ALT="https://huggingface.co/datasets/"+DATASET+"/resolve/main/"
+
+def secondary(read,day):
+    meta=json.loads(read("https://huggingface.co/api/datasets/"+DATASET))
+    paths=[r["rfilename"] for r in meta.get("siblings",[]) if r["rfilename"].lower().endswith(".csv") and (day in r["rfilename"] or day.replace("-","") in r["rfilename"]) ]
+    if len(paths)!=1: raise ValueError("Secondary archive requires one dated CSV for "+day+"; matches="+str(paths))
+    return read(ALT+quote(paths[0],safe="/"))
 FIELDS=["date","contract_no","stock_symbol","buyer","seller","quantity","rate","amount"]
 
 def normalize(raw, day, collection_label=False):
@@ -14,6 +23,8 @@ def normalize(raw, day, collection_label=False):
         if not key.startswith(day.replace("-","")) or (not collection_label and declared!=day):
             raise ValueError("Contract date mismatch")
         v=(day,key,r["stock_symbol"].strip().upper(),str(int(r["buyer"])),str(int(r["seller"])),str(int(r["quantity"].replace(",",""))),str(Decimal(r["rate"].replace(",","")).normalize()),str(Decimal(r["amount"].replace(",","")).normalize()))
+        q=int(v[5]); rate=Decimal(v[6]); amount=Decimal(v[7])
+        if q<=0 or not rate.is_finite() or not amount.is_finite() or rate<=0 or amount<=0 or abs(q*rate-amount)>Decimal("0.01") or int(v[3])<=0 or int(v[4])<=0 or not v[2]: raise ValueError("Invalid transaction totals")
         if key in rows: raise ValueError("Duplicate contract")
         rows[key]=v
     if not rows: raise ValueError("Empty dataset")
@@ -25,7 +36,7 @@ def reconcile(a,b,day):
     return buf
 
 def recover(day,manifest,read,base):
-    alt=normalize(read(ALT+day+".csv"),day)
+    alt=normalize(secondary(read,day),day)
     errors=[]
     for label in sorted(k for k in manifest if day<=k)[:4]:
         try:
