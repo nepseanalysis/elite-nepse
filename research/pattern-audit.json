@@ -1,10 +1,537 @@
 {
   "inference": {
     "status": "withheld",
-    "reason": "Cross-stock dependence, serial dependence and multiple comparisons require validated calendar-block inference",
+    "reason": "Exploratory bootstrap; independent validation and official data verification pending",
     "family_size": 39,
     "alpha": 0.05,
-    "adjustment": "Holm required before qualification",
+    "adjustment": "Holm",
+    "block_sessions": 10,
+    "replicates": 1999,
+    "minimum_effective_blocks": 8,
+    "results": [
+      {
+        "scope": "Market",
+        "pattern": "doji",
+        "n": 1742,
+        "baseline_n": 4125,
+        "effective_blocks": 9,
+        "ci95": [
+          -0.8365756273471148,
+          0.32594717821225117
+        ],
+        "p": 0.3805,
+        "holm_p": 1.0,
+        "excess": -0.2669135684126971
+      },
+      {
+        "scope": "Market",
+        "pattern": "bullish",
+        "n": 956,
+        "baseline_n": 4125,
+        "effective_blocks": 9,
+        "ci95": [
+          -0.5624341806994223,
+          0.4301962583484803
+        ],
+        "p": 0.662,
+        "holm_p": 1.0,
+        "excess": -0.11170587554012013
+      },
+      {
+        "scope": "Market",
+        "pattern": "bearish",
+        "n": 862,
+        "baseline_n": 4125,
+        "effective_blocks": 9,
+        "ci95": [
+          -0.776857924915599,
+          0.39871334799734215
+        ],
+        "p": 0.462,
+        "holm_p": 1.0,
+        "excess": -0.2141479916602338
+      },
+      {
+        "scope": "Sector: Commercial Bank",
+        "pattern": "doji",
+        "n": 128,
+        "baseline_n": 285,
+        "effective_blocks": 9,
+        "ci95": [
+          -0.8421371296012033,
+          0.8853551517969569
+        ],
+        "p": 0.9345,
+        "holm_p": 1.0,
+        "excess": 0.04258639374867837
+      },
+      {
+        "scope": "Sector: Commercial Bank",
+        "pattern": "bullish",
+        "n": 73,
+        "baseline_n": 285,
+        "effective_blocks": 9,
+        "ci95": [
+          -1.0324921789910244,
+          0.5477287336593247
+        ],
+        "p": 0.655,
+        "holm_p": 1.0,
+        "excess": -0.17907617829024672
+      },
+      {
+        "scope": "Sector: Commercial Bank",
+        "pattern": "bearish",
+        "n": 59,
+        "baseline_n": 285,
+        "effective_blocks": 9,
+        "ci95": [
+          -2.0516629828923603,
+          0.09516414515083788
+        ],
+        "p": 0.099,
+        "holm_p": 1.0,
+        "excess": -0.9119344503340092
+      },
+      {
+        "scope": "Sector: Development Bank",
+        "pattern": "doji",
+        "n": 103,
+        "baseline_n": 240,
+        "effective_blocks": 9,
+        "ci95": [
+          -1.4102322962960263,
+          0.15377888682535978
+        ],
+        "p": 0.1305,
+        "holm_p": 1.0,
+        "excess": -0.6064248320706292
+      },
+      {
+        "scope": "Sector: Development Bank",
+        "pattern": "bullish",
+        "n": 58,
+        "baseline_n": 240,
+        "effective_blocks": 9,
+        "ci95": [
+          -1.8642186233544993,
+          0.1695916370470204
+        ],
+        "p": 0.098,
+        "holm_p": 1.0,
+        "excess": -0.8548563388668077
+      },
+      {
+        "scope": "Sector: Development Bank",
+        "pattern": "bearish",
+        "n": 44,
+        "baseline_n": 240,
+        "effective_blocks": 9,
+        "ci95": [
+          -2.350328860563457,
+          0.18522555059522505
+        ],
+        "p": 0.1345,
+        "holm_p": 1.0,
+        "excess": -0.9514510582026429
+      },
+      {
+        "scope": "Sector: Finance",
+        "pattern": "doji",
+        "n": 88,
+        "baseline_n": 203,
+        "effective_blocks": 9,
+        "ci95": [
+          -0.879818794933837,
+          0.9023775081051693
+        ],
+        "p": 0.7295,
+        "holm_p": 1.0,
+        "excess": -0.1526341656214223
+      },
+      {
+        "scope": "Sector: Finance",
+        "pattern": "bullish",
+        "n": 39,
+        "baseline_n": 203,
+        "effective_blocks": 9,
+        "ci95": [
+          -0.7330880453902916,
+          1.3910654023312463
+        ],
+        "p": 0.7165,
+        "holm_p": 1.0,
+        "excess": 0.20640055509907018
+      },
+      {
+        "scope": "Sector: Finance",
+        "pattern": "bearish",
+        "n": 40,
+        "baseline_n": 203,
+        "effective_blocks": 9,
+        "ci95": [
+          -1.5150570020261136,
+          1.5220792622269996
+        ],
+        "p": 0.9595,
+        "holm_p": 1.0,
+        "excess": -0.04260998430238061
+      },
+      {
+        "scope": "Sector: Hotel & Tourism",
+        "pattern": "doji",
+        "n": 52,
+        "baseline_n": 120,
+        "effective_blocks": 9,
+        "ci95": [
+          -1.1808895696617023,
+          0.7769324874368511
+        ],
+        "p": 0.4975,
+        "holm_p": 1.0,
+        "excess": -0.3446876527488587
+      },
+      {
+        "scope": "Sector: Hotel & Tourism",
+        "pattern": "bullish",
+        "n": 37,
+        "baseline_n": 120,
+        "effective_blocks": 9,
+        "ci95": [
+          -2.0758155952,
+          0.9526119981513039
+        ],
+        "p": 0.535,
+        "holm_p": 1.0,
+        "excess": -0.4806721079619989
+      },
+      {
+        "scope": "Sector: Hotel & Tourism",
+        "pattern": "bearish",
+        "n": 32,
+        "baseline_n": 120,
+        "effective_blocks": 9,
+        "ci95": [
+          -0.812656527846126,
+          2.5151220165516004
+        ],
+        "p": 0.4455,
+        "holm_p": 1.0,
+        "excess": 0.7044844374398362
+      },
+      {
+        "scope": "Sector: Hydropower",
+        "pattern": "doji",
+        "n": 674,
+        "baseline_n": 1652,
+        "effective_blocks": 9,
+        "ci95": [
+          -1.2461356090032383,
+          0.6543554703878287
+        ],
+        "p": 0.6185,
+        "holm_p": 1.0,
+        "excess": -0.24288589257514226
+      },
+      {
+        "scope": "Sector: Hydropower",
+        "pattern": "bullish",
+        "n": 399,
+        "baseline_n": 1652,
+        "effective_blocks": 9,
+        "ci95": [
+          -0.6575429255785348,
+          0.6336073167622807
+        ],
+        "p": 0.8815,
+        "holm_p": 1.0,
+        "excess": -0.05344365717033517
+      },
+      {
+        "scope": "Sector: Hydropower",
+        "pattern": "bearish",
+        "n": 347,
+        "baseline_n": 1652,
+        "effective_blocks": 9,
+        "ci95": [
+          -0.9797746738968588,
+          0.8505097198543802
+        ],
+        "p": 0.806,
+        "holm_p": 1.0,
+        "excess": -0.11841956553378763
+      },
+      {
+        "scope": "Sector: Investment",
+        "pattern": "doji",
+        "n": 43,
+        "baseline_n": 105,
+        "effective_blocks": 9,
+        "ci95": [
+          -1.0885564145515985,
+          1.5838421832281533
+        ],
+        "p": 0.6205,
+        "holm_p": 1.0,
+        "excess": 0.3405367924834144
+      },
+      {
+        "scope": "Sector: Investment",
+        "pattern": "bullish",
+        "n": 24,
+        "baseline_n": 105,
+        "effective_blocks": 9,
+        "ci95": null,
+        "p": null,
+        "holm_p": null
+      },
+      {
+        "scope": "Sector: Investment",
+        "pattern": "bearish",
+        "n": 29,
+        "baseline_n": 105,
+        "effective_blocks": 9,
+        "ci95": null,
+        "p": null,
+        "holm_p": null
+      },
+      {
+        "scope": "Sector: Life Insurance",
+        "pattern": "doji",
+        "n": 83,
+        "baseline_n": 210,
+        "effective_blocks": 9,
+        "ci95": [
+          -1.0591761834486233,
+          0.34732610698111643
+        ],
+        "p": 0.3255,
+        "holm_p": 1.0,
+        "excess": -0.349905904049995
+      },
+      {
+        "scope": "Sector: Life Insurance",
+        "pattern": "bullish",
+        "n": 48,
+        "baseline_n": 210,
+        "effective_blocks": 9,
+        "ci95": [
+          -1.8861509848797164,
+          0.24126078344942004
+        ],
+        "p": 0.2625,
+        "holm_p": 1.0,
+        "excess": -0.6445960629625915
+      },
+      {
+        "scope": "Sector: Life Insurance",
+        "pattern": "bearish",
+        "n": 54,
+        "baseline_n": 210,
+        "effective_blocks": 9,
+        "ci95": [
+          -1.554922730376782,
+          0.4736693660491259
+        ],
+        "p": 0.4435,
+        "holm_p": 1.0,
+        "excess": -0.3805031730864561
+      },
+      {
+        "scope": "Sector: Manufacturing and Processing",
+        "pattern": "doji",
+        "n": 93,
+        "baseline_n": 215,
+        "effective_blocks": 9,
+        "ci95": [
+          -3.177738416705539,
+          -0.06697292355002948
+        ],
+        "p": 0.129,
+        "holm_p": 1.0,
+        "excess": -1.2525657683384037
+      },
+      {
+        "scope": "Sector: Manufacturing and Processing",
+        "pattern": "bullish",
+        "n": 53,
+        "baseline_n": 215,
+        "effective_blocks": 9,
+        "ci95": [
+          -1.9408686877311276,
+          1.1694322822985297
+        ],
+        "p": 0.8145,
+        "holm_p": 1.0,
+        "excess": -0.1769490417375289
+      },
+      {
+        "scope": "Sector: Manufacturing and Processing",
+        "pattern": "bearish",
+        "n": 37,
+        "baseline_n": 215,
+        "effective_blocks": 9,
+        "ci95": [
+          -2.6032633489321553,
+          1.6550743119447628
+        ],
+        "p": 0.677,
+        "holm_p": 1.0,
+        "excess": -0.48498849025515123
+      },
+      {
+        "scope": "Sector: Microfinance",
+        "pattern": "doji",
+        "n": 310,
+        "baseline_n": 735,
+        "effective_blocks": 9,
+        "ci95": [
+          -0.5102276744467032,
+          0.3626485092250036
+        ],
+        "p": 0.5155,
+        "holm_p": 1.0,
+        "excess": -0.15416848352721657
+      },
+      {
+        "scope": "Sector: Microfinance",
+        "pattern": "bullish",
+        "n": 159,
+        "baseline_n": 735,
+        "effective_blocks": 9,
+        "ci95": [
+          -0.8712059220372574,
+          0.329245674523495
+        ],
+        "p": 0.222,
+        "holm_p": 1.0,
+        "excess": -0.434823389355921
+      },
+      {
+        "scope": "Sector: Microfinance",
+        "pattern": "bearish",
+        "n": 136,
+        "baseline_n": 735,
+        "effective_blocks": 9,
+        "ci95": [
+          -1.1371264890919175,
+          0.5002144938587263
+        ],
+        "p": 0.291,
+        "holm_p": 1.0,
+        "excess": -0.4619472667902942
+      },
+      {
+        "scope": "Sector: Non-Life Insurance",
+        "pattern": "doji",
+        "n": 97,
+        "baseline_n": 195,
+        "effective_blocks": 9,
+        "ci95": [
+          -0.8678114222744064,
+          0.84874183775114
+        ],
+        "p": 0.915,
+        "holm_p": 1.0,
+        "excess": -0.04777822499593021
+      },
+      {
+        "scope": "Sector: Non-Life Insurance",
+        "pattern": "bullish",
+        "n": 38,
+        "baseline_n": 195,
+        "effective_blocks": 9,
+        "ci95": [
+          0.11978084291599908,
+          2.55423796037848
+        ],
+        "p": 0.095,
+        "holm_p": 1.0,
+        "excess": 1.0895801264346974
+      },
+      {
+        "scope": "Sector: Non-Life Insurance",
+        "pattern": "bearish",
+        "n": 47,
+        "baseline_n": 195,
+        "effective_blocks": 9,
+        "ci95": [
+          -0.4140344237076068,
+          1.3465851733538328
+        ],
+        "p": 0.2705,
+        "holm_p": 1.0,
+        "excess": 0.5030220315002383
+      },
+      {
+        "scope": "Sector: Trading",
+        "pattern": "doji",
+        "n": 15,
+        "baseline_n": 30,
+        "effective_blocks": 9,
+        "ci95": null,
+        "p": null,
+        "holm_p": null
+      },
+      {
+        "scope": "Sector: Trading",
+        "pattern": "bullish",
+        "n": 4,
+        "baseline_n": 30,
+        "effective_blocks": 3,
+        "ci95": null,
+        "p": null,
+        "holm_p": null
+      },
+      {
+        "scope": "Sector: Trading",
+        "pattern": "bearish",
+        "n": 5,
+        "baseline_n": 30,
+        "effective_blocks": 5,
+        "ci95": null,
+        "p": null,
+        "holm_p": null
+      },
+      {
+        "scope": "Sector: Unknown",
+        "pattern": "doji",
+        "n": 56,
+        "baseline_n": 135,
+        "effective_blocks": 9,
+        "ci95": [
+          -1.4262025493485386,
+          0.7452541507258112
+        ],
+        "p": 0.3925,
+        "holm_p": 1.0,
+        "excess": -0.473002693722685
+      },
+      {
+        "scope": "Sector: Unknown",
+        "pattern": "bullish",
+        "n": 24,
+        "baseline_n": 135,
+        "effective_blocks": 8,
+        "ci95": null,
+        "p": null,
+        "holm_p": null
+      },
+      {
+        "scope": "Sector: Unknown",
+        "pattern": "bearish",
+        "n": 32,
+        "baseline_n": 135,
+        "effective_blocks": 9,
+        "ci95": [
+          -1.2249957627676344,
+          2.1142896171984593
+        ],
+        "p": 0.6005,
+        "holm_p": 1.0,
+        "excess": 0.43200915693774977
+      }
+    ],
     "qualified": []
   },
   "walk_forward": [
@@ -704,7 +1231,7 @@
     }
   ],
   "as_of": "2026-12-01",
-  "generated_at": "2026-12-02T11:50:35.198223+00:00",
+  "generated_at": "2026-12-02T11:52:29.239962+00:00",
   "cutoff": "2026-07-01",
   "stocks": 277,
   "candles": 71352,
