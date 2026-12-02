@@ -1,20 +1,20 @@
 {
-  "checked_at": "2026-12-02T15:54:18.808390+00:00",
+  "checked_at": "2026-12-02T17:58:16.343627+00:00",
   "languages": {
     "en": {
-      "count": 904,
+      "count": 920,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 8
         },
         "Mero Lagani": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Nepse Alpha": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Nepal Stock Exchange": {
           "status": "reachable",
@@ -30,7 +30,7 @@
         },
         "Share Hub": {
           "status": "reachable",
-          "new_unique": 23
+          "new_unique": 1
         },
         "Bizmandu": {
           "status": "reachable",
@@ -50,7 +50,7 @@
         },
         "Financial Notices": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 3
         },
         "Bizpati": {
           "status": "reachable",
@@ -70,7 +70,7 @@
         },
         "Banking Khabar": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 1
         },
         "Aarthik News": {
           "status": "reachable",
@@ -102,20 +102,20 @@
         },
         "Nepal Rastra Bank": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "SEBON": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 3
         }
       }
     },
     "ne": {
-      "count": 8,
+      "count": 9,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 1
         },
         "Mero Lagani": {
           "status": "reachable",
@@ -154,8 +154,8 @@
           "new_unique": 0
         },
         "Clickmandu": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Financial Notices": {
           "status": "reachable",
