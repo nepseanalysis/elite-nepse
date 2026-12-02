@@ -4,6 +4,7 @@ on:
     branches: [v12-pro-development]
     paths:
       - 'research/audit_floorsheet.py'
+      - 'research/report_broker_flow.py'
       - 'research/broker_intelligence.py'
       - 'research/test_broker_intelligence.py'
       - '.github/workflows/floorsheet-audit.yml'
@@ -21,7 +22,10 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest discover -s research -p 'test_broker_intelligence.py'
       - run: python research/audit_floorsheet.py
+      - run: python research/report_broker_flow.py
       - uses: actions/upload-artifact@v4
         with:
           name: floorsheet-audit
-          path: floorsheet-audit.json
+          path: |
+            floorsheet-audit.json
+            broker-flow-report.json
