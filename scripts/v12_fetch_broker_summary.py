@@ -14,6 +14,7 @@ def download(url,limit):
 def aggregate(daily):
     windows={}
     for n in sorted(set((1,3,5,10,20,60,120,250,len(daily)))):
+        if n<=0: continue
         dates=sorted(daily)[-n:]
         if len(dates)<n: continue
         totals=defaultdict(lambda:[0,0,Decimal(0),0,0])
@@ -52,6 +53,7 @@ def main():
     rejected={}
     repairs={}
     hashes=set()
+    revisions={}
     with tempfile.TemporaryDirectory() as tmp:
         for day in dates:
             row=entries[day]
@@ -59,10 +61,13 @@ def main():
             if row["csv_url"]!=url: raise ValueError("Unexpected archive URL")
             saved=cache/(day+".json")
             item=json.loads(saved.read_text()) if saved.exists() else {}
-            # Size is a weak revision marker; always refresh newest session.
-            if day==dates[-1] or item.get("size")!=row["size_bytes"] or item.get("schema")!=1:
-                data=download(url,30_000_000)
-                if len(data)!=row["size_bytes"]: raise ValueError("Archive size mismatch")
+            # Hash every selected archive, including same-size historical revisions.
+            data=download(url,30_000_000)
+            if len(data)!=row["size_bytes"]: raise ValueError("Archive size mismatch")
+            digest=hashlib.sha256(data).hexdigest()
+            if item.get('sha256') and item['sha256']!=digest:
+                revisions[day]={'previous':item['sha256'],'current':digest}
+            if item.get('sha256')!=digest or item.get('schema')!=1 or item.get('size')!=len(data):
                 path=pathlib.Path(tmp)/(day+".csv")
                 path.write_bytes(data)
                 print("Validating floorsheet:",day,flush=True)
@@ -128,6 +133,7 @@ def main():
         for n,w in report["windows"].items():
             windows.setdefault(n,{"dates":w["dates"],"flows":[]})
         (shards/(symbol.replace("/","~")+".json")).write_text(json.dumps({"verified":False,"generated_at":report["generated_at"],"windows":windows},separators=(",",":"),allow_nan=False))
+    audit["archive_revisions"]=revisions
     audit["duplicate_repairs"]=repairs
     audit["rejected_sessions"]=rejected
     audit["requested_sessions"]=limit
