@@ -53,3 +53,17 @@ class RecoveryTests(unittest.TestCase):
         a=normalize((H+R).encode(),D)
         b=normalize((H+R.replace(",ABC,",",XYZ,")).encode(),D)
         with self.assertRaises(ValueError): validated_superset(a,b,D,"1000")
+
+    def test_socrate_mapping(self):
+        from recover_floorsheet import socrate_csv
+        raw=b"transaction,symbol,buyer,seller,quantity,rate,amount,date\n2026113001000415,SBI,92,81,770.0,437.0,336490.0,2026-11-30\n"
+        rows=normalize(socrate_csv(raw,D),D)
+        self.assertEqual(rows["2026113001000415"][5],"770")
+        for bad in (raw.replace(b"770.0",b"770.5"),raw.replace(b"2026-11-30",b"2026-12-01"),raw.replace(b"336490.0",b"1.0")):
+            with self.assertRaises(ValueError): socrate_csv(bad,D)
+    def test_socrate_fallback(self):
+        from recover_floorsheet import socrate_csv
+        raw=b"transaction,symbol,buyer,seller,quantity,rate,amount,date\n2026113001000415,SBI,92,81,770.0,437.0,336490.0,2026-11-30\n"
+        def read(url):
+            return raw if "socrateai-official" in url else b'{"siblings":[]}'
+        self.assertEqual(secondary(read,D),socrate_csv(raw,D))
