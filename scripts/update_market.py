@@ -56,4 +56,19 @@ def main():
     temp.write_text(json.dumps(data,separators=(",",":"),allow_nan=False))
     temp.replace(path)
 
-if __name__=="__main__": main()
+def run():
+    try:
+        main()
+    except (urllib.error.URLError, TimeoutError, http.client.RemoteDisconnected) as exc:
+        path=pathlib.Path("data/market.json")
+        if not path.exists():
+            raise
+        cached=json.loads(path.read_text())
+        if not isinstance(cached.get("instruments"),dict) or not cached["instruments"]:
+            raise ValueError("No usable cached market data") from exc
+        print("::warning::Market provider unavailable; preserving existing snapshot: "+type(exc).__name__)
+        return False
+    return True
+
+if __name__=="__main__": run()
+
