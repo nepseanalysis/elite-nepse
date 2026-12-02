@@ -34,6 +34,9 @@ def main():
     rows=list(csv.DictReader(io.StringIO(read(PRICE+"NEPSE_INDEX.csv").decode("utf-8-sig"))))
     days=select_sessions(rows,now)
     manifest={r["date"]:r for r in json.loads(read(BASE+"docs/api/floorsheet/index.json"))}
+    missing=[day for day in days if day not in manifest]
+    Path("rolling-status.json").write_text(json.dumps(dict(checked_at=now.isoformat(),sessions=days,missing=missing,officially_verified=False,status="blocked" if missing else "checking"),indent=2))
+    if missing: raise ValueError("Missing required floorsheets: "+", ".join(missing))
     files={}; reports=[]; seen=set()
     for day in days:
         if day not in manifest: raise ValueError("Missing required floorsheet "+day)
