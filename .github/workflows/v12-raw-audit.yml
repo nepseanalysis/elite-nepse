@@ -46,8 +46,32 @@ jobs:
               try:
                   report['benchmark'][url]=[r for r in csv.DictReader(io.StringIO(read(url).decode('utf-8-sig'))) if r['published_date']==day]
               except Exception as e: report['benchmark'][url]={'error':str(e)}
+          reasons=[]
+          arc=report.get('archive',{})
+          if not arc or not arc.get('unique') or arc.get('duplicates') or arc.get('invalid') or not arc.get('cache_match') or not arc.get('size_match'):
+              reasons.append('Archive integrity failure')
+          if set(arc.get('contract_prefixes',{}))!={day.replace('-','')} or set(arc.get('declared_dates',{}))!={day}:
+              reasons.append('Trading date mismatch')
+          values=[]
+          for rows in report['benchmark'].values():
+              try:
+                  if not isinstance(rows,list) or len(rows)!=1: raise ValueError('Missing or duplicate benchmark')
+                  row=rows[0]
+                  o,h,l,c=(D(row[k]) for k in ('open','high','low','close'))
+                  if not all(v.is_finite() and v>0 for v in (o,h,l,c)) or not l<=min(o,c)<=max(o,c)<=h: raise ValueError('Invalid OHLC')
+                  values.append((o,h,l,c))
+                  if row.get('traded_amount') and arc:
+                      expected=D(row['traded_amount'])
+                      if not expected.is_finite() or expected<=0 or abs(expected-D(arc['turnover']))>D('.02'):
+                          reasons.append('Benchmark turnover mismatch')
+              except Exception as e: reasons.append(str(e))
+          if len(values)!=2 or values[0]!=values[1]: reasons.append('Two-source OHLC agreement absent')
+          report['status']='blocked' if reasons else 'internally_reconciled'
+          report['rejection_reasons']=reasons
+          report['officially_verified']=False
           print(json.dumps(report,indent=2))
           Path('raw-audit.json').write_text(json.dumps(report,indent=2))
+          if reasons: raise SystemExit(1)
           PY
       - uses: actions/upload-artifact@v4
         if: always()
