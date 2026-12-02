@@ -79,15 +79,35 @@ def validated_superset(primary,alt,day,expected_turnover):
         raise ValueError("Benchmark turnover mismatch")
     return reconcile(alt,alt,day)
 
+def archive_session(raw):
+    from datetime import datetime
+    counts = {}
+    for row in csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))):
+        key = row["contract_no"].strip()
+        if not key.isascii() or not key.isdigit() or len(key) <= 8:
+            raise ValueError("Malformed contract ID")
+        day = datetime.strptime(key[:8], "%Y%m%d").date().isoformat()
+        counts[day] = counts.get(day, 0) + 1
+    if len(counts) != 1:
+        raise ValueError("Empty or mixed trading sessions: "+json.dumps(counts))
+    return next(iter(counts))
+
+def candidate_labels(day, manifest):
+    from datetime import date
+    target = date.fromisoformat(day)
+    return sorted(manifest, key=lambda label: (abs((date.fromisoformat(label)-target).days), label))[:7]
+
 def recover(day,manifest,read,base,expected_turnover=None):
     try:
         alt=normalize(secondary(read,day),day)
     except Exception as exc:
         evidence=[]
-        for label in sorted(k for k in manifest if day<=k)[:4]:
+        for label in candidate_labels(day, manifest):
             try:
                 raw=read(base+"data/floorsheet/floorsheet_"+label+".csv")
                 if len(raw)!=manifest[label]["size_bytes"]: raise ValueError("Size mismatch")
+                actual=archive_session(raw)
+                if actual != day: raise ValueError(f"Collection {label} contains trading session {actual}, expected {day}")
                 primary=normalize(raw,day,collection_label=True)
                 total=sum(Decimal(v[7]) for v in primary.values())
                 evidence.append(dict(collection_date=label,contracts=len(primary),turnover=str(total),sha256=hashlib.sha256(raw).hexdigest(),gap=str(Decimal(str(expected_turnover))-total) if expected_turnover is not None else None))
@@ -95,10 +115,12 @@ def recover(day,manifest,read,base,expected_turnover=None):
                 evidence.append(dict(collection_date=label,error=str(err)))
         raise ValueError(f"{exc}; primary evidence={json.dumps(evidence)}") from exc
     errors=[]
-    for label in sorted(k for k in manifest if day<=k)[:4]:
+    for label in candidate_labels(day, manifest):
         try:
             raw=read(base+"data/floorsheet/floorsheet_"+label+".csv")
             if len(raw)!=manifest[label]["size_bytes"]: raise ValueError("Size mismatch")
+            actual=archive_session(raw)
+            if actual != day: raise ValueError(f"Collection {label} contains trading session {actual}, expected {day}")
             primary=normalize(raw,day,collection_label=True)
             buf=validated_superset(primary,alt,day,expected_turnover) if expected_turnover is not None else reconcile(primary,alt,day)
             return buf,dict(date=day,collection_date=label,unique_contracts=len(alt),quantity=sum(int(v[5]) for v in alt.values()),turnover=str(sum(Decimal(v[7]) for v in alt.values())),added_contracts=len(alt)-len(primary),benchmark_turnover=str(expected_turnover),sha256=hashlib.sha256(raw).hexdigest(),independently_verified=False,agreement="third-party contract overlap; benchmark turnover checked when supplied")
