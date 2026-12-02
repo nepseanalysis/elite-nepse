@@ -41,3 +41,15 @@ class RecoveryTests(unittest.TestCase):
         row=dict(business_date="2026-12-01",contract_id="20261130001",stock_symbol="ABC",buyer_member_id=1,seller_member_id=2,contract_quantity=10,contract_rate=100,contract_amount=1000)
         buf=io.BytesIO(); pq.write_table(pa.Table.from_pylist([row]),buf)
         with self.assertRaises(ValueError): parquet_csv(buf.getvalue(),D)
+    def test_superset(self):
+        from recover_floorsheet import validated_superset
+        a=normalize((H+R).encode(),D)
+        b=normalize((H+R+R.replace("20261130001","20261130002")).encode(),D)
+        self.assertEqual(len(list(validated_superset(a,b,D,"2000.01"))),3)
+        with self.assertRaises(ValueError): validated_superset(a,b,D,"1999")
+        with self.assertRaises(ValueError): validated_superset(b,a,D,"1000")
+    def test_superset_conflict(self):
+        from recover_floorsheet import validated_superset
+        a=normalize((H+R).encode(),D)
+        b=normalize((H+R.replace(",ABC,",",XYZ,")).encode(),D)
+        with self.assertRaises(ValueError): validated_superset(a,b,D,"1000")
