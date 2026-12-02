@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-01",
-  "checked_at": "2026-12-02T16:14:00.829539+05:45",
+  "checked_at": "2026-12-02T16:15:10.475772+05:45",
   "officially_verified": false,
   "published_signals": [],
   "benchmark": {
@@ -35,7 +35,8 @@
         "relative_volume": 0.7435558493060146,
         "support": 700.0,
         "resistance": 863.9
-      }
+      },
+      "sector": "Microfinance"
     },
     {
       "symbol": "ADBL",
@@ -54,7 +55,8 @@
         "relative_volume": 4.137764469803418,
         "support": 320.6,
         "resistance": 360.0
-      }
+      },
+      "sector": "Commercial Bank"
     },
     {
       "symbol": "AHL",
@@ -73,7 +75,8 @@
         "relative_volume": 1.1301138284683874,
         "support": 361.3,
         "resistance": 414.5
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "AHPC",
@@ -92,7 +95,8 @@
         "relative_volume": 1.0274505582382432,
         "support": 250.1,
         "resistance": 272.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "AKJCL",
@@ -111,7 +115,8 @@
         "relative_volume": 0.44087156275300093,
         "support": 319.2,
         "resistance": 350.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "AKPL",
@@ -130,7 +135,8 @@
         "relative_volume": 0.5162661008101033,
         "support": 245.0,
         "resistance": 268.4
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "ALBSL",
@@ -149,7 +155,8 @@
         "relative_volume": 0.18706136994687247,
         "support": 1087.0,
         "resistance": 1250.0
-      }
+      },
+      "sector": "Microfinance"
     },
     {
       "symbol": "ALICL",
@@ -168,7 +175,8 @@
         "relative_volume": 1.0995385560321067,
         "support": 410.0,
         "resistance": 437.9
-      }
+      },
+      "sector": "Life Insurance"
     },
     {
       "symbol": "ANLB",
@@ -187,7 +195,8 @@
         "relative_volume": 1.8185358255451713,
         "support": 4513.0,
         "resistance": 4974.0
-      }
+      },
+      "sector": "Microfinance"
     },
     {
       "symbol": "APHL",
@@ -206,7 +215,8 @@
         "relative_volume": 0.9318655938012218,
         "support": 545.6,
         "resistance": 616.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "API",
@@ -225,7 +235,8 @@
         "relative_volume": 0.6984334150969743,
         "support": 316.0,
         "resistance": 364.3
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "AVYAN",
@@ -244,7 +255,8 @@
         "relative_volume": 0.7195911413969336,
         "support": 943.0,
         "resistance": 1050.0
-      }
+      },
+      "sector": "Microfinance"
     },
     {
       "symbol": "BANDIPUR",
@@ -263,7 +275,8 @@
         "relative_volume": 0.8766990018802444,
         "support": 490.0,
         "resistance": 590.0
-      }
+      },
+      "sector": "Hotel & Tourism"
     },
     {
       "symbol": "BARUN",
@@ -282,7 +295,8 @@
         "relative_volume": 0.2836096839782198,
         "support": 319.2,
         "resistance": 342.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "BBC",
@@ -301,7 +315,8 @@
         "relative_volume": 1.5752032520325203,
         "support": 3745.0,
         "resistance": 4044.9
-      }
+      },
+      "sector": "Trading"
     },
     {
       "symbol": "BEDC",
@@ -320,11 +335,13 @@
         "relative_volume": 0.7367157117511066,
         "support": 289.0,
         "resistance": 316.5
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "BENH",
-      "error": "Missing or duplicate history"
+      "error": "Missing or duplicate history",
+      "sector": "Hydropower"
     },
     {
       "symbol": "BFC",
@@ -343,7 +360,8 @@
         "relative_volume": 5.806415282209193,
         "support": 440.0,
         "resistance": 490.7
-      }
+      },
+      "sector": "Finance"
     },
     {
       "symbol": "BGWT",
@@ -362,7 +380,8 @@
         "relative_volume": 2.59281914893617,
         "support": 470.5,
         "resistance": 539.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "BHCL",
@@ -381,7 +400,8 @@
         "relative_volume": 0.33437831753387054,
         "support": 514.0,
         "resistance": 575.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "BHDC",
@@ -400,7 +420,8 @@
         "relative_volume": 0.2872469583336921,
         "support": 415.0,
         "resistance": 449.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "BHL",
@@ -419,7 +440,8 @@
         "relative_volume": 0.8268400332384311,
         "support": 215.0,
         "resistance": 243.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "BHPL",
@@ -438,7 +460,8 @@
         "relative_volume": 0.8124167158179872,
         "support": 407.7,
         "resistance": 455.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "BJHL",
@@ -457,7 +480,8 @@
         "relative_volume": 1.2267499117379268,
         "support": 475.0,
         "resistance": 598.9
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "BNHC",
@@ -476,11 +500,13 @@
         "relative_volume": 0.5581592235358147,
         "support": 258.0,
         "resistance": 286.6
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "BNL",
-      "error": "Missing or duplicate history"
+      "error": "Missing or duplicate history",
+      "sector": "Manufacturing and Processing"
     },
     {
       "symbol": "BNT",
@@ -499,7 +525,8 @@
         "relative_volume": 0.07503282686175201,
         "support": 11544.0,
         "resistance": 13596.0
-      }
+      },
+      "sector": "Manufacturing and Processing"
     },
     {
       "symbol": "BPCL",
@@ -518,7 +545,8 @@
         "relative_volume": 0.40705527572414246,
         "support": 635.0,
         "resistance": 751.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "BUNGAL",
@@ -537,7 +565,8 @@
         "relative_volume": 1.2888681524246401,
         "support": 451.0,
         "resistance": 491.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "CBBL",
@@ -556,7 +585,8 @@
         "relative_volume": 0.7974346491859111,
         "support": 970.0,
         "resistance": 1033.0
-      }
+      },
+      "sector": "Microfinance"
     },
     {
       "symbol": "CFCL",
@@ -575,11 +605,13 @@
         "relative_volume": 0.533401706552051,
         "support": 540.0,
         "resistance": 650.0
-      }
+      },
+      "sector": "Finance"
     },
     {
       "symbol": "CFL",
-      "error": "Missing or duplicate history"
+      "error": "Missing or duplicate history",
+      "sector": "Unknown"
     },
     {
       "symbol": "CGH",
@@ -598,7 +630,8 @@
         "relative_volume": 0.293290321140344,
         "support": 695.1,
         "resistance": 753.0
-      }
+      },
+      "sector": "Hotel & Tourism"
     },
     {
       "symbol": "CHCL",
@@ -617,7 +650,8 @@
         "relative_volume": 0.6568660799272816,
         "support": 315.0,
         "resistance": 358.6
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "CHDC",
@@ -636,7 +670,8 @@
         "relative_volume": 0.5514703132129953,
         "support": 2185.0,
         "resistance": 2380.0
-      }
+      },
+      "sector": "Investment"
     },
     {
       "symbol": "CHL",
@@ -655,7 +690,8 @@
         "relative_volume": 0.29072413158752547,
         "support": 240.0,
         "resistance": 276.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "CIT",
@@ -674,7 +710,8 @@
         "relative_volume": 0.3787118411711425,
         "support": 1697.7,
         "resistance": 1790.2
-      }
+      },
+      "sector": "Investment"
     },
     {
       "symbol": "CITY",
@@ -693,7 +730,8 @@
         "relative_volume": 0.8920593669805048,
         "support": 288.0,
         "resistance": 339.0
-      }
+      },
+      "sector": "Hotel & Tourism"
     },
     {
       "symbol": "CKHL",
@@ -712,7 +750,8 @@
         "relative_volume": 0.8519021249504498,
         "support": 390.0,
         "resistance": 530.8
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "CLI",
@@ -731,11 +770,13 @@
         "relative_volume": 0.4900661679967887,
         "support": 409.0,
         "resistance": 458.0
-      }
+      },
+      "sector": "Life Insurance"
     },
     {
       "symbol": "CMB",
-      "error": "Missing or duplicate history"
+      "error": "Missing or duplicate history",
+      "sector": "Finance"
     },
     {
       "symbol": "CORBL",
@@ -754,7 +795,8 @@
         "relative_volume": 1.077490584532838,
         "support": 661.6,
         "resistance": 798.0
-      }
+      },
+      "sector": "Development Bank"
     },
     {
       "symbol": "CREST",
@@ -773,7 +815,8 @@
         "relative_volume": 4.557636262640866,
         "support": 950.0,
         "resistance": 1192.0
-      }
+      },
+      "sector": "Life Insurance"
     },
     {
       "symbol": "CYCL",
@@ -792,7 +835,8 @@
         "relative_volume": 0.8968503937007875,
         "support": 1078.0,
         "resistance": 1490.0
-      }
+      },
+      "sector": "Microfinance"
     },
     {
       "symbol": "CZBIL",
@@ -811,7 +855,8 @@
         "relative_volume": 0.8810913243728273,
         "support": 208.0,
         "resistance": 237.3
-      }
+      },
+      "sector": "Commercial Bank"
     },
     {
       "symbol": "DDBL",
@@ -830,7 +875,8 @@
         "relative_volume": 1.0721783006394863,
         "support": 857.5,
         "resistance": 885.0
-      }
+      },
+      "sector": "Microfinance"
     },
     {
       "symbol": "DHEL",
@@ -849,7 +895,8 @@
         "relative_volume": 0.912249093165559,
         "support": 474.1,
         "resistance": 530.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "DHPL",
@@ -868,7 +915,8 @@
         "relative_volume": 0.28410196536291105,
         "support": 260.0,
         "resistance": 286.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "DLBS",
@@ -887,7 +935,8 @@
         "relative_volume": 0.6156458974631143,
         "support": 969.1,
         "resistance": 1105.0
-      }
+      },
+      "sector": "Microfinance"
     },
     {
       "symbol": "DOLTI",
@@ -906,7 +955,8 @@
         "relative_volume": 1.8387507966857872,
         "support": 298.0,
         "resistance": 335.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "DORDI",
@@ -925,7 +975,8 @@
         "relative_volume": 0.8730431426446639,
         "support": 261.7,
         "resistance": 293.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "EBL",
@@ -944,7 +995,8 @@
         "relative_volume": 0.38431325390005994,
         "support": 707.0,
         "resistance": 740.0
-      }
+      },
+      "sector": "Commercial Bank"
     },
     {
       "symbol": "ECL",
@@ -963,7 +1015,8 @@
         "relative_volume": 0.5178351171505713,
         "support": 938.0,
         "resistance": 1346.0
-      }
+      },
+      "sector": "Manufacturing and Processing"
     },
     {
       "symbol": "EDBL",
@@ -982,7 +1035,8 @@
         "relative_volume": 1.6010805475466894,
         "support": 552.2,
         "resistance": 592.0
-      }
+      },
+      "sector": "Development Bank"
     },
     {
       "symbol": "EHPL",
@@ -1001,7 +1055,8 @@
         "relative_volume": 0.4325579073482428,
         "support": 315.0,
         "resistance": 340.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "ENL",
@@ -1020,7 +1075,8 @@
         "relative_volume": 0.6281743289345224,
         "support": 458.9,
         "resistance": 500.0
-      }
+      },
+      "sector": "Investment"
     },
     {
       "symbol": "FMDBL",
@@ -1039,7 +1095,8 @@
         "relative_volume": 1.0807266188952642,
         "support": 669.6,
         "resistance": 740.0
-      }
+      },
+      "sector": "Microfinance"
     },
     {
       "symbol": "FOWAD",
@@ -1058,7 +1115,8 @@
         "relative_volume": 1.1447999514297857,
         "support": 790.1,
         "resistance": 950.0
-      }
+      },
+      "sector": "Microfinance"
     },
     {
       "symbol": "GBBL",
@@ -1077,7 +1135,8 @@
         "relative_volume": 0.4871563223519859,
         "support": 404.1,
         "resistance": 428.0
-      }
+      },
+      "sector": "Development Bank"
     },
     {
       "symbol": "GBIME",
@@ -1096,7 +1155,8 @@
         "relative_volume": 0.7499396604642058,
         "support": 249.0,
         "resistance": 292.0
-      }
+      },
+      "sector": "Commercial Bank"
     },
     {
       "symbol": "GBLBS",
@@ -1115,7 +1175,8 @@
         "relative_volume": 0.3308695563153907,
         "support": 607.1,
         "resistance": 680.0
-      }
+      },
+      "sector": "Microfinance"
     },
     {
       "symbol": "GCIL",
@@ -1134,7 +1195,8 @@
         "relative_volume": 0.24513386449339974,
         "support": 330.0,
         "resistance": 427.0
-      }
+      },
+      "sector": "Manufacturing and Processing"
     },
     {
       "symbol": "GFCL",
@@ -1153,7 +1215,8 @@
         "relative_volume": 0.7041859541791867,
         "support": 538.0,
         "resistance": 586.0
-      }
+      },
+      "sector": "Finance"
     },
     {
       "symbol": "GHL",
@@ -1172,7 +1235,8 @@
         "relative_volume": 0.6263154594054591,
         "support": 310.0,
         "resistance": 343.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "GILB",
@@ -1191,7 +1255,8 @@
         "relative_volume": 1.5560331104743712,
         "support": 1005.3,
         "resistance": 1127.6
-      }
+      },
+      "sector": "Microfinance"
     },
     {
       "symbol": "GLBSL",
@@ -1210,7 +1275,8 @@
         "relative_volume": 3.7862216709888377,
         "support": 1270.7,
         "resistance": 1521.9
-      }
+      },
+      "sector": "Microfinance"
     },
     {
       "symbol": "GLH",
@@ -1229,7 +1295,8 @@
         "relative_volume": 0.4696232909154062,
         "support": 245.1,
         "resistance": 282.5
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "GMFBS",
@@ -1248,7 +1315,8 @@
         "relative_volume": 1.5769268628802047,
         "support": 920.0,
         "resistance": 1089.0
-      }
+      },
+      "sector": "Microfinance"
     },
     {
       "symbol": "GMFIL",
@@ -1267,7 +1335,8 @@
         "relative_volume": 1.1892936570531267,
         "support": 388.0,
         "resistance": 437.0
-      }
+      },
+      "sector": "Finance"
     },
     {
       "symbol": "GMLI",
@@ -1286,7 +1355,8 @@
         "relative_volume": 1.7280939476061428,
         "support": 816.0,
         "resistance": 940.3
-      }
+      },
+      "sector": "Life Insurance"
     },
     {
       "symbol": "GRDBL",
@@ -1305,7 +1375,8 @@
         "relative_volume": 0.557643583616518,
         "support": 850.0,
         "resistance": 970.0
-      }
+      },
+      "sector": "Development Bank"
     },
     {
       "symbol": "GUFL",
@@ -1324,7 +1395,8 @@
         "relative_volume": 1.3883440500758983,
         "support": 470.0,
         "resistance": 509.0
-      }
+      },
+      "sector": "Finance"
     },
     {
       "symbol": "GVL",
@@ -1343,7 +1415,8 @@
         "relative_volume": 7.549010965631141,
         "support": 534.0,
         "resistance": 599.7
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "HATHY",
@@ -1362,7 +1435,8 @@
         "relative_volume": 0.5330714107966072,
         "support": 391.0,
         "resistance": 430.0
-      }
+      },
+      "sector": "Investment"
     },
     {
       "symbol": "HBL",
@@ -1381,7 +1455,8 @@
         "relative_volume": 1.6216333800116922,
         "support": 195.0,
         "resistance": 212.8
-      }
+      },
+      "sector": "Commercial Bank"
     },
     {
       "symbol": "HDHPC",
@@ -1400,7 +1475,8 @@
         "relative_volume": 0.48829879705815976,
         "support": 202.3,
         "resistance": 230.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "HDL",
@@ -1419,7 +1495,8 @@
         "relative_volume": 1.0398446898118487,
         "support": 1240.0,
         "resistance": 1413.1
-      }
+      },
+      "sector": "Manufacturing and Processing"
     },
     {
       "symbol": "HEI",
@@ -1438,7 +1515,8 @@
         "relative_volume": 0.5438734414282916,
         "support": 395.0,
         "resistance": 460.0
-      }
+      },
+      "sector": "Non-Life Insurance"
     },
     {
       "symbol": "HFIN",
@@ -1457,7 +1535,8 @@
         "relative_volume": 0.6631533278889342,
         "support": 453.2,
         "resistance": 549.0
-      }
+      },
+      "sector": "Hotel & Tourism"
     },
     {
       "symbol": "HHL",
@@ -1476,7 +1555,8 @@
         "relative_volume": 0.6048538970900917,
         "support": 342.0,
         "resistance": 379.5
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "HIDCL",
@@ -1495,7 +1575,8 @@
         "relative_volume": 1.153203771887443,
         "support": 245.0,
         "resistance": 268.0
-      }
+      },
+      "sector": "Investment"
     },
     {
       "symbol": "HIMSTAR",
@@ -1514,7 +1595,8 @@
         "relative_volume": 0.25758215554285996,
         "support": 585.0,
         "resistance": 636.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "HLBSL",
@@ -1533,7 +1615,8 @@
         "relative_volume": 0.9660669884452244,
         "support": 832.0,
         "resistance": 892.0
-      }
+      },
+      "sector": "Microfinance"
     },
     {
       "symbol": "HLI",
@@ -1552,7 +1635,8 @@
         "relative_volume": 1.496243976388289,
         "support": 290.2,
         "resistance": 320.3
-      }
+      },
+      "sector": "Life Insurance"
     },
     {
       "symbol": "HPPL",
@@ -1571,7 +1655,8 @@
         "relative_volume": 0.9304741644590725,
         "support": 402.7,
         "resistance": 441.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "HRL",
@@ -1590,7 +1675,8 @@
         "relative_volume": 0.8622580678798702,
         "support": 462.0,
         "resistance": 550.0
-      }
+      },
+      "sector": "Unknown"
     },
     {
       "symbol": "HURJA",
@@ -1609,7 +1695,8 @@
         "relative_volume": 1.0969539743481402,
         "support": 256.1,
         "resistance": 304.9
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "ICFC",
@@ -1628,7 +1715,8 @@
         "relative_volume": 0.7338290932811481,
         "support": 595.1,
         "resistance": 637.8
-      }
+      },
+      "sector": "Finance"
     },
     {
       "symbol": "IGI",
@@ -1647,7 +1735,8 @@
         "relative_volume": 1.521930716561589,
         "support": 366.0,
         "resistance": 425.2
-      }
+      },
+      "sector": "Non-Life Insurance"
     },
     {
       "symbol": "IHL",
@@ -1666,7 +1755,8 @@
         "relative_volume": 1.256133936303281,
         "support": 303.1,
         "resistance": 332.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "ILBS",
@@ -1685,7 +1775,8 @@
         "relative_volume": 0.28112039552985885,
         "support": 895.1,
         "resistance": 995.0
-      }
+      },
+      "sector": "Microfinance"
     },
     {
       "symbol": "ILI",
@@ -1704,7 +1795,8 @@
         "relative_volume": 0.8140660384250127,
         "support": 416.0,
         "resistance": 444.9
-      }
+      },
+      "sector": "Life Insurance"
     },
     {
       "symbol": "JBBL",
@@ -1723,7 +1815,8 @@
         "relative_volume": 0.3250331185306599,
         "support": 345.0,
         "resistance": 372.0
-      }
+      },
+      "sector": "Development Bank"
     },
     {
       "symbol": "JBLB",
@@ -1742,7 +1835,8 @@
         "relative_volume": 1.2103042759345397,
         "support": 1260.0,
         "resistance": 1305.0
-      }
+      },
+      "sector": "Microfinance"
     },
     {
       "symbol": "JFL",
@@ -1761,7 +1855,8 @@
         "relative_volume": 0.8006256698432929,
         "support": 261.0,
         "resistance": 285.0
-      }
+      },
+      "sector": "Finance"
     },
     {
       "symbol": "JHAPA",
@@ -1780,7 +1875,8 @@
         "relative_volume": 0.5783245459871119,
         "support": 730.1,
         "resistance": 977.9
-      }
+      },
+      "sector": "Unknown"
     },
     {
       "symbol": "JOSHI",
@@ -1799,7 +1895,8 @@
         "relative_volume": 1.5029409776215266,
         "support": 250.2,
         "resistance": 268.9
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "JSLBB",
@@ -1818,7 +1915,8 @@
         "relative_volume": 0.369305001391853,
         "support": 792.0,
         "resistance": 945.0
-      }
+      },
+      "sector": "Microfinance"
     },
     {
       "symbol": "KAHL",
@@ -1837,7 +1935,8 @@
         "relative_volume": 0.7981136110392022,
         "support": 407.1,
         "resistance": 455.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "KBL",
@@ -1856,7 +1955,8 @@
         "relative_volume": 0.7007717512432846,
         "support": 224.0,
         "resistance": 246.8
-      }
+      },
+      "sector": "Commercial Bank"
     },
     {
       "symbol": "KBSH",
@@ -1875,7 +1975,8 @@
         "relative_volume": 2.2384781032561056,
         "support": 870.0,
         "resistance": 928.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "KDL",
@@ -1894,7 +1995,8 @@
         "relative_volume": 1.0372481321130413,
         "support": 450.3,
         "resistance": 545.0
-      }
+      },
+      "sector": "Hotel & Tourism"
     },
     {
       "symbol": "KHPL",
@@ -1913,7 +2015,8 @@
         "relative_volume": 1.2473585464599586,
         "support": 536.0,
         "resistance": 684.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "KKHC",
@@ -1932,7 +2035,8 @@
         "relative_volume": 0.9221121948922811,
         "support": 250.2,
         "resistance": 281.7
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "KMCDB",
@@ -1951,7 +2055,8 @@
         "relative_volume": 1.5300598347421406,
         "support": 735.0,
         "resistance": 821.0
-      }
+      },
+      "sector": "Microfinance"
     },
     {
       "symbol": "KPCL",
@@ -1970,11 +2075,13 @@
         "relative_volume": 0.39193370558736706,
         "support": 462.0,
         "resistance": 497.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "KRBL",
-      "error": "Missing or duplicate history"
+      "error": "Missing or duplicate history",
+      "sector": "Development Bank"
     },
     {
       "symbol": "KSBBL",
@@ -1993,7 +2100,8 @@
         "relative_volume": 0.7979802937793304,
         "support": 460.0,
         "resistance": 500.0
-      }
+      },
+      "sector": "Development Bank"
     },
     {
       "symbol": "LBBL",
@@ -2012,7 +2120,8 @@
         "relative_volume": 1.1045981586206832,
         "support": 475.6,
         "resistance": 557.0
-      }
+      },
+      "sector": "Development Bank"
     },
     {
       "symbol": "LEC",
@@ -2031,7 +2140,8 @@
         "relative_volume": 0.4988898956747714,
         "support": 220.0,
         "resistance": 254.8
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "LICN",
@@ -2050,7 +2160,8 @@
         "relative_volume": 0.4867570697448541,
         "support": 776.0,
         "resistance": 817.0
-      }
+      },
+      "sector": "Life Insurance"
     },
     {
       "symbol": "LLBS",
@@ -2069,7 +2180,8 @@
         "relative_volume": 0.33359497645211933,
         "support": 768.1,
         "resistance": 826.0
-      }
+      },
+      "sector": "Microfinance"
     },
     {
       "symbol": "LSL",
@@ -2088,7 +2200,8 @@
         "relative_volume": 1.0111534153261534,
         "support": 265.3,
         "resistance": 293.0
-      }
+      },
+      "sector": "Commercial Bank"
     },
     {
       "symbol": "MABEL",
@@ -2107,7 +2220,8 @@
         "relative_volume": 0.9713964325887835,
         "support": 460.6,
         "resistance": 556.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "MAKAR",
@@ -2126,7 +2240,8 @@
         "relative_volume": 0.14541069869987033,
         "support": 420.0,
         "resistance": 470.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "MANDU",
@@ -2145,7 +2260,8 @@
         "relative_volume": 0.6738308247016405,
         "support": 782.3,
         "resistance": 898.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "MATRI",
@@ -2164,7 +2280,8 @@
         "relative_volume": 2.2050550004198506,
         "support": 680.0,
         "resistance": 725.0
-      }
+      },
+      "sector": "Microfinance"
     },
     {
       "symbol": "MBJC",
@@ -2183,7 +2300,8 @@
         "relative_volume": 0.5832893681543233,
         "support": 308.8,
         "resistance": 342.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "MBL",
@@ -2202,7 +2320,8 @@
         "relative_volume": 0.4507375703336427,
         "support": 260.3,
         "resistance": 290.4
-      }
+      },
+      "sector": "Commercial Bank"
     },
     {
       "symbol": "MCHL",
@@ -2221,7 +2340,8 @@
         "relative_volume": 0.6403551447336415,
         "support": 245.1,
         "resistance": 283.2
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "MDB",
@@ -2240,7 +2360,8 @@
         "relative_volume": 2.4389572715233307,
         "support": 550.5,
         "resistance": 589.4
-      }
+      },
+      "sector": "Development Bank"
     },
     {
       "symbol": "MEHL",
@@ -2259,7 +2380,8 @@
         "relative_volume": 0.4573333433956731,
         "support": 240.3,
         "resistance": 262.1
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "MEL",
@@ -2278,7 +2400,8 @@
         "relative_volume": 1.0263447779628139,
         "support": 207.0,
         "resistance": 219.8
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "MEN",
@@ -2297,7 +2420,8 @@
         "relative_volume": 0.6639017669000269,
         "support": 559.0,
         "resistance": 596.9
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "MEPDL",
@@ -2316,7 +2440,8 @@
         "relative_volume": 0.9392309596448308,
         "support": 550.0,
         "resistance": 629.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "MERO",
@@ -2335,7 +2460,8 @@
         "relative_volume": 0.24403488859892267,
         "support": 577.0,
         "resistance": 656.0
-      }
+      },
+      "sector": "Microfinance"
     },
     {
       "symbol": "MFIL",
@@ -2354,7 +2480,8 @@
         "relative_volume": 0.6275868963908421,
         "support": 645.1,
         "resistance": 785.0
-      }
+      },
+      "sector": "Finance"
     },
     {
       "symbol": "MHCL",
@@ -2373,7 +2500,8 @@
         "relative_volume": 1.1111665901056542,
         "support": 273.5,
         "resistance": 299.5
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "MHL",
@@ -2392,7 +2520,8 @@
         "relative_volume": 2.0593842377839353,
         "support": 455.1,
         "resistance": 535.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "MHNL",
@@ -2411,7 +2540,8 @@
         "relative_volume": 0.3956647458966944,
         "support": 255.0,
         "resistance": 297.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "MKCL",
@@ -2430,7 +2560,8 @@
         "relative_volume": 0.8282498238882477,
         "support": 597.0,
         "resistance": 788.0
-      }
+      },
+      "sector": "Unknown"
     },
     {
       "symbol": "MKHC",
@@ -2449,7 +2580,8 @@
         "relative_volume": 0.37845588709157696,
         "support": 248.5,
         "resistance": 285.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "MKHL",
@@ -2468,7 +2600,8 @@
         "relative_volume": 0.8325624421831637,
         "support": 472.5,
         "resistance": 520.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "MKJC",
@@ -2487,7 +2620,8 @@
         "relative_volume": 0.2704172282808479,
         "support": 273.0,
         "resistance": 321.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "MLBBL",
@@ -2506,7 +2640,8 @@
         "relative_volume": 0.6398803340673952,
         "support": 892.1,
         "resistance": 981.0
-      }
+      },
+      "sector": "Microfinance"
     },
     {
       "symbol": "MLBL",
@@ -2525,7 +2660,8 @@
         "relative_volume": 0.945647204998066,
         "support": 362.0,
         "resistance": 395.9
-      }
+      },
+      "sector": "Development Bank"
     },
     {
       "symbol": "MLBS",
@@ -2544,7 +2680,8 @@
         "relative_volume": 0.39763779527559057,
         "support": 864.8,
         "resistance": 1025.0
-      }
+      },
+      "sector": "Microfinance"
     },
     {
       "symbol": "MLBSL",
@@ -2563,7 +2700,8 @@
         "relative_volume": 1.0839422357746966,
         "support": 970.0,
         "resistance": 1040.0
-      }
+      },
+      "sector": "Microfinance"
     },
     {
       "symbol": "MMKJL",
@@ -2582,7 +2720,8 @@
         "relative_volume": 2.2545532604712966,
         "support": 346.6,
         "resistance": 424.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "MNBBL",
@@ -2601,7 +2740,8 @@
         "relative_volume": 0.7615762565476101,
         "support": 334.0,
         "resistance": 352.5
-      }
+      },
+      "sector": "Development Bank"
     },
     {
       "symbol": "MPFL",
@@ -2620,7 +2760,8 @@
         "relative_volume": 0.488183016192209,
         "support": 542.5,
         "resistance": 600.0
-      }
+      },
+      "sector": "Finance"
     },
     {
       "symbol": "MSHL",
@@ -2639,7 +2780,8 @@
         "relative_volume": 0.9087033315061819,
         "support": 530.0,
         "resistance": 565.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "MSLB",
@@ -2658,7 +2800,8 @@
         "relative_volume": 0.7506441055636794,
         "support": 1120.0,
         "resistance": 1212.0
-      }
+      },
+      "sector": "Microfinance"
     },
     {
       "symbol": "NABBC",
@@ -2677,7 +2820,8 @@
         "relative_volume": 0.14728407714525296,
         "support": 602.5,
         "resistance": 700.0
-      }
+      },
+      "sector": "Development Bank"
     },
     {
       "symbol": "NABIL",
@@ -2696,7 +2840,8 @@
         "relative_volume": 0.5417134027431943,
         "support": 518.0,
         "resistance": 565.0
-      }
+      },
+      "sector": "Commercial Bank"
     },
     {
       "symbol": "NADEP",
@@ -2715,7 +2860,8 @@
         "relative_volume": 0.4544301503895633,
         "support": 579.1,
         "resistance": 685.0
-      }
+      },
+      "sector": "Microfinance"
     },
     {
       "symbol": "NBL",
@@ -2734,7 +2880,8 @@
         "relative_volume": 2.2159103886683056,
         "support": 290.0,
         "resistance": 333.7
-      }
+      },
+      "sector": "Commercial Bank"
     },
     {
       "symbol": "NESDO",
@@ -2753,7 +2900,8 @@
         "relative_volume": 0.19246009283369184,
         "support": 1175.2,
         "resistance": 1350.0
-      }
+      },
+      "sector": "Microfinance"
     },
     {
       "symbol": "NFS",
@@ -2772,7 +2920,8 @@
         "relative_volume": 0.8854067358860134,
         "support": 450.1,
         "resistance": 515.0
-      }
+      },
+      "sector": "Finance"
     },
     {
       "symbol": "NGPL",
@@ -2791,7 +2940,8 @@
         "relative_volume": 0.4989849044005522,
         "support": 390.1,
         "resistance": 420.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "NHDL",
@@ -2810,7 +2960,8 @@
         "relative_volume": 1.1661952450118493,
         "support": 624.0,
         "resistance": 679.8
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "NHPC",
@@ -2829,7 +2980,8 @@
         "relative_volume": 0.47385447882471105,
         "support": 240.9,
         "resistance": 269.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "NICA",
@@ -2848,7 +3000,8 @@
         "relative_volume": 0.22504349520260836,
         "support": 255.0,
         "resistance": 379.8
-      }
+      },
+      "sector": "Commercial Bank"
     },
     {
       "symbol": "NICL",
@@ -2867,7 +3020,8 @@
         "relative_volume": 0.27801040138685157,
         "support": 414.7,
         "resistance": 451.5
-      }
+      },
+      "sector": "Non-Life Insurance"
     },
     {
       "symbol": "NICLBSL",
@@ -2886,7 +3040,8 @@
         "relative_volume": 0.5980030535176253,
         "support": 482.0,
         "resistance": 515.0
-      }
+      },
+      "sector": "Microfinance"
     },
     {
       "symbol": "NIFRA",
@@ -2905,7 +3060,8 @@
         "relative_volume": 0.810491302052463,
         "support": 239.3,
         "resistance": 254.8
-      }
+      },
+      "sector": "Investment"
     },
     {
       "symbol": "NIL",
@@ -2924,7 +3080,8 @@
         "relative_volume": 1.3901032566719407,
         "support": 507.2,
         "resistance": 531.0
-      }
+      },
+      "sector": "Non-Life Insurance"
     },
     {
       "symbol": "NIMB",
@@ -2943,7 +3100,8 @@
         "relative_volume": 0.5384008577640415,
         "support": 200.0,
         "resistance": 216.0
-      }
+      },
+      "sector": "Commercial Bank"
     },
     {
       "symbol": "NLG",
@@ -2962,7 +3120,8 @@
         "relative_volume": 0.5543148053101028,
         "support": 485.1,
         "resistance": 533.4
-      }
+      },
+      "sector": "Non-Life Insurance"
     },
     {
       "symbol": "NLIC",
@@ -2981,7 +3140,8 @@
         "relative_volume": 0.4522722100795419,
         "support": 716.0,
         "resistance": 757.7
-      }
+      },
+      "sector": "Life Insurance"
     },
     {
       "symbol": "NLICL",
@@ -3000,11 +3160,13 @@
         "relative_volume": 0.6816908615312681,
         "support": 556.4,
         "resistance": 592.0
-      }
+      },
+      "sector": "Life Insurance"
     },
     {
       "symbol": "NLO",
-      "error": "Missing or duplicate history"
+      "error": "Missing or duplicate history",
+      "sector": "Manufacturing and Processing"
     },
     {
       "symbol": "NMB",
@@ -3023,7 +3185,8 @@
         "relative_volume": 0.665536784412925,
         "support": 270.0,
         "resistance": 292.9
-      }
+      },
+      "sector": "Commercial Bank"
     },
     {
       "symbol": "NMBMF",
@@ -3042,7 +3205,8 @@
         "relative_volume": 1.0779362688638847,
         "support": 581.0,
         "resistance": 625.0
-      }
+      },
+      "sector": "Microfinance"
     },
     {
       "symbol": "NMFBS",
@@ -3061,7 +3225,8 @@
         "relative_volume": 0.41097752350826033,
         "support": 1175.0,
         "resistance": 1220.0
-      }
+      },
+      "sector": "Microfinance"
     },
     {
       "symbol": "NMIC",
@@ -3080,7 +3245,8 @@
         "relative_volume": 0.42014410372426375,
         "support": 666.7,
         "resistance": 836.5
-      }
+      },
+      "sector": "Non-Life Insurance"
     },
     {
       "symbol": "NMLBBL",
@@ -3099,7 +3265,8 @@
         "relative_volume": 0.7142565025355799,
         "support": 455.1,
         "resistance": 504.0
-      }
+      },
+      "sector": "Microfinance"
     },
     {
       "symbol": "NRIC",
@@ -3118,7 +3285,8 @@
         "relative_volume": 0.33715804704061375,
         "support": 760.1,
         "resistance": 1000.0
-      }
+      },
+      "sector": "Unknown"
     },
     {
       "symbol": "NRM",
@@ -3137,7 +3305,8 @@
         "relative_volume": 0.8025385480367843,
         "support": 274.1,
         "resistance": 317.2
-      }
+      },
+      "sector": "Unknown"
     },
     {
       "symbol": "NRN",
@@ -3156,7 +3325,8 @@
         "relative_volume": 0.4395545049058957,
         "support": 1329.0,
         "resistance": 1474.2
-      }
+      },
+      "sector": "Investment"
     },
     {
       "symbol": "NTC",
@@ -3175,7 +3345,8 @@
         "relative_volume": 0.8441947565543071,
         "support": 911.0,
         "resistance": 968.0
-      }
+      },
+      "sector": "Unknown"
     },
     {
       "symbol": "NUBL",
@@ -3194,7 +3365,8 @@
         "relative_volume": 0.28098235755004997,
         "support": 585.0,
         "resistance": 661.0
-      }
+      },
+      "sector": "Microfinance"
     },
     {
       "symbol": "NWCL",
@@ -3213,7 +3385,8 @@
         "relative_volume": 0.4284137654259055,
         "support": 428.0,
         "resistance": 538.7
-      }
+      },
+      "sector": "Unknown"
     },
     {
       "symbol": "NYADI",
@@ -3232,7 +3405,8 @@
         "relative_volume": 0.9506158759124087,
         "support": 325.0,
         "resistance": 362.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "OHL",
@@ -3251,7 +3425,8 @@
         "relative_volume": 0.41299559471365643,
         "support": 617.3,
         "resistance": 654.0
-      }
+      },
+      "sector": "Hotel & Tourism"
     },
     {
       "symbol": "OMPL",
@@ -3270,7 +3445,8 @@
         "relative_volume": 0.4115904328347424,
         "support": 638.1,
         "resistance": 849.0
-      }
+      },
+      "sector": "Manufacturing and Processing"
     },
     {
       "symbol": "PCBL",
@@ -3289,7 +3465,8 @@
         "relative_volume": 0.9352438129591035,
         "support": 256.5,
         "resistance": 286.8
-      }
+      },
+      "sector": "Commercial Bank"
     },
     {
       "symbol": "PCIL",
@@ -3308,7 +3485,8 @@
         "relative_volume": 1.181165872026178,
         "support": 499.0,
         "resistance": 648.0
-      }
+      },
+      "sector": "Manufacturing and Processing"
     },
     {
       "symbol": "PFL",
@@ -3327,7 +3505,8 @@
         "relative_volume": 0.9867985865724381,
         "support": 295.1,
         "resistance": 347.0
-      }
+      },
+      "sector": "Finance"
     },
     {
       "symbol": "PHCL",
@@ -3346,7 +3525,8 @@
         "relative_volume": 1.0703233264259824,
         "support": 346.3,
         "resistance": 390.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "PMHPL",
@@ -3365,7 +3545,8 @@
         "relative_volume": 0.620273397428251,
         "support": 295.3,
         "resistance": 323.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "PMLI",
@@ -3384,7 +3565,8 @@
         "relative_volume": 0.39086165899285885,
         "support": 355.0,
         "resistance": 439.0
-      }
+      },
+      "sector": "Life Insurance"
     },
     {
       "symbol": "PPCL",
@@ -3403,7 +3585,8 @@
         "relative_volume": 0.45476636811775323,
         "support": 326.3,
         "resistance": 373.9
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "PPL",
@@ -3422,7 +3605,8 @@
         "relative_volume": 0.7044593086086537,
         "support": 295.5,
         "resistance": 340.8
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "PRIN",
@@ -3441,7 +3625,8 @@
         "relative_volume": 1.171727068777144,
         "support": 577.1,
         "resistance": 620.9
-      }
+      },
+      "sector": "Non-Life Insurance"
     },
     {
       "symbol": "PROFL",
@@ -3460,7 +3645,8 @@
         "relative_volume": 0.8741258741258742,
         "support": 346.0,
         "resistance": 399.9
-      }
+      },
+      "sector": "Finance"
     },
     {
       "symbol": "PRVU",
@@ -3479,7 +3665,8 @@
         "relative_volume": 1.319557365023379,
         "support": 183.5,
         "resistance": 200.5
-      }
+      },
+      "sector": "Commercial Bank"
     },
     {
       "symbol": "PURE",
@@ -3498,7 +3685,8 @@
         "relative_volume": 0.7196797576544411,
         "support": 664.0,
         "resistance": 800.5
-      }
+      },
+      "sector": "Unknown"
     },
     {
       "symbol": "RADHI",
@@ -3517,7 +3705,8 @@
         "relative_volume": 1.282709165967665,
         "support": 672.5,
         "resistance": 770.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "RAWA",
@@ -3536,7 +3725,8 @@
         "relative_volume": 0.5937357366973419,
         "support": 397.4,
         "resistance": 446.9
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "RBCL",
@@ -3555,7 +3745,8 @@
         "relative_volume": 0.26304624522698344,
         "support": 13502.2,
         "resistance": 14496.0
-      }
+      },
+      "sector": "Non-Life Insurance"
     },
     {
       "symbol": "RFPL",
@@ -3574,7 +3765,8 @@
         "relative_volume": 0.6554255242475054,
         "support": 334.0,
         "resistance": 399.8
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "RHGCL",
@@ -3593,7 +3785,8 @@
         "relative_volume": 1.2192141425362861,
         "support": 251.0,
         "resistance": 283.5
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "RHPL",
@@ -3612,7 +3805,8 @@
         "relative_volume": 0.8346141702154898,
         "support": 161.3,
         "resistance": 180.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "RIDI",
@@ -3631,7 +3825,8 @@
         "relative_volume": 0.7107547820143821,
         "support": 317.1,
         "resistance": 346.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "RLEL",
@@ -3650,7 +3845,8 @@
         "relative_volume": 1.1955609209066898,
         "support": 557.2,
         "resistance": 670.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "RLFL",
@@ -3669,7 +3865,8 @@
         "relative_volume": 0.40656410769943296,
         "support": 386.0,
         "resistance": 437.5
-      }
+      },
+      "sector": "Finance"
     },
     {
       "symbol": "RNLI",
@@ -3688,7 +3885,8 @@
         "relative_volume": 0.7481315635472197,
         "support": 437.0,
         "resistance": 463.0
-      }
+      },
+      "sector": "Life Insurance"
     },
     {
       "symbol": "RSDC",
@@ -3707,7 +3905,8 @@
         "relative_volume": 0.4423009804232636,
         "support": 590.0,
         "resistance": 635.9
-      }
+      },
+      "sector": "Microfinance"
     },
     {
       "symbol": "RSML",
@@ -3726,7 +3925,8 @@
         "relative_volume": 2.983141420296135,
         "support": 2600.0,
         "resistance": 2900.0
-      }
+      },
+      "sector": "Manufacturing and Processing"
     },
     {
       "symbol": "RURU",
@@ -3745,7 +3945,8 @@
         "relative_volume": 1.487414643210278,
         "support": 575.0,
         "resistance": 649.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "SABBL",
@@ -3764,7 +3965,8 @@
         "relative_volume": 0.7211868675305646,
         "support": 765.0,
         "resistance": 850.0
-      }
+      },
+      "sector": "Development Bank"
     },
     {
       "symbol": "SADBL",
@@ -3783,7 +3985,8 @@
         "relative_volume": 0.507889961358606,
         "support": 370.0,
         "resistance": 420.0
-      }
+      },
+      "sector": "Development Bank"
     },
     {
       "symbol": "SAGAR",
@@ -3802,7 +4005,8 @@
         "relative_volume": 1.2643036561540608,
         "support": 1396.5,
         "resistance": 1642.2
-      }
+      },
+      "sector": "Manufacturing and Processing"
     },
     {
       "symbol": "SAHAS",
@@ -3821,7 +4025,8 @@
         "relative_volume": 0.4444464799217969,
         "support": 703.0,
         "resistance": 763.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "SAIL",
@@ -3840,7 +4045,8 @@
         "relative_volume": 0.9978706690841902,
         "support": 842.1,
         "resistance": 950.0
-      }
+      },
+      "sector": "Manufacturing and Processing"
     },
     {
       "symbol": "SALICO",
@@ -3859,7 +4065,8 @@
         "relative_volume": 2.345182358264154,
         "support": 469.0,
         "resistance": 542.9
-      }
+      },
+      "sector": "Non-Life Insurance"
     },
     {
       "symbol": "SANIMA",
@@ -3878,7 +4085,8 @@
         "relative_volume": 1.8895430490963718,
         "support": 391.5,
         "resistance": 420.2
-      }
+      },
+      "sector": "Commercial Bank"
     },
     {
       "symbol": "SANVI",
@@ -3897,7 +4105,8 @@
         "relative_volume": 0.3697233490263426,
         "support": 456.0,
         "resistance": 527.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "SAPDBL",
@@ -3916,7 +4125,8 @@
         "relative_volume": 1.030771572864887,
         "support": 525.0,
         "resistance": 607.0
-      }
+      },
+      "sector": "Development Bank"
     },
     {
       "symbol": "SAPIL",
@@ -3935,7 +4145,8 @@
         "relative_volume": 0.9958898598570783,
         "support": 840.3,
         "resistance": 1197.0
-      }
+      },
+      "sector": "Manufacturing and Processing"
     },
     {
       "symbol": "SARBTM",
@@ -3954,7 +4165,8 @@
         "relative_volume": 0.928267062174824,
         "support": 793.2,
         "resistance": 829.8
-      }
+      },
+      "sector": "Manufacturing and Processing"
     },
     {
       "symbol": "SBI",
@@ -3973,7 +4185,8 @@
         "relative_volume": 1.6628842163464135,
         "support": 415.0,
         "resistance": 450.0
-      }
+      },
+      "sector": "Commercial Bank"
     },
     {
       "symbol": "SBL",
@@ -3992,7 +4205,8 @@
         "relative_volume": 0.452003163040906,
         "support": 420.0,
         "resistance": 456.7
-      }
+      },
+      "sector": "Commercial Bank"
     },
     {
       "symbol": "SCB",
@@ -4011,7 +4225,8 @@
         "relative_volume": 0.7457200308973697,
         "support": 644.0,
         "resistance": 691.0
-      }
+      },
+      "sector": "Commercial Bank"
     },
     {
       "symbol": "SGHC",
@@ -4030,7 +4245,8 @@
         "relative_volume": 0.2728003804747287,
         "support": 299.0,
         "resistance": 386.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "SGHL",
@@ -4049,7 +4265,8 @@
         "relative_volume": 0.3481900437015709,
         "support": 449.9,
         "resistance": 500.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "SGIC",
@@ -4068,7 +4285,8 @@
         "relative_volume": 1.149731953621743,
         "support": 371.0,
         "resistance": 405.0
-      }
+      },
+      "sector": "Non-Life Insurance"
     },
     {
       "symbol": "SHEL",
@@ -4087,7 +4305,8 @@
         "relative_volume": 0.7863690884935285,
         "support": 302.0,
         "resistance": 332.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "SHINE",
@@ -4106,7 +4325,8 @@
         "relative_volume": 0.39255873767431326,
         "support": 400.0,
         "resistance": 421.9
-      }
+      },
+      "sector": "Development Bank"
     },
     {
       "symbol": "SHIVM",
@@ -4125,7 +4345,8 @@
         "relative_volume": 0.4066839706709089,
         "support": 655.0,
         "resistance": 717.0
-      }
+      },
+      "sector": "Manufacturing and Processing"
     },
     {
       "symbol": "SHL",
@@ -4144,7 +4365,8 @@
         "relative_volume": 0.40229336281384703,
         "support": 510.0,
         "resistance": 571.5
-      }
+      },
+      "sector": "Hotel & Tourism"
     },
     {
       "symbol": "SHLB",
@@ -4163,7 +4385,8 @@
         "relative_volume": 1.4023034956556881,
         "support": 1195.0,
         "resistance": 1329.0
-      }
+      },
+      "sector": "Microfinance"
     },
     {
       "symbol": "SHPC",
@@ -4182,7 +4405,8 @@
         "relative_volume": 0.8750351074095485,
         "support": 530.0,
         "resistance": 592.2
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "SICL",
@@ -4201,7 +4425,8 @@
         "relative_volume": 0.678529669687226,
         "support": 527.0,
         "resistance": 550.0
-      }
+      },
+      "sector": "Non-Life Insurance"
     },
     {
       "symbol": "SIFC",
@@ -4220,7 +4445,8 @@
         "relative_volume": 0.8985152739063655,
         "support": 450.1,
         "resistance": 494.0
-      }
+      },
+      "sector": "Finance"
     },
     {
       "symbol": "SIKLES",
@@ -4239,7 +4465,8 @@
         "relative_volume": 0.8258588374159321,
         "support": 560.5,
         "resistance": 609.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "SINDU",
@@ -4258,7 +4485,8 @@
         "relative_volume": 3.440810408023523,
         "support": 370.5,
         "resistance": 445.0
-      }
+      },
+      "sector": "Development Bank"
     },
     {
       "symbol": "SIPD",
@@ -4277,7 +4505,8 @@
         "relative_volume": 5.647080366758081,
         "support": 455.0,
         "resistance": 556.5
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "SJCL",
@@ -4296,7 +4525,8 @@
         "relative_volume": 0.7984257230906323,
         "support": 234.3,
         "resistance": 267.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "SJLIC",
@@ -4315,7 +4545,8 @@
         "relative_volume": 1.9994723352932307,
         "support": 419.2,
         "resistance": 444.1
-      }
+      },
+      "sector": "Life Insurance"
     },
     {
       "symbol": "SKBBL",
@@ -4334,7 +4565,8 @@
         "relative_volume": 1.1349145760391712,
         "support": 742.0,
         "resistance": 774.9
-      }
+      },
+      "sector": "Microfinance"
     },
     {
       "symbol": "SKHEL",
@@ -4353,7 +4585,8 @@
         "relative_volume": 0.6338573460825094,
         "support": 675.0,
         "resistance": 799.9
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "SKHL",
@@ -4372,7 +4605,8 @@
         "relative_volume": 0.9098087916686353,
         "support": 585.0,
         "resistance": 760.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "SLBBL",
@@ -4391,7 +4625,8 @@
         "relative_volume": 0.5540631693549342,
         "support": 806.0,
         "resistance": 840.0
-      }
+      },
+      "sector": "Microfinance"
     },
     {
       "symbol": "SLBSL",
@@ -4410,7 +4645,8 @@
         "relative_volume": 0.37219901253323207,
         "support": 740.0,
         "resistance": 909.0
-      }
+      },
+      "sector": "Microfinance"
     },
     {
       "symbol": "SMATA",
@@ -4429,7 +4665,8 @@
         "relative_volume": 1.3116325435166016,
         "support": 581.3,
         "resistance": 709.0
-      }
+      },
+      "sector": "Microfinance"
     },
     {
       "symbol": "SMB",
@@ -4448,7 +4685,8 @@
         "relative_volume": 2.128174123337364,
         "support": 1700.1,
         "resistance": 1780.0
-      }
+      },
+      "sector": "Microfinance"
     },
     {
       "symbol": "SMFBS",
@@ -4467,7 +4705,8 @@
         "relative_volume": 0.18552875695732837,
         "support": 1310.7,
         "resistance": 1528.0
-      }
+      },
+      "sector": "Microfinance"
     },
     {
       "symbol": "SMH",
@@ -4486,7 +4725,8 @@
         "relative_volume": 1.708766222989345,
         "support": 546.0,
         "resistance": 597.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "SMHL",
@@ -4505,7 +4745,8 @@
         "relative_volume": 0.3587234040284543,
         "support": 480.0,
         "resistance": 526.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "SMJC",
@@ -4524,7 +4765,8 @@
         "relative_volume": 0.27486274893659407,
         "support": 414.0,
         "resistance": 456.9
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "SMPDA",
@@ -4543,7 +4785,8 @@
         "relative_volume": 1.8705390105833128,
         "support": 681.1,
         "resistance": 745.0
-      }
+      },
+      "sector": "Microfinance"
     },
     {
       "symbol": "SNLI",
@@ -4562,7 +4805,8 @@
         "relative_volume": 0.8448635740758944,
         "support": 402.0,
         "resistance": 435.0
-      }
+      },
+      "sector": "Life Insurance"
     },
     {
       "symbol": "SNORL",
@@ -4581,7 +4825,8 @@
         "relative_volume": 1.3926077171164064,
         "support": 665.0,
         "resistance": 905.1
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "SOHL",
@@ -4600,7 +4845,8 @@
         "relative_volume": 0.4863510888457213,
         "support": 606.0,
         "resistance": 700.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "SONA",
@@ -4619,7 +4865,8 @@
         "relative_volume": 0.326098809932822,
         "support": 421.0,
         "resistance": 483.5
-      }
+      },
+      "sector": "Manufacturing and Processing"
     },
     {
       "symbol": "SOPL",
@@ -4638,7 +4885,8 @@
         "relative_volume": 0.47371400343879394,
         "support": 539.0,
         "resistance": 689.0
-      }
+      },
+      "sector": "Manufacturing and Processing"
     },
     {
       "symbol": "SPC",
@@ -4657,7 +4905,8 @@
         "relative_volume": 0.5173832499482969,
         "support": 381.3,
         "resistance": 439.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "SPDL",
@@ -4676,7 +4925,8 @@
         "relative_volume": 1.3999818591112614,
         "support": 335.0,
         "resistance": 375.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "SPHL",
@@ -4695,7 +4945,8 @@
         "relative_volume": 0.10060347734986617,
         "support": 455.0,
         "resistance": 552.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "SPIL",
@@ -4714,7 +4965,8 @@
         "relative_volume": 0.3156418374715325,
         "support": 543.2,
         "resistance": 633.0
-      }
+      },
+      "sector": "Non-Life Insurance"
     },
     {
       "symbol": "SPL",
@@ -4733,7 +4985,8 @@
         "relative_volume": 0.16370594872021768,
         "support": 517.0,
         "resistance": 599.5
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "SRLI",
@@ -4752,7 +5005,8 @@
         "relative_volume": 0.31050604251815694,
         "support": 359.1,
         "resistance": 395.0
-      }
+      },
+      "sector": "Life Insurance"
     },
     {
       "symbol": "SSHL",
@@ -4771,7 +5025,8 @@
         "relative_volume": 0.6268936767309246,
         "support": 200.6,
         "resistance": 220.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "STC",
@@ -4790,7 +5045,8 @@
         "relative_volume": 1.1599896230960234,
         "support": 5433.0,
         "resistance": 6174.0
-      }
+      },
+      "sector": "Trading"
     },
     {
       "symbol": "SWASTIK",
@@ -4809,7 +5065,8 @@
         "relative_volume": 0.6281391061097336,
         "support": 1315.0,
         "resistance": 1740.0
-      }
+      },
+      "sector": "Microfinance"
     },
     {
       "symbol": "SWBBL",
@@ -4828,7 +5085,8 @@
         "relative_volume": 0.9423560685803999,
         "support": 672.0,
         "resistance": 740.0
-      }
+      },
+      "sector": "Microfinance"
     },
     {
       "symbol": "SWMF",
@@ -4847,7 +5105,8 @@
         "relative_volume": 0.5767982442582918,
         "support": 584.1,
         "resistance": 644.0
-      }
+      },
+      "sector": "Microfinance"
     },
     {
       "symbol": "SYPNL",
@@ -4866,7 +5125,8 @@
         "relative_volume": 2.1092359778491168,
         "support": 1159.9,
         "resistance": 1309.8
-      }
+      },
+      "sector": "Manufacturing and Processing"
     },
     {
       "symbol": "TAMOR",
@@ -4885,7 +5145,8 @@
         "relative_volume": 0.32581091480536534,
         "support": 557.2,
         "resistance": 624.7
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "TPC",
@@ -4904,7 +5165,8 @@
         "relative_volume": 0.23494115868162993,
         "support": 360.2,
         "resistance": 403.2
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "TPKHL",
@@ -4923,7 +5185,8 @@
         "relative_volume": 1.1526599744784993,
         "support": 409.4,
         "resistance": 462.9
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "TRH",
@@ -4942,7 +5205,8 @@
         "relative_volume": 0.1665418183718621,
         "support": 807.0,
         "resistance": 868.0
-      }
+      },
+      "sector": "Hotel & Tourism"
     },
     {
       "symbol": "TSHL",
@@ -4961,7 +5225,8 @@
         "relative_volume": 0.8079447459820662,
         "support": 323.2,
         "resistance": 352.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "TTL",
@@ -4980,7 +5245,8 @@
         "relative_volume": 1.1997715139398466,
         "support": 503.6,
         "resistance": 653.0
-      }
+      },
+      "sector": "Unknown"
     },
     {
       "symbol": "TVCL",
@@ -4999,7 +5265,8 @@
         "relative_volume": 1.8694135375596062,
         "support": 258.0,
         "resistance": 314.8
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "UAIL",
@@ -5018,7 +5285,8 @@
         "relative_volume": 0.9479294991022327,
         "support": 347.5,
         "resistance": 375.0
-      }
+      },
+      "sector": "Non-Life Insurance"
     },
     {
       "symbol": "UHEWA",
@@ -5037,7 +5305,8 @@
         "relative_volume": 1.0696424719057052,
         "support": 587.0,
         "resistance": 610.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "ULBSL",
@@ -5056,7 +5325,8 @@
         "relative_volume": 0.6703910614525139,
         "support": 2380.0,
         "resistance": 2700.0
-      }
+      },
+      "sector": "Microfinance"
     },
     {
       "symbol": "ULHC",
@@ -5075,7 +5345,8 @@
         "relative_volume": 0.043141801709493895,
         "support": 315.0,
         "resistance": 360.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "UMHL",
@@ -5094,7 +5365,8 @@
         "relative_volume": 0.6369575335221437,
         "support": 530.0,
         "resistance": 592.2
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "UMRH",
@@ -5113,7 +5385,8 @@
         "relative_volume": 0.8946431277466284,
         "support": 504.0,
         "resistance": 521.5
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "UNHPL",
@@ -5132,11 +5405,13 @@
         "relative_volume": 0.8200589435502154,
         "support": 345.0,
         "resistance": 381.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "UNL",
-      "error": "Missing or duplicate history"
+      "error": "Missing or duplicate history",
+      "sector": "Manufacturing and Processing"
     },
     {
       "symbol": "UNLB",
@@ -5155,7 +5430,8 @@
         "relative_volume": 0.021963540522732264,
         "support": 1107.0,
         "resistance": 1259.0
-      }
+      },
+      "sector": "Microfinance"
     },
     {
       "symbol": "UPCL",
@@ -5174,7 +5450,8 @@
         "relative_volume": 0.5108115253321444,
         "support": 320.0,
         "resistance": 353.9
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "UPPER",
@@ -5193,7 +5470,8 @@
         "relative_volume": 0.7858851770551478,
         "support": 188.3,
         "resistance": 200.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "USHEC",
@@ -5212,7 +5490,8 @@
         "relative_volume": 1.512996770524603,
         "support": 492.1,
         "resistance": 552.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "USHL",
@@ -5231,7 +5510,8 @@
         "relative_volume": 0.6742715977621159,
         "support": 490.3,
         "resistance": 519.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "USLB",
@@ -5250,7 +5530,8 @@
         "relative_volume": 0.8143928712424567,
         "support": 827.0,
         "resistance": 1053.0
-      }
+      },
+      "sector": "Microfinance"
     },
     {
       "symbol": "VLBS",
@@ -5269,7 +5550,8 @@
         "relative_volume": 0.2906656497606034,
         "support": 576.1,
         "resistance": 637.0
-      }
+      },
+      "sector": "Microfinance"
     },
     {
       "symbol": "VLUCL",
@@ -5288,11 +5570,13 @@
         "relative_volume": 1.0971775753609827,
         "support": 301.1,
         "resistance": 390.0
-      }
+      },
+      "sector": "Hydropower"
     },
     {
       "symbol": "WNLB",
-      "error": "Missing or duplicate history"
+      "error": "Missing or duplicate history",
+      "sector": "Microfinance"
     },
     {
       "symbol": "YMHL",
@@ -5311,7 +5595,8 @@
         "relative_volume": 1.3893271333277977,
         "support": 412.1,
         "resistance": 478.0
-      }
+      },
+      "sector": "Hydropower"
     }
   ],
   "eligible": 285,
