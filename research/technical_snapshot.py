@@ -18,7 +18,13 @@ def snapshot(benchmark,rows,now):
     result.update(ema20=ema(closes,20)[-1],ema50=ema(closes,50)[-1],support=min(r['low'] for r in benchmark['rows'][-21:-1]) if 'low' in benchmark['rows'][-1] else None,resistance=max(r['high'] for r in benchmark['rows'][-21:-1]) if 'high' in benchmark['rows'][-1] else None)
     stocks=[]
     for symbol,history in rows.items():
-        try: stocks.append(dict(symbol=symbol,as_of=day,technical=extra(history,day)))
+        try:
+            dates=[r["published_date"] for r in history if r["published_date"]<=day]
+            if not dates: raise ValueError("No available price history")
+            if len(set(dates))!=len(dates): raise ValueError("Duplicate session dates")
+            if max(dates)!=day: raise ValueError("Stale price history: "+max(dates))
+            if len(dates)<50: raise ValueError("Insufficient history: "+str(len(dates))+" sessions")
+            stocks.append(dict(symbol=symbol,as_of=day,technical=extra(history,day)))
         except (ValueError,KeyError,TypeError) as e: stocks.append(dict(symbol=symbol,error=str(e)))
     return dict(as_of=day,checked_at=now.isoformat(),officially_verified=False,published_signals=[],benchmark=result,stocks=stocks,eligible=len(stocks),analyzed=sum('technical' in r for r in stocks),errors=sum('error' in r for r in stocks))
 
