@@ -70,4 +70,35 @@ class BrokerPressureTests(unittest.TestCase):
         from v12_broker_pressure import pressure
         w=self.fixture();w["flows"][0]["net_buy_days"]=4
         with self.assertRaises(ValueError): pressure(w)
+class TechnicalBacktestTests(unittest.TestCase):
+    def prices(self,n=40,direction=0):
+        return [{"date":str(date(2025,1,1)+timedelta(days=i)),"ltp":100+direction*i,"open":100+direction*i,"high":100+direction*i,"low":100+direction*i} for i in range(n)]
+    def test_flat_indicators(self):
+        from v12_technical_features import indicators
+        x=indicators(self.prices())
+        self.assertEqual(x["rsi14"],50)
+        self.assertEqual(x["macd"],0)
+        self.assertEqual(x["bollinger_upper"],100)
+    def test_directional_rsi(self):
+        from v12_technical_features import indicators
+        self.assertEqual(indicators(self.prices(direction=1))["rsi14"],100)
+        self.assertEqual(indicators(self.prices(direction=-1))["rsi14"],0)
+    def test_short_history(self):
+        from v12_technical_features import indicators
+        self.assertIsNone(indicators(self.prices(20)))
+    def test_next_open_target(self):
+        from v12_event_backtest import backtest
+        rows=self.prices(7);rows[1].update(open=110,high=116,low=110,ltp=115)
+        x=backtest(rows,{rows[0]["date"]:"BUY_RESEARCH"},fee=0)
+        self.assertEqual(x["trades"][0]["entry_date"],rows[1]["date"])
+        self.assertAlmostEqual(x["mean_return"],.05)
+    def test_ambiguous_bar_stop_first(self):
+        from v12_event_backtest import backtest
+        rows=self.prices(7);rows[1].update(high=110,low=90)
+        x=backtest(rows,{rows[0]["date"]:"BUY_RESEARCH"},fee=0)
+        self.assertEqual(x["trades"][0]["reason"],"stop")
+        self.assertAlmostEqual(x["mean_return"],-.03)
+    def test_no_signals(self):
+        from v12_event_backtest import backtest
+        self.assertIsNone(backtest(self.prices(),{})["win_rate"])
 if __name__=="__main__": unittest.main()
