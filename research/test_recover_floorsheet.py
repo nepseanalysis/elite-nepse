@@ -122,3 +122,13 @@ class RecoveryTests(unittest.TestCase):
             q.write_text(H+R+R)
             with contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(main(args),2)
+
+    def test_archive_session_selection(self):
+        from recover_floorsheet import archive_session, candidate_labels
+        raw=(H+R.replace(D,"2026-12-01")).encode()
+        self.assertEqual(archive_session(raw),D)
+        mixed=(H+R+R.replace("20261130001","20261201001")).encode()
+        with self.assertRaisesRegex(ValueError,"mixed"):
+            archive_session(mixed)
+        self.assertEqual(candidate_labels(D,{"2026-12-02":{},"2026-11-29":{},D:{}}),
+                         [D,"2026-11-29","2026-12-02"])
