@@ -9,10 +9,17 @@ DATASET="urekmazino69/Nepse-floorsheet-and-indices"
 ALT="https://huggingface.co/datasets/"+DATASET+"/resolve/main/"
 
 def secondary(read,day):
-    meta=json.loads(read("https://huggingface.co/api/datasets/"+DATASET))
-    paths=[r["rfilename"] for r in meta.get("siblings",[]) if r["rfilename"].lower().endswith(".csv") and (day in r["rfilename"] or day.replace("-","") in r["rfilename"]) ]
-    if len(paths)!=1: raise ValueError("Secondary archive requires one dated CSV for "+day+"; matches="+str(paths))
-    return read(ALT+quote(paths[0],safe="/"))
+    errors=[]
+    for dataset in (DATASET,"AnkitSanjyal/nepse-market-data"):
+        try:
+            meta=json.loads(read("https://huggingface.co/api/datasets/"+dataset))
+            paths=[r["rfilename"] for r in meta.get("siblings",[]) if r["rfilename"].lower().endswith(".csv") and (day in r["rfilename"] or day.replace("-","") in r["rfilename"])]
+            if len(paths)!=1: raise ValueError("dated CSV matches="+str(paths)+"; sample files="+str([r["rfilename"] for r in meta.get("siblings",[])][:12]))
+            raw=read("https://huggingface.co/datasets/"+dataset+"/resolve/main/"+quote(paths[0],safe="/"))
+            normalize(raw,day)
+            return raw
+        except Exception as e: errors.append(dataset+": "+str(e))
+    raise ValueError("Secondary archive unavailable for "+day+": "+"; ".join(errors))
 FIELDS=["date","contract_no","stock_symbol","buyer","seller","quantity","rate","amount"]
 
 def normalize(raw, day, collection_label=False):
