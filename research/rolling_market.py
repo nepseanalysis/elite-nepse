@@ -36,19 +36,19 @@ def main():
     days=select_sessions(rows,now)
     manifest={r["date"]:r for r in json.loads(read(BASE+"docs/api/floorsheet/index.json"))}
     missing=[day for day in days if day not in manifest]
-    Path("rolling-status.json").write_text(json.dumps(dict(checked_at=now.isoformat(),sessions=days,missing=missing,officially_verified=False,status="blocked" if missing else "checking"),indent=2))
+    Path("rolling-status.json").write_text(json.dumps(dict(checked_at=now.isoformat(),sessions=days,missing_collection_labels=missing,officially_verified=False,status="checking"),indent=2))
     files={}; reports=[]; seen=set()
     for day in days:
         expected=next(r["traded_amount"] for r in rows if r["published_date"]==day)
         try:
             files[day],report=recover(day,manifest,read,BASE,expected)
         except Exception as exc:
-            Path("rolling-status.json").write_text(json.dumps(dict(checked_at=now.isoformat(),sessions=days,missing=missing,failed_session=day,completed_sessions=list(files),officially_verified=False,status="blocked",reason=str(exc),signals=[],fallback="Preserve previously published dashboard; no new signals"),indent=2))
+            Path("rolling-status.json").write_text(json.dumps(dict(checked_at=now.isoformat(),sessions=days,missing_collection_labels=missing,failed_session=day,completed_sessions=list(files),officially_verified=False,status="blocked",reason=str(exc),signals=[],fallback="Preserve previously published dashboard; no new signals"),indent=2))
             raise
         reports.append(report)
     flows=aggregate(files,days,confirmed_complete=True)
     if sum(r["buy_quantity"] for r in flows)!=sum(r["quantity"] for r in reports): raise ValueError("Quantity mismatch")
     Path("floorsheet-audit.json").write_text(json.dumps(reports))
     Path("broker-flow-report.json").write_text(json.dumps(dict(sessions=days,source="two reconciled third-party archives; not officially verified",independently_verified=False,signals=[],flows=flows)))
-    Path("rolling-status.json").write_text(json.dumps(dict(checked_at=now.isoformat(),sessions=days,missing=missing,officially_verified=False,status="reconciled",signals=[]),indent=2))
+    Path("rolling-status.json").write_text(json.dumps(dict(checked_at=now.isoformat(),sessions=days,missing_collection_labels=missing,officially_verified=False,status="reconciled",signals=[]),indent=2))
 if __name__=="__main__": main()
