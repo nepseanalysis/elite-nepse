@@ -1,0 +1,61 @@
+{
+  "as_of": "2026-12-01",
+  "stocks": 277,
+  "candles": 71352,
+  "signals": [],
+  "cost_per_side": 0.005,
+  "minimum_per_stock": {
+    "train": 30,
+    "holdout": 20
+  },
+  "groups": {
+    "baseline": {
+      "eligible_stocks": 0,
+      "train": {
+        "n": 48237,
+        "mean_return": 0.062275078941874666
+      },
+      "holdout": {
+        "n": 20068,
+        "mean_return": -0.6656765993924674,
+        "mean_net_long": -1.3101660085049849
+      }
+    },
+    "doji": {
+      "eligible_stocks": 0,
+      "train": {
+        "n": 5188,
+        "mean_return": -0.2453263751780902
+      },
+      "holdout": {
+        "n": 2195,
+        "mean_return": -0.7635115610051819,
+        "mean_net_long": -1.3817380146474798
+      }
+    },
+    "bullish": {
+      "eligible_stocks": 0,
+      "train": {
+        "n": 2267,
+        "mean_return": -0.33119633093446177
+      },
+      "holdout": {
+        "n": 878,
+        "mean_return": -0.5935292736350066,
+        "mean_net_long": -1.1540648327986838
+      }
+    },
+    "bearish": {
+      "eligible_stocks": 0,
+      "train": {
+        "n": 2358,
+        "mean_return": -0.4649951910590055
+      },
+      "holdout": {
+        "n": 812,
+        "mean_return": -0.6308340226244576,
+        "mean_net_long": -1.5170162662407043
+      }
+    }
+  }
+}
