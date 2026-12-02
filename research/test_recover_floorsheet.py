@@ -67,3 +67,17 @@ class RecoveryTests(unittest.TestCase):
         def read(url):
             return raw if "socrateai-official" in url else b'{"siblings":[]}'
         self.assertEqual(secondary(read,D),socrate_csv(raw,D))
+
+    def test_bad_contract_id(self):
+        for key in ("20261130","20261130abc"):
+            with self.assertRaises(ValueError):
+                normalize((H+R.replace("20261130001",key)).encode(),D)
+
+    def test_primary_evidence_on_outage(self):
+        from recover_floorsheet import recover
+        raw=(H+R).encode()
+        def read(url):
+            if url.startswith("https://primary/"): return raw
+            raise OSError("offline")
+        with self.assertRaisesRegex(ValueError, r'"gap": "50"'):
+            recover(D,{D:{"size_bytes":len(raw)}},read,"https://primary/","1050")
