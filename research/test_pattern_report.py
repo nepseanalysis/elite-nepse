@@ -1,0 +1,27 @@
+import unittest, tempfile, json
+from pathlib import Path
+from unittest.mock import patch
+import pattern_report as p
+class PatternReportTests(unittest.TestCase):
+    def test_calendar_nonoverlap_cost_and_sector(self):
+        from datetime import date,timedelta
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); (root/'charts').mkdir()
+            bars=[dict(date=str(date(2026,1,1)+timedelta(days=i)),open=100,close=100,high=102,low=98) for i in range(100)]
+            stocks=[dict(symbol=s,sector=k,chart_available=True) for s,k in [('A','Bank'),('B','Hydro')]]
+            (root/'technical-snapshot.json').write_text(json.dumps(dict(as_of=bars[-1]['date'],stocks=stocks)))
+            for s in stocks:
+                (root/'charts'/(s['symbol']+'.json')).write_text(json.dumps(dict(symbol=s['symbol'],as_of=bars[-1]['date'],bars=bars)))
+            with patch.object(p,'ROOT',root): d=p.build()
+            self.assertEqual(d['cutoff'],bars[70]['date'])
+            self.assertEqual(d['stocks'],2)
+            self.assertEqual(d['signals'],[])
+            for k in ['baseline','doji']:
+                self.assertEqual(d['groups'][k]['train']['n'],22)
+                self.assertEqual(d['groups'][k]['holdout']['n'],10)
+                self.assertAlmostEqual(d['groups'][k]['holdout']['mean_net_long'],100*(.995/1.005-1))
+                self.assertEqual(d['groups'][k]['holdout']['net_sd'],0)
+                self.assertIsNone(d['groups'][k]['holdout']['mean_over_sd'])
+                self.assertEqual(d['groups'][k]['eligible_stocks'],0)
+                self.assertEqual(d['sectors']['Bank'][k]['holdout']['n'],5)
+            self.assertEqual(d['groups']['bullish']['holdout']['n'],0)
