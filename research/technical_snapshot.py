@@ -8,6 +8,32 @@ from concurrent.futures import ThreadPoolExecutor
 import re
 from rolling_market import read
 
+def chart_history(history,day):
+    rows=sorted((r for r in history if r["published_date"]<=day),key=lambda r:r["published_date"])
+    out=[]
+    for r in rows:
+        o,h,l,c,v=[float(r[k]) for k in ("open","high","low","close","traded_quantity")]
+        if not all(math.isfinite(x) for x in (o,h,l,c,v)) or not 0<l<=min(o,c)<=max(o,c)<=h or v<0:
+            continue
+        out.append(dict(date=r["published_date"],open=o,high=h,low=l,close=c,volume=v))
+    if not out or out[-1]["date"]!=day: raise ValueError("Chart cutoff mismatch")
+    x=[r["close"] for r in out]
+    for period in (20,50):
+        for i,value in enumerate(ema(x,period),period-1): out[i]["ema"+str(period)]=value
+    from statistics import mean,pstdev
+    for i in range(19,len(out)):
+        m=mean(x[i-19:i+1]); sd=pstdev(x[i-19:i+1])
+        out[i].update(upper=m+2*sd,lower=m-2*sd)
+    mac=[a-b for a,b in zip(ema(x,12)[14:],ema(x,26))]
+    for i,value in enumerate(mac,25): out[i]["macd"]=value
+    for i,value in enumerate(ema(mac,9),33): out[i].update(signal=value,histogram=out[i]["macd"]-value)
+    d=[b-a for a,b in zip(x,x[1:])]
+    g=mean(max(v,0) for v in d[:14]); l=mean(max(-v,0) for v in d[:14])
+    for i in range(14,len(x)):
+        if i>14: g=(13*g+max(d[i-1],0))/14; l=(13*l+max(-d[i-1],0))/14
+        out[i]["rsi"]=100-100/(1+g/l) if l else (100 if g else 50)
+    return out[-270:]
+
 def snapshot(benchmark,rows,now):
     day=benchmark["rows"][-1]["date"]
     if day>now.date().isoformat() or (day==now.date().isoformat() and now.hour<16):
@@ -43,5 +69,18 @@ def main():
     metadata={r["symbol"]:r for r in ref}
     for stock in out["stocks"]:
         stock["sector"]=metadata.get(stock["symbol"],{}).get("sector") or "Unknown"
+    folder=Path("research/charts"); folder.mkdir(exist_ok=True)
+    for stock in out["stocks"]:
+        if "technical" not in stock: continue
+        symbol=stock["symbol"]
+        try:
+            bars=chart_history(rows[symbol],out["as_of"])
+            last=bars[-1]
+            for key in ("close","rsi","macd","histogram","ema20","ema50","upper","lower"):
+                if not math.isclose(last[key],stock["technical"][key],rel_tol=1e-9,abs_tol=1e-8): raise ValueError("Indicator mismatch: "+key)
+            (folder/(symbol+".json")).write_text(json.dumps(dict(symbol=symbol,as_of=out["as_of"],officially_verified=False,bars=bars),allow_nan=False))
+            stock["chart_available"]=True
+        except (ValueError,KeyError,TypeError) as e:
+            stock["chart_error"]=str(e)
     Path("research/technical-snapshot.json").write_text(json.dumps(out,indent=2,allow_nan=False))
 if __name__=="__main__": main()
