@@ -45,4 +45,29 @@ class Tests(unittest.TestCase):
     def test_broker_strategy_missing_coverage(self):
         from v12_broker_strategy import evaluate
         self.assertEqual(evaluate({"TEST":[]},{})["results"][0]["reason"],"Missing three-session broker coverage")
+class BrokerPressureTests(unittest.TestCase):
+    def fixture(self):
+        return {"dates":["2026-11-26","2026-11-27","2026-12-01"],"flows":[
+            {"symbol":"TEST","broker":"1","buy_qty":80,"sell_qty":20,"net_qty":60,"net_buy_days":2,"net_sell_days":1},
+            {"symbol":"TEST","broker":"2","buy_qty":20,"sell_qty":80,"net_qty":-60,"net_buy_days":1,"net_sell_days":2}]}
+    def test_balanced_pressure(self):
+        from v12_broker_pressure import pressure
+        r=pressure(self.fixture())
+        self.assertFalse(r["verified"])
+        x=r["results"][0]
+        self.assertAlmostEqual(x["persistent_buy_share"],.6)
+        self.assertAlmostEqual(x["persistent_sell_share"],.6)
+        self.assertEqual(x["status"],"NO TRADE")
+    def test_duplicate_broker(self):
+        from v12_broker_pressure import pressure
+        w=self.fixture();w["flows"].append(w["flows"][0])
+        with self.assertRaises(ValueError): pressure(w)
+    def test_unbalanced_volume(self):
+        from v12_broker_pressure import pressure
+        w=self.fixture();w["flows"].pop()
+        with self.assertRaises(ValueError): pressure(w)
+    def test_impossible_days(self):
+        from v12_broker_pressure import pressure
+        w=self.fixture();w["flows"][0]["net_buy_days"]=4
+        with self.assertRaises(ValueError): pressure(w)
 if __name__=="__main__": unittest.main()
