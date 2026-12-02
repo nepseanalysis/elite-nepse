@@ -50,3 +50,31 @@ class RecoveryTests(unittest.TestCase):
                     audit=json.loads(pathlib.Path('research/generated/broker_audit.json').read_text())
                     self.assertEqual(audit['archive_revisions'][days[0]],dict(previous=before,current=hashlib.sha256(raw[u]).hexdigest()))
             finally:os.chdir(old)
+
+    def test_cached_fallback_preserves_bytes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            old=os.getcwd()
+            try:
+                os.chdir(tmp)
+                p=pathlib.Path("data/market.json");p.parent.mkdir()
+                p.write_text('{"instruments":{"TEST":[{"date":"2026-11-30","close":100}]},"updated_at":"original"}')
+                original=p.read_bytes()
+                with patch.object(m.urllib.request,"urlopen",side_effect=http.client.RemoteDisconnected) as fetch, patch.object(m.time,"sleep"):
+                    self.assertFalse(m.run())
+                    self.assertEqual(fetch.call_count,3)
+                self.assertEqual(p.read_bytes(),original)
+            finally:os.chdir(old)
+
+    def test_fallback_without_cache_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            old=os.getcwd()
+            try:
+                os.chdir(tmp)
+                with patch.object(m,"main",side_effect=TimeoutError):
+                    with self.assertRaises(TimeoutError):m.run()
+                self.assertFalse(pathlib.Path("data/market.json").exists())
+            finally:os.chdir(old)
+
+    def test_validation_error_not_swallowed(self):
+        with patch.object(m,"main",side_effect=ValueError("Incomplete snapshot")):
+            with self.assertRaisesRegex(ValueError,"Incomplete snapshot"):m.run()
