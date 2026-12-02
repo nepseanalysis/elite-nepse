@@ -32,5 +32,31 @@ class SyncTests(unittest.TestCase):
             s.merge(old,a,{}, {day:dict(a[day],turnover=Decimal("1"))})
         self.assertEqual(s.merge(old,a,{},{}),old)
 
+    def test_transport_outage_quorum(self):
+        import io
+        from urllib.error import URLError
+        old = dict(rows=[dict(date="2026-12-01",open=10,high=12,low=9,ltp=11)],verified=False,matched_rows=1)
+        def opener(url, timeout):
+            i = s.URLS.index(url)
+            if i == 1:
+                raise URLError("offline")
+            header = "published_date,open,high,low,close,traded_amount" if i == 0 else "date,open,high,low,close,turnover"
+            return io.BytesIO((header+"\n2026-12-02,10,12,9,11,100\n").encode())
+        feeds = s.load_feeds(old, dt.date(2026,12,2), opener)
+        self.assertEqual(len(feeds),2)
+        self.assertEqual(s.merge(old,*feeds)["matched_rows"],2)
+        def one(url, timeout):
+            if url != s.URLS[0]:
+                raise TimeoutError("offline")
+            return opener(url, timeout)
+        with self.assertRaisesRegex(ValueError,"Insufficient"):
+            s.load_feeds(old,dt.date(2026,12,2),one)
+        def invalid(url, timeout):
+            if url == s.URLS[2]:
+                return io.BytesIO(b"date,open,high,low,close,turnover\n2026-12-02,10,8,9,11,100\n")
+            return opener(url,timeout)
+        with self.assertRaisesRegex(ValueError,"Invalid OHLC"):
+            s.load_feeds(old,dt.date(2026,12,2),invalid)
+
 if __name__=="__main__":
     unittest.main()
