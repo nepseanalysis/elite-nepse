@@ -1,0 +1,26 @@
+import unittest,json
+from recover_floorsheet import normalize,reconcile,secondary
+from broker_intelligence import aggregate
+D="2026-11-30"
+H="date,contract_no,stock_symbol,buyer,seller,quantity,rate,amount\n"
+R=D+",20261130001,ABC,1,2,10,100,1000\n"
+class RecoveryTests(unittest.TestCase):
+    def test_reconcile(self):
+        a=normalize((H+R).encode(),D)
+        b=normalize((H+R.replace(D,"2026-12-01")).encode(),D,True)
+        self.assertEqual(len(list(reconcile(a,b,D))),2)
+    def test_duplicate(self):
+        with self.assertRaises(ValueError): normalize((H+R+R).encode(),D)
+    def test_amount(self):
+        with self.assertRaises(ValueError): normalize((H+R.replace(",1000",",999")).encode(),D)
+    def test_date(self):
+        with self.assertRaises(ValueError): normalize((H+R.replace(D,"2026-12-01")).encode(),D)
+    def test_conflict(self):
+        a=normalize((H+R).encode(),D)
+        with self.assertRaises(ValueError): reconcile(a,{},D)
+    def test_discovery(self):
+        def read(url):
+            return json.dumps({"siblings":[{"rfilename":"archive/"+D+".csv"}]}).encode() if "/api/" in url else (H+R).encode()
+        self.assertEqual(secondary(read,D),(H+R).encode())
+    def test_missing(self):
+        with self.assertRaises(ValueError): secondary(lambda u:b'{"siblings":[]}',D)
