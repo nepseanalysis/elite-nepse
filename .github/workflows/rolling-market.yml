@@ -32,6 +32,7 @@ jobs:
       - run: python -m unittest discover -s research -p 'test_broker_intelligence.py'
       - run: python -m unittest discover -s research -p 'test_full_market.py'
       - run: python -m unittest discover -s research -p 'test_recover_floorsheet.py'
+      - run: python research/provider_coverage.py
       - run: python research/rolling_market.py
       - run: python research/full_market.py
       - run: python research/build_scanner_dashboard.py
@@ -49,6 +50,7 @@ jobs:
         with:
           name: rolling-market-report
           path: |
+            provider-coverage.json
             rolling-status.json
             floorsheet-audit.json
             broker-flow-report.json
