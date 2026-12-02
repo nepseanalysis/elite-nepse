@@ -41,3 +41,20 @@ class PatternReportTests(unittest.TestCase):
                     self.assertIsNone(row['holm_p'])
                     self.assertIsNone(row['ci95'])
                     self.assertTrue(row['block_coverage_only'])
+
+    def test_holm_known_values(self):
+        rows=[dict(p=.01),dict(p=.04),dict(p=.03),dict(p=None,holm_p=None)]
+        p.holm(rows,4)
+        for row,expected in zip(rows,[.04,.09,.09,None]):
+            if expected is None:self.assertIsNone(row['holm_p'])
+            else:self.assertAlmostEqual(row['holm_p'],expected)
+    def test_bootstrap_indices(self):
+        class Fixed:
+            def randrange(self,n):return n-1
+        self.assertEqual(p.bootstrap_indices(7,3,Fixed()),[4,5,6,4,5,6,4])
+    def test_effective_sessions(self):
+        self.assertIsNone(p.effective_sessions([[1,1]]*40,[[1,1]]*40))
+        a=[[float(i//10),1] for i in range(80)]
+        n=p.effective_sessions(a,[[0,1]]*80)
+        self.assertGreater(n,0)
+        self.assertLess(n,80)
