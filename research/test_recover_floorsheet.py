@@ -24,3 +24,8 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual(secondary(read,D),(H+R).encode())
     def test_missing(self):
         with self.assertRaises(ValueError): secondary(lambda u:b'{"siblings":[]}',D)
+    def test_compressed_csv(self):
+        import gzip
+        def read(url):
+            return json.dumps({"siblings":[{"rfilename":"floorsheet/"+D+".csv.gz"}]}).encode() if "/api/" in url else gzip.compress((H+R).encode())
+        self.assertEqual(secondary(read,D),(H+R).encode())
