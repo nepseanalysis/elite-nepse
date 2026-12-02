@@ -30,7 +30,9 @@ def analyze(files):
                 if day and row[day].strip()[:10]!=date: raise ValueError("Session mismatch")
                 if contract:
                     key=row[contract].strip()
-                    if not key or key in seen: raise ValueError("Missing or repeated contract")
+                    if not key or key in seen:
+                        print(f"Contract integrity failure: date={date}, CSV line={reader.line_num}, reason={'missing' if not key else 'repeated'}",file=sys.stderr,flush=True)
+                        raise ValueError("Missing or repeated contract")
                     seen.add(key)
                 s,b,z=(row[k].strip().upper() for k in (sym,buy,sell))
                 q=int(row[qty].replace(",",""))
