@@ -30,13 +30,28 @@ def audit(raw,day,size,seen):
     if not count: raise ValueError("Empty session "+day)
     return io.StringIO(data),dict(date=day,sha256=hashlib.sha256(raw).hexdigest(),quantity=qty,turnover=str(amount),unique_contracts=count,independently_verified=False)
 
-def benchmark_count(day, expected, evidence):
+def market_benchmark(day, evidence):
     record=evidence.get(day)
-    if not isinstance(record,dict) or record.get("independently_verified") is not True or not record.get("source"):
+    if not isinstance(record,dict) or record.get("independently_verified") is not True:
         raise ValueError("Independent contract count unavailable for "+day)
     count=record.get("contract_count")
-    if type(count) is not int or count<=0 or Decimal(str(record.get("turnover")))!=Decimal(str(expected)):
-        raise ValueError("Invalid benchmark evidence for "+day)
+    turnover=Decimal(str(record.get("turnover","NaN")))
+    sources=record.get("sources",[])
+    if record.get("scope")!="total_market" or type(count) is not int or count<=0 or not turnover.is_finite() or turnover<=0:
+        raise ValueError("Invalid market benchmark for "+day)
+    origins=set()
+    for source in sources:
+        if source.get("date")!=day or source.get("scope")!="total_market" or source.get("contract_count")!=count or Decimal(str(source.get("turnover","NaN")))!=turnover or source.get("authorized") is not True or not source.get("url","").startswith("https://") or not source.get("origin"):
+            raise ValueError("Conflicting or unauthorized benchmark source")
+        origins.add(source["origin"])
+    if len(origins)<2:
+        raise ValueError("Two independent benchmark origins required")
+    return count,turnover
+
+def benchmark_count(day, expected, evidence):
+    count,turnover=market_benchmark(day,evidence)
+    if turnover!=Decimal(str(expected)):
+        raise ValueError("Benchmark turnover mismatch")
     return count
 
 def main():
@@ -52,8 +67,10 @@ def main():
     for day in days:
         expected=next(r["traded_amount"] for r in rows if r["published_date"]==day)
         try:
-            count=benchmark_count(day,expected,evidence)
-            files[day],report=recover(day,manifest,read,BASE,expected,expected_count=count)
+            count,market_turnover=market_benchmark(day,evidence)
+            files[day],report=recover(day,manifest,read,BASE,market_turnover,expected_count=count)
+            report["index_turnover"]=str(expected)
+            report["benchmark_sources"]=evidence[day]["sources"]
         except Exception as exc:
             Path("rolling-status.json").write_text(json.dumps(dict(checked_at=now.isoformat(),sessions=days,missing_collection_labels=missing,failed_session=day,completed_sessions=list(files),officially_verified=False,status="blocked",reason=str(exc),signals=[],fallback="Preserve previously published dashboard; no new signals"),indent=2))
             raise
