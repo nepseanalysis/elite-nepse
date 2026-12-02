@@ -13,7 +13,9 @@ def aggregate(files, sessions, confirmed_complete=False):
     days=defaultdict(lambda: defaultdict(int))
     for day in sessions:
         date.fromisoformat(day)
+        count=0
         for r in csv.DictReader(files[day]):
+            count+=1
             if r["date"]!=day: raise ValueError("Date mismatch")
             symbol=r["stock_symbol"].strip().upper()
             buyer,seller=r["buyer"].strip(),r["seller"].strip()
@@ -32,7 +34,8 @@ def aggregate(files, sessions, confirmed_complete=False):
             a=totals[symbol,seller];a[1]+=q;a[3]+=amount
             days[symbol,buyer][day]+=q
             days[symbol,seller][day]-=q
-    return [dict(symbol=s,broker=b,buy_quantity=v[0],sell_quantity=v[1],net_quantity=v[0]-v[1],net_amount=str(v[2]-v[3]),positive_days=sum(z>0 for z in days[s,b].values()),negative_days=sum(z<0 for z in days[s,b].values())) for (s,b),v in sorted(totals.items())]
+        if not count: raise ValueError("Empty trading session")
+    return [dict(symbol=s,broker=b,buy_quantity=v[0],sell_quantity=v[1],net_quantity=v[0]-v[1],net_amount=str(v[2]-v[3]),average_buy_price=str(v[2]/v[0]) if v[0] else None,average_sell_price=str(v[3]/v[1]) if v[1] else None,positive_days=sum(z>0 for z in days[s,b].values()),negative_days=sum(z<0 for z in days[s,b].values())) for (s,b),v in sorted(totals.items())]
 
 def signal(flow, closes):
     # Only use completed stock closes through the final floorsheet session.
