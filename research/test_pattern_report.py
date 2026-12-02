@@ -25,3 +25,11 @@ class PatternReportTests(unittest.TestCase):
                 self.assertEqual(d['groups'][k]['eligible_stocks'],0)
                 self.assertEqual(d['sectors']['Bank'][k]['holdout']['n'],5)
             self.assertEqual(d['groups']['bullish']['holdout']['n'],0)
+            self.assertEqual(d['inference']['qualified'],[])
+            self.assertEqual(d['inference']['status'],'withheld')
+            for c in (0,.0025,.005,.01):
+                self.assertAlmostEqual(d['groups']['baseline']['holdout']['cost_sensitivity'][str(c)],100*((1-c)/(1+c)-1))
+            self.assertEqual(len(d['walk_forward']),4)
+            for w in d['walk_forward']:
+                self.assertIsNone(w['selected'])
+                self.assertIsNone(w['selected_test'])
