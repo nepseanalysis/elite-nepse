@@ -19,4 +19,17 @@ class BrokerTests(unittest.TestCase):
         with self.assertRaises(ValueError): aggregate(f,D,True)
     def test_insufficient_history(self):
         self.assertIsNone(signal({"net_quantity":30,"positive_days":3},[100]))
+    def test_weighted_prices(self):
+        f=files()
+        f[D[1]]=StringIO("date,sn,contract_no,stock_symbol,buyer,seller,quantity,rate,amount\n"+f"{D[1]},1,1,TEST,41,16,20,130,2600\n")
+        a=aggregate(f,D,True)
+        self.assertEqual(a[1]["average_buy_price"],"115")
+        self.assertEqual(a[0]["average_sell_price"],"115")
+        self.assertIsNone(a[1]["average_sell_price"])
+        self.assertEqual(a[1]["net_quantity"],40)
+    def test_empty_session(self):
+        f=files()
+        f[D[1]]=StringIO("date,sn,contract_no,stock_symbol,buyer,seller,quantity,rate,amount\n")
+        with self.assertRaisesRegex(ValueError,"Empty trading session"):
+            aggregate(f,D,True)
 if __name__=="__main__": unittest.main()
