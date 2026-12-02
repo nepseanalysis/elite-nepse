@@ -1,0 +1,42 @@
+name: V12 independent technical snapshot
+on:
+  push:
+    branches: [v12-pro-development]
+    paths:
+      - research/technical_snapshot.py
+      - research/test_technical_snapshot.py
+      - .github/workflows/technical-snapshot.yml
+  workflow_dispatch:
+  schedule:
+    - cron: '45 10,12,14 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: technical-snapshot-development
+  cancel-in-progress: false
+jobs:
+  technical:
+    if: github.ref == 'refs/heads/v12-pro-development' || (github.event_name == 'schedule' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v12-pro-development
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s research -p 'test_technical_snapshot.py'
+      - run: python research/technical_snapshot.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/technical-snapshot.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh independent technical snapshot"
+            git push origin HEAD:refs/heads/v12-pro-development
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: technical-snapshot
+          path: research/technical-snapshot.json
