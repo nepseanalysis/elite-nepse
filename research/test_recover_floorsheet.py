@@ -81,3 +81,19 @@ class RecoveryTests(unittest.TestCase):
             raise OSError("offline")
         with self.assertRaisesRegex(ValueError, r'"gap": "50"'):
             recover(D,{D:{"size_bytes":len(raw)}},read,"https://primary/","1050")
+
+    def test_authorized_csv_comparison(self):
+        from recover_floorsheet import compare_authorized_csv
+        primary=(H+R).encode()
+        second=(H+R+R.replace("20261130001","20261130002")).encode()
+        report=compare_authorized_csv(primary,second,D,"2000")
+        self.assertEqual(report["status"],"reconciled")
+        self.assertEqual(report["additional_ids"],["20261130002"])
+        self.assertEqual(report["additional_turnover"],"1000")
+        self.assertEqual(report["primary_gap"],"1000")
+        self.assertFalse(report["officially_verified"])
+        self.assertEqual(compare_authorized_csv(primary,second,D,"2001")["status"],"blocked")
+        conflict=second.replace(b",ABC,",b",XYZ,")
+        result=compare_authorized_csv(primary,conflict,D,"2000")
+        self.assertEqual(result["status"],"blocked")
+        self.assertEqual(result["conflict_ids"],["20261130001"])
