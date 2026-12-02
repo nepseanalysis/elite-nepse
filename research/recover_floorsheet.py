@@ -135,3 +135,35 @@ def compare_authorized_csv(primary_raw, secondary_raw, day, expected_turnover):
     else:
         report.update(status="reconciled")
     return report
+
+def main(argv=None):
+    import argparse
+    import datetime
+    import sys
+    from pathlib import Path
+    parser = argparse.ArgumentParser(description="Compare authorized local floorsheet CSV files; no publication")
+    parser.add_argument("--primary", required=True, type=Path)
+    parser.add_argument("--secondary", required=True, type=Path)
+    parser.add_argument("--date", required=True)
+    parser.add_argument("--turnover", required=True)
+    parser.add_argument("--authorized", required=True, action="store_true",
+                        help="Confirm permission to use both files locally")
+    args = parser.parse_args(argv)
+    try:
+        if datetime.date.fromisoformat(args.date).isoformat() != args.date:
+            raise ValueError("Use YYYY-MM-DD")
+        if args.primary.resolve() == args.secondary.resolve():
+            raise ValueError("Supply distinct source files")
+        primary, secondary = args.primary.read_bytes(), args.secondary.read_bytes()
+        report = compare_authorized_csv(primary, secondary, args.date, args.turnover)
+        report.update(primary_sha256=hashlib.sha256(primary).hexdigest(),
+                      secondary_sha256=hashlib.sha256(secondary).hexdigest(),
+                      authorization="caller attested; not independently verified")
+    except (ValueError, OSError, ArithmeticError, KeyError, TypeError, csv.Error) as exc:
+        print(json.dumps({"status":"blocked","reason":str(exc),"officially_verified":False}))
+        return 2
+    print(json.dumps(report, indent=2))
+    return 0 if report["status"] == "reconciled" else 2
+
+if __name__ == "__main__":
+    raise SystemExit(main())
