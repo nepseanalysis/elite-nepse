@@ -4,6 +4,8 @@ on:
     branches: [v12-pro-development]
     paths:
       - research/rolling_market.py
+      - research/recover_floorsheet.py
+      - research/test_recover_floorsheet.py
       - research/test_rolling_market.py
       - .github/workflows/rolling-market.yml
   workflow_dispatch:
@@ -29,6 +31,7 @@ jobs:
       - run: python -m unittest discover -s research -p 'test_rolling_market.py'
       - run: python -m unittest discover -s research -p 'test_broker_intelligence.py'
       - run: python -m unittest discover -s research -p 'test_full_market.py'
+      - run: python -m unittest discover -s research -p 'test_recover_floorsheet.py'
       - run: python research/rolling_market.py
       - run: python research/full_market.py
       - run: python research/build_scanner_dashboard.py
