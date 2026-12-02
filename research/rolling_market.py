@@ -30,6 +30,15 @@ def audit(raw,day,size,seen):
     if not count: raise ValueError("Empty session "+day)
     return io.StringIO(data),dict(date=day,sha256=hashlib.sha256(raw).hexdigest(),quantity=qty,turnover=str(amount),unique_contracts=count,independently_verified=False)
 
+def benchmark_count(day, expected, evidence):
+    record=evidence.get(day)
+    if not isinstance(record,dict) or record.get("independently_verified") is not True or not record.get("source"):
+        raise ValueError("Independent contract count unavailable for "+day)
+    count=record.get("contract_count")
+    if type(count) is not int or count<=0 or Decimal(str(record.get("turnover")))!=Decimal(str(expected)):
+        raise ValueError("Invalid benchmark evidence for "+day)
+    return count
+
 def main():
     now=datetime.now(ZoneInfo("Asia/Kathmandu"))
     rows=list(csv.DictReader(io.StringIO(read(PRICE+"NEPSE_INDEX.csv").decode("utf-8-sig"))))
@@ -37,11 +46,14 @@ def main():
     manifest={r["date"]:r for r in json.loads(read(BASE+"docs/api/floorsheet/index.json"))}
     missing=[day for day in days if day not in manifest]
     Path("rolling-status.json").write_text(json.dumps(dict(checked_at=now.isoformat(),sessions=days,missing_collection_labels=missing,officially_verified=False,status="checking"),indent=2))
+    evidence_path=Path('research/verified-session-totals.json')
+    evidence=json.loads(evidence_path.read_text()) if evidence_path.exists() else {}
     files={}; reports=[]; seen=set()
     for day in days:
         expected=next(r["traded_amount"] for r in rows if r["published_date"]==day)
         try:
-            files[day],report=recover(day,manifest,read,BASE,expected)
+            count=benchmark_count(day,expected,evidence)
+            files[day],report=recover(day,manifest,read,BASE,expected,expected_count=count)
         except Exception as exc:
             Path("rolling-status.json").write_text(json.dumps(dict(checked_at=now.isoformat(),sessions=days,missing_collection_labels=missing,failed_session=day,completed_sessions=list(files),officially_verified=False,status="blocked",reason=str(exc),signals=[],fallback="Preserve previously published dashboard; no new signals"),indent=2))
             raise
