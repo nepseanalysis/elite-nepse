@@ -9,7 +9,7 @@ URLS = [
  "https://raw.githubusercontent.com/SauravBhattarai19/trial_nepse/main/data/nepse-index.csv",
 ]
 
-def parse(raw, cutoff):
+def parse(raw, cutoff, historical_through=None, protected_dates=()):
     result = {}
     for row in csv.DictReader(io.StringIO(raw)):
         day = dt.date.fromisoformat(row["published_date"])
@@ -17,6 +17,9 @@ def parse(raw, cutoff):
             continue
         o,h,l,c = (float(row[k]) for k in ("open","high","low","close"))
         if not all(math.isfinite(v) and v > 0 for v in (o,h,l,c)) or not l <= min(o,c) <= max(o,c) <= h:
+            if historical_through and day <= historical_through and day.isoformat() not in protected_dates:
+                print(f"Excluded invalid historical record: {day}")
+                continue
             raise ValueError(f"Invalid OHLC: {day}")
         key = day.isoformat()
         value = dict(date=key,open=o,high=h,low=l,ltp=c)
@@ -48,7 +51,9 @@ def main():
     feeds = []
     for url in URLS:
         with urlopen(url, timeout=45) as response:
-            feeds.append(parse(response.read().decode("utf-8-sig"), cutoff))
+            feeds.append(parse(response.read().decode("utf-8-sig"), cutoff,
+                               dt.date.fromisoformat(old["rows"][-1]["date"]),
+                               {r["date"] for r in old["rows"]}))
     new = merge(old, *feeds)
     if new != old:
         tmp = PATH.with_suffix(".tmp")
