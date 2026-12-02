@@ -50,6 +50,7 @@ def main():
     cache.mkdir(parents=True,exist_ok=True)
     daily={}
     rejected={}
+    repairs={}
     hashes=set()
     with tempfile.TemporaryDirectory() as tmp:
         for day in dates:
@@ -66,18 +67,20 @@ def main():
                 path.write_bytes(data)
                 print("Validating floorsheet:",day,flush=True)
                 try:
-                    flows=analyze([(day,path)])["windows"][1]["flows"]
+                    parsed=analyze([(day,path)],deduplicate=True)
+                    flows=parsed["windows"][1]["flows"]
                 except ValueError as exc:
                     if str(exc)!="Missing or repeated contract":
                         raise ValueError(f"Floorsheet {day}: {exc}") from exc
                     rejected[day]=str(exc)
                     print(f"Quarantined floorsheet {day}: {exc}",flush=True)
                     continue
-                item={"schema":1,"size":len(data),"sha256":hashlib.sha256(data).hexdigest(),"flows":flows}
+                item={"schema":1,"duplicate_repairs":parsed["duplicate_repairs"].get(day,0),"size":len(data),"sha256":hashlib.sha256(data).hexdigest(),"flows":flows}
                 saved.write_text(json.dumps(item,separators=(",",":"),allow_nan=False))
             if item["sha256"] in hashes: raise ValueError("Repeated file content")
             hashes.add(item["sha256"])
             daily[day]=item["flows"]
+            if item.get("duplicate_repairs"): repairs[day]=item["duplicate_repairs"]
     # Never label a window complete if a rejected session falls inside it.
     if rejected:
         cutoff=max(rejected)
@@ -125,6 +128,7 @@ def main():
         for n,w in report["windows"].items():
             windows.setdefault(n,{"dates":w["dates"],"flows":[]})
         (shards/(symbol.replace("/","~")+".json")).write_text(json.dumps({"verified":False,"generated_at":report["generated_at"],"windows":windows},separators=(",",":"),allow_nan=False))
+    audit["duplicate_repairs"]=repairs
     audit["rejected_sessions"]=rejected
     audit["requested_sessions"]=limit
     audit["stock_bundles"]={"published":len(by_symbol),"unsupported_symbols":sorted(unsupported_symbols)}
