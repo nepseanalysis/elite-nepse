@@ -1,5 +1,8 @@
 name: V12 benchmark synchronization
 on:
+  push:
+    branches: [v12-pro-development]
+    paths: ['.github/workflows/benchmark-sync.yml', 'research/sync_benchmark.py', 'research/test_sync_benchmark.py']
   workflow_dispatch:
   schedule:
     - cron: '30 10,12,14 * * *'
@@ -10,7 +13,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   sync:
+    if: github.event_name == 'schedule' || github.ref == 'refs/heads/v12-pro-development'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,4 +32,10 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add research/benchmark_nepse.json
           git commit -m 'Update cross-compared NEPSE benchmark'
-          git push origin HEAD:v12-pro-development
+          for attempt in 1 2 3; do
+            git fetch origin v12-pro-development
+            git rebase origin/v12-pro-development || { git rebase --abort; exit 1; }
+            git push origin HEAD:v12-pro-development && exit 0
+            sleep 5
+          done
+          exit 1
