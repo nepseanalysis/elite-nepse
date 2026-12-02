@@ -16,11 +16,13 @@ concurrency:
   cancel-in-progress: false
 jobs:
   refresh:
-    if: github.ref == 'refs/heads/v12-pro-development'
+    if: github.ref == 'refs/heads/v12-pro-development' || (github.event_name == 'schedule' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: v12-pro-development
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
