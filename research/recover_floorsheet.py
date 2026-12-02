@@ -5,6 +5,7 @@ import json
 import gzip
 from urllib.parse import quote
 from broker_intelligence import aggregate
+from completeness import validate_totals
 
 DATASET="urekmazino69/Nepse-floorsheet-and-indices"
 ALT="https://huggingface.co/datasets/"+DATASET+"/resolve/main/"
@@ -97,7 +98,7 @@ def candidate_labels(day, manifest):
     target = date.fromisoformat(day)
     return sorted(manifest, key=lambda label: (abs((date.fromisoformat(label)-target).days), label))[:7]
 
-def recover(day,manifest,read,base,expected_turnover=None):
+def recover(day,manifest,read,base,expected_turnover=None,expected_count=None):
     try:
         alt=normalize(secondary(read,day),day)
     except Exception as exc:
@@ -122,8 +123,9 @@ def recover(day,manifest,read,base,expected_turnover=None):
             actual=archive_session(raw)
             if actual != day: raise ValueError(f"Collection {label} contains trading session {actual}, expected {day}")
             primary=normalize(raw,day,collection_label=True)
-            buf=validated_superset(primary,alt,day,expected_turnover) if expected_turnover is not None else reconcile(primary,alt,day)
-            return buf,dict(date=day,collection_date=label,unique_contracts=len(alt),quantity=sum(int(v[5]) for v in alt.values()),turnover=str(sum(Decimal(v[7]) for v in alt.values())),added_contracts=len(alt)-len(primary),benchmark_turnover=str(expected_turnover),sha256=hashlib.sha256(raw).hexdigest(),independently_verified=False,agreement="third-party contract overlap; benchmark turnover checked when supplied")
+            validate_totals(alt,expected_count,expected_turnover)
+            buf=validated_superset(primary,alt,day,expected_turnover)
+            return buf,dict(date=day,collection_date=label,unique_contracts=len(alt),quantity=sum(int(v[5]) for v in alt.values()),turnover=str(sum(Decimal(v[7]) for v in alt.values())),added_contracts=len(alt)-len(primary),benchmark_turnover=str(expected_turnover),sha256=hashlib.sha256(raw).hexdigest(),independently_verified=False,agreement="third-party contract overlap; supplied count and exact turnover matched")
         except Exception as e: errors.append(label+": "+str(e))
     raise ValueError("Unreconciled "+day+": "+"; ".join(errors))
 
