@@ -10,6 +10,12 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - name: Hash pinned research evidence
+        run: |
+          git fetch --no-tags --depth=1 origin cf94bc784eda410e95cbeb183c0ee30498d54de0
+          git show cf94bc784eda410e95cbeb183c0ee30498d54de0:research/security-mapping-evidence.json > /tmp/pinned-evidence.json
+          sha256sum /tmp/pinned-evidence.json
+          cmp /tmp/pinned-evidence.json research/security-mapping-evidence.json
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
