@@ -150,3 +150,17 @@ class RecoveryTests(unittest.TestCase):
         for count,turnover in ((None,"2000"),(3,"2000"),(2,"2000.01")):
             with self.assertRaises(ValueError):
                 recover(D,manifest,read,"https://primary/",turnover,count)
+
+    def test_incomplete_provider_fallback(self):
+        from recover_floorsheet import recover
+        primary=(H+R).encode()
+        complete=(H+R+R.replace("20261130001","20261130002")).encode()
+        def read(url):
+            if url.startswith("https://primary/"): return primary
+            if "/api/" in url:
+                return json.dumps({"siblings":[{"rfilename":"archive/"+D+".csv"}]}).encode()
+            if "AnkitSanjyal" in url: return complete
+            return primary
+        buf,report=recover(D,{D:{"size_bytes":len(primary)}},read,"https://primary/","2000",2)
+        self.assertEqual(report["unique_contracts"],2)
+        self.assertEqual(len(list(buf)),3)
