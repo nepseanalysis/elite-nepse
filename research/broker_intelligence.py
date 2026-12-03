@@ -9,7 +9,7 @@ def aggregate(files, sessions, confirmed_complete=False, approved_ids=None, cove
     if set(files)!=set(sessions) or not confirmed_complete:
         raise ValueError("Three consecutive completed sessions must be independently validated")
     seen={}
-    excluded=set(); identity_unchecked=set(); turnover=Decimal(0); excluded_turnover=Decimal(0)
+    excluded=set(); identity_unchecked=set(); turnover=Decimal(0); excluded_turnover=Decimal(0); total_quantity=0; excluded_quantity=0; unchecked_turnover=Decimal(0)
     totals=defaultdict(lambda: [0,0,Decimal(0),Decimal(0)])
     days=defaultdict(lambda: defaultdict(int))
     for day in sessions:
@@ -35,12 +35,12 @@ def aggregate(files, sessions, confirmed_complete=False, approved_ids=None, cove
                 if seen[contract]!=value: raise ValueError("Conflicting contract")
                 continue
             seen[contract]=value
-            turnover+=amount
+            turnover+=amount; total_quantity+=q
             if 'security_id' in r and (sid is None or sid==2827 or not approved_ids or approved_ids.get(sid)!=symbol):
-                excluded.add(contract); excluded_turnover+=amount
+                excluded.add(contract); excluded_turnover+=amount; excluded_quantity+=q
                 continue
             if 'security_id' not in r:
-                identity_unchecked.add(contract)
+                identity_unchecked.add(contract); unchecked_turnover+=amount
             a=totals[symbol,buyer];a[0]+=q;a[2]+=amount
             a=totals[symbol,seller];a[1]+=q;a[3]+=amount
             days[symbol,buyer][day]+=q
@@ -48,7 +48,7 @@ def aggregate(files, sessions, confirmed_complete=False, approved_ids=None, cove
         if not count: raise ValueError("Empty trading session")
     complete=not excluded and not identity_unchecked
     if coverage is not None:
-        coverage.update(total_contracts=len(seen),excluded_contracts=len(excluded),identity_unchecked_contracts=len(identity_unchecked),total_turnover=str(turnover),excluded_turnover=str(excluded_turnover),excluded_turnover_fraction=str(excluded_turnover/turnover) if turnover else None,identity_complete=complete)
+        coverage.update(total_quantity=total_quantity,excluded_quantity=excluded_quantity,identity_unchecked_turnover=str(unchecked_turnover),total_contracts=len(seen),excluded_contracts=len(excluded),identity_unchecked_contracts=len(identity_unchecked),total_turnover=str(turnover),excluded_turnover=str(excluded_turnover),excluded_turnover_fraction=str(excluded_turnover/turnover) if turnover else None,identity_complete=complete)
     return [dict(identity_complete=complete,symbol=s,broker=b,buy_quantity=v[0],sell_quantity=v[1],net_quantity=v[0]-v[1],net_amount=str(v[2]-v[3]),average_buy_price=str(v[2]/v[0]) if v[0] else None,average_sell_price=str(v[3]/v[1]) if v[1] else None,positive_days=sum(z>0 for z in days[s,b].values()),negative_days=sum(z<0 for z in days[s,b].values())) for (s,b),v in sorted(totals.items())]
 
 def signal(flow, closes):
