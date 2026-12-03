@@ -96,6 +96,13 @@ def promotion_candidates(observations, trusted_registry, raw_evidence):
         if entry is not None:
             if not isinstance(entry, dict) or (sid, symbol, row["date"]) not in entry.get("identities", ()):
                 raise ValueError("Identity not bound to reviewed raw evidence")
+            kind = entry.get("kind", "reviewed-contract")
+            if kind == "security-reference":
+                verify_reference_identity(raw, row["sha256"], sid, symbol)
+                # A reference snapshot is not a dated trade observation.
+                continue
+            if kind != "reviewed-contract":
+                raise ValueError("Unknown evidence kind")
         groups[sid].append(row)
     result = {}
     for sid, rows in groups.items():
@@ -224,6 +231,16 @@ class ReferenceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             normalize_security_reference(b'[{"id":99,"symbol":"ABC","extra":NaN}]')
 
+    def test_reference_gate(self):
+        raw = b'[{"id":99,"symbol":"ABC"}]'
+        digest = hashlib.sha256(raw).hexdigest()
+        key = ("reference",digest)
+        row = dict(sid=99,symbol="ABC",date="2026-11-20",provider="reference",sha256=digest)
+        entry = dict(origin="reference",kind="security-reference",identities=[(99,"ABC",row["date"])])
+        self.assertEqual(promotion_candidates([row],{key:entry},{key:raw}),{})
+        forged = dict(row,symbol="XYZ")
+        with self.assertRaises(ValueError):
+            promotion_candidates([forged],{key:dict(entry,identities=[(99,"XYZ",row["date"])])},{key:raw})
     def test_reference_valid(self):
         self.assertEqual(normalize_security_reference(b'[{"id":99,"symbol":"ABC84/85"}]'),{99:"ABC84/85"})
     def test_reference_rejects(self):
