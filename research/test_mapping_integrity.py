@@ -480,5 +480,62 @@ class PinnedReportTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             verify_pinned_report(bad,earlier,baseline)
 
+def verify_securitylist_report(report, baseline):
+    verify_normalized_manifest(baseline)
+    expected = dict(scope="research-only",officially_verified=False,promotion_eligible=False,workflow=298,run_id=47080562191,job_id=144163079612,probe_commit="8527033618ffa115ea76f9c75120ccc0f7a10731",python_tests_passed=94,unresolved=[2827])
+    if any(type(report.get(k)) is not type(v) or report.get(k) != v for k,v in expected.items()):
+        raise ValueError("Invalid SecurityList provenance")
+    probes = report["probes"]
+    urls = {"https://nepseapi.surajrimal.dev/SecurityList":522,"https://www.nepalstock.com.np/api/nots/security?nonDelisted=true":401}
+    if len(probes) != 2 or {p["url"]:p["http_status"] for p in probes} != urls or any(p["raw_sha256"] is not None or type(p["records_retrieved"]) is not int or p["records_retrieved"] != 0 for p in probes):
+        raise ValueError("Invalid failed reference evidence")
+    matches = [dict(m,date=s["date"]) for s in baseline["sessions"] for m in s["matches"]]
+    if report["historical_matches"] != matches:
+        raise ValueError("Historical evidence mismatch")
+    return len(matches)
+
+def quarantine_security_rows(rows, approved):
+    """Research partition only; approved is an externally verified ID map."""
+    from decimal import Decimal
+    accepted, quarantined = [], []
+    total = Decimal(0)
+    excluded = Decimal(0)
+    for row in rows:
+        sid = row["sid"]
+        amount = Decimal(str(row["amount"]))
+        if not amount.is_finite() or amount <= 0:
+            raise ValueError("Invalid turnover")
+        total += amount
+        if type(sid) is not int or sid not in approved or sid == 2827:
+            quarantined.append(dict(row))
+            excluded += amount
+        else:
+            accepted.append(dict(row,symbol=approved[sid]))
+    return accepted,quarantined,dict(total_rows=len(accepted)+len(quarantined),excluded_rows=len(quarantined),total_turnover=str(total),excluded_turnover=str(excluded),excluded_turnover_fraction=str(excluded/total) if total else None)
+
+class SecurityListQuarantineTests(unittest.TestCase):
+    def test_report(self):
+        from pathlib import Path
+        import copy
+        root = Path(__file__).parent
+        report, baseline = [json.loads((root/n).read_bytes()) for n in ("securitylist-probe-results.json","ankit-normalized-evidence.json")]
+        self.assertEqual(verify_securitylist_report(report,baseline),2)
+        for field,value in (("promotion_eligible",True),("unresolved",[]),("historical_matches",[])):
+            bad = dict(report,**{field:value})
+            with self.assertRaises(ValueError):
+                verify_securitylist_report(bad,baseline)
+        bad = copy.deepcopy(report)
+        bad["probes"][0]["raw_sha256"] = "0"*64
+        with self.assertRaises(ValueError):
+            verify_securitylist_report(bad,baseline)
+
+    def test_quarantine(self):
+        rows = [dict(sid=99,amount=90),dict(sid=2827,amount=10),dict(sid=100,amount=100)]
+        good,bad,coverage = quarantine_security_rows(rows,{99:"ABC",2827:"UNVERIFIED"})
+        self.assertEqual([r["symbol"] for r in good],["ABC"])
+        self.assertEqual([r["sid"] for r in bad],[2827,100])
+        self.assertEqual(coverage["excluded_turnover_fraction"],"0.55")
+        self.assertIsNone(quarantine_security_rows([], {})[2]["excluded_turnover_fraction"])
+
 if __name__ == "__main__":
     unittest.main()
