@@ -41,7 +41,7 @@ def secondary(read,day,validate=None):
             if len(paths)!=1: raise ValueError("dated CSV matches="+str(paths)+"; sample files="+str([r["rfilename"] for r in meta.get("siblings",[])][:12]))
             raw=read("https://huggingface.co/datasets/"+dataset+"/resolve/main/"+quote(paths[0],safe="/"))
             if paths[0].endswith(".gz"): raw=gzip.decompress(raw)
-            if paths[0].endswith(".parquet"): raw=parquet_csv(raw,day)
+            if paths[0].endswith(".parquet"): raw=parquet_csv(raw,day,preserve_ids=True)
             rows=normalize(raw,day)
             if validate is not None: validate(rows)
             return raw
@@ -70,6 +70,42 @@ def normalize(raw, day, collection_label=False):
         rows[key]=v
     if not rows: raise ValueError("Empty dataset")
     return rows
+
+def explicit_ids(raw,day,collection_label=False):
+    normalized=normalize(raw,day,collection_label)
+    ids={}
+    for row in csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))):
+        value=row.get("security_id")
+        if value is None or not value.strip():
+            continue
+        value=value.strip()
+        if not value.isascii() or not value.isdigit() or int(value)<=0:
+            raise ValueError("Invalid explicit security ID")
+        key=row["contract_no"].strip()
+        if key not in normalized:
+            raise ValueError("Security ID without contract")
+        ids[key]=str(int(value))
+    return ids
+
+def attach_explicit_ids(buf, *sources):
+    ids={}
+    for source in sources:
+        for key,value in source.items():
+            if key in ids and ids[key]!=value:
+                raise ValueError("Conflicting explicit security IDs")
+            ids[key]=value
+    if not ids:
+        return buf
+    rows=list(csv.DictReader(buf))
+    if not ids.keys() <= {r["contract_no"] for r in rows}:
+        raise ValueError("Unreconciled security ID")
+    result=io.StringIO()
+    writer=csv.DictWriter(result,fieldnames=FIELDS+["security_id"])
+    writer.writeheader()
+    for row in rows:
+        writer.writerow(dict(row,security_id=ids.get(row["contract_no"],"")))
+    result.seek(0)
+    return result
 
 def reconcile(a,b,day):
     if a!=b: raise ValueError("Provider contract sets or values disagree")
@@ -105,7 +141,9 @@ def candidate_labels(day, manifest):
 
 def recover(day,manifest,read,base,expected_turnover=None,expected_count=None):
     try:
-        alt=normalize(secondary(read,day,lambda rows: validate_totals(rows,expected_count,expected_turnover)),day)
+        alt_raw=secondary(read,day,lambda rows: validate_totals(rows,expected_count,expected_turnover))
+        alt=normalize(alt_raw,day)
+        alt_ids=explicit_ids(alt_raw,day)
     except Exception as exc:
         evidence=[]
         for label in candidate_labels(day, manifest):
@@ -130,6 +168,7 @@ def recover(day,manifest,read,base,expected_turnover=None,expected_count=None):
             primary=normalize(raw,day,collection_label=True)
             validate_totals(alt,expected_count,expected_turnover)
             buf=validated_superset(primary,alt,day,expected_turnover)
+            buf=attach_explicit_ids(buf,explicit_ids(raw,day,True),alt_ids)
             return buf,dict(date=day,collection_date=label,unique_contracts=len(alt),quantity=sum(int(v[5]) for v in alt.values()),turnover=str(sum(Decimal(v[7]) for v in alt.values())),added_contracts=len(alt)-len(primary),benchmark_turnover=str(expected_turnover),sha256=hashlib.sha256(raw).hexdigest(),independently_verified=False,agreement="third-party contract overlap; supplied count and exact turnover matched")
         except Exception as e: errors.append(label+": "+str(e))
     raise ValueError("Unreconciled "+day+": "+"; ".join(errors))
