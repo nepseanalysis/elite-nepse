@@ -41,6 +41,12 @@ def probe_zeutonx():
             raw = read("https://raw.githubusercontent.com/zeutonx/NEPSE-Data/"+revision+"/"+path)
             y = read("https://raw.githubusercontent.com/Shubhamnpk/yonepse/main/data/floor_sheet/daily/"+day+".json")
             print("Zeutonx",day,revision,len(raw),hashlib.sha256(raw).hexdigest(),"YONEPSE",hashlib.sha256(y).hexdigest(),flush=True)
+            import gzip, csv, io, re
+            rows = list(csv.DictReader(io.StringIO(gzip.decompress(raw).decode("utf-8-sig"))))
+            invalid = sorted({r["symbol"] for r in rows if not re.fullmatch(r"[A-Z0-9]+",r["symbol"])})
+            print("Zeutonx invalid symbols",json.dumps(invalid[:100]),"count",len(invalid),flush=True)
+            target = [r for r in json.loads(y)["transactions"] if r[1] == 2827]
+            print("YONEPSE target 2827 count",len(target),flush=True)
             found = match(normalize_zeutonx(raw,day),y,day)
             print("Zeutonx target matches",json.dumps({k:v for k,v in found.items() if k in (579,609,2827)}),flush=True)
         except (OSError, ValueError) as exc:
