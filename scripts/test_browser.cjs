@@ -42,7 +42,8 @@ const assert=require('node:assert/strict');
  await page.locator('#v12BrokerSymbol').fill('TEST');
  for(const n of Object.keys(windows)){
  await page.locator('#v12BrokerWindow').selectOption(n);
- assert.equal(await page.locator('#v12BrokerRows tr').count(),1);
+ assert.equal(await page.locator('#v12BrokerRows tr').count(),0);
+ assert.match(await page.locator('#v12BrokerQuality').textContent(),/Rankings disabled: independent historical verification/);
  assert.match(await status.textContent(),/NO TRADE/);
  }
  delete windows[250];
@@ -53,7 +54,7 @@ const assert=require('node:assert/strict');
  await file.setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({windows}))});
  await page.waitForFunction(()=>document.getElementById('v12BrokerStatus').textContent.includes('Summary rejected'));
  assert.equal(await page.locator('#v12BrokerRows tr').count(),0);
- console.log('Risk planner and eight broker windows passed',viewport);
+ console.log('Risk planner and eight unverified broker windows blocked as required',viewport);
  // Portfolio persistence and missing quote safety.
  if(viewport.width<500)await page.locator('#v12NavSelect').selectOption('portfolio');
  else await page.locator('nav .tab[data-tab="portfolio"]').click();
