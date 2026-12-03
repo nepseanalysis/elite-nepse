@@ -176,6 +176,16 @@ class ProvenanceTests(unittest.TestCase):
             registry[peer] = dict(origin="id-origin",kind="contract-id-source",authorized=True,namespace="nepse-security-id",date=day)
             rows.append(dict(sid=99,symbol="ABC",date=day,provider=key[0],sha256=key[1]))
         self.assertEqual(promotion_candidates(rows,registry,raw),{99:"ABC"})
+        from research_broker_mapping import provenance_broker_flows
+        days=["2026-11-20","2026-11-23","2026-11-24"]
+        sessions={}
+        for day in days:
+            sessions[day]=json.dumps(dict(date=day,columns=["contractId","stockId","buyer","seller","qty","rate","amount","time"],transactions=[[int(day.replace("-","")+"0001"),99,1,2,10,20,200,""]],totalTrades=1,totalQty=10,totalAmount=200)).encode()
+        result=provenance_broker_flows(rows,registry,raw,days,sessions,confirmed_complete=True)
+        self.assertEqual(result["status"],"research-reconciled")
+        self.assertEqual(result["flows"][0]["net_quantity"],30)
+        self.assertTrue(all(r["contract_coverage"]==1 for r in result["coverage"]))
+        self.assertEqual(result["signals"],[])
         first = registry[next(iter(registry))]
         peer_key = tuple(first["peer"])
         for altered in (dict(registry[peer_key],authorized=False),dict(registry[peer_key],origin=first["origin"]),dict(registry[peer_key],date="2026-01-01")):
