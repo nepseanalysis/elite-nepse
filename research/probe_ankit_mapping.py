@@ -6,13 +6,13 @@ from urllib.parse import quote
 from recover_floorsheet import parquet_csv
 from test_security_mapping import match
 
-DAY = "2026-12-01"
+
 DATASET = "AnkitSanjyal/nepse-market-data"
 def read(url):
     with urlopen(Request(url, headers={"User-Agent":"EliteNEPSE-research/1"}), timeout=90) as r:
         return r.read()
 
-def main():
+def probe(DAY):
     meta = json.loads(read("https://huggingface.co/api/datasets/"+DATASET))
     files = [r["rfilename"] for r in meta.get("siblings", []) if r["rfilename"].startswith("floorsheet/")]
     print("Manifest floorsheet count:",len(files), "sample:",files[:10], "last:",files[-10:],flush=True)
@@ -33,4 +33,6 @@ def main():
     print("Target matches:",json.dumps({k:v for k,v in found.items() if k in (579,609,2827)},sort_keys=True),flush=True)
 
 if __name__ == "__main__":
-    main()
+    for day in ("2026-11-20", "2026-11-30", "2026-12-01"):
+        print("Investigating:", day, flush=True)
+        probe(day)
