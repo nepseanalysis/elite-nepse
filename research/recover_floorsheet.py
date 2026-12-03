@@ -30,7 +30,7 @@ def socrate_csv(raw,day):
     normalize(result,day)
     return result
 
-def secondary(read,day):
+def secondary(read,day,validate=None):
     errors=[]
     for dataset in (DATASET,"AnkitSanjyal/nepse-market-data"):
         try:
@@ -40,12 +40,15 @@ def secondary(read,day):
             raw=read("https://huggingface.co/datasets/"+dataset+"/resolve/main/"+quote(paths[0],safe="/"))
             if paths[0].endswith(".gz"): raw=gzip.decompress(raw)
             if paths[0].endswith(".parquet"): raw=parquet_csv(raw,day)
-            normalize(raw,day)
+            rows=normalize(raw,day)
+            if validate is not None: validate(rows)
             return raw
         except Exception as e: errors.append(dataset+": "+str(e))
     try:
         raw=read("https://raw.githubusercontent.com/socrateai-official/nepse-open-data/main/floorsheet/floorsheet_"+day+".csv")
-        return socrate_csv(raw,day)
+        result=socrate_csv(raw,day)
+        if validate is not None: validate(normalize(result,day))
+        return result
     except Exception as e:
         errors.append("socrateai-official/nepse-open-data: "+str(e))
     raise ValueError("Secondary archive unavailable for "+day+": "+"; ".join(errors))
@@ -100,7 +103,7 @@ def candidate_labels(day, manifest):
 
 def recover(day,manifest,read,base,expected_turnover=None,expected_count=None):
     try:
-        alt=normalize(secondary(read,day),day)
+        alt=normalize(secondary(read,day,lambda rows: validate_totals(rows,expected_count,expected_turnover)),day)
     except Exception as exc:
         evidence=[]
         for label in candidate_labels(day, manifest):
