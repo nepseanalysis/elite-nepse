@@ -1,0 +1,44 @@
+{
+  "scope": "research-only",
+  "officially_verified": false,
+  "promotion_eligible": false,
+  "source": "Shubhamnpk/yonepse",
+  "blob": "c92f34533eba6cd45b592fd224be3c6f9d78f6af",
+  "date": "2026-12-01",
+  "columns": [
+    "contractId",
+    "stockId",
+    "buyer",
+    "seller",
+    "qty",
+    "rate",
+    "amount",
+    "time"
+  ],
+  "declared": {
+    "totalAmount": 5118594037.010012,
+    "totalQty": 12381955,
+    "totalTrades": 44840
+  },
+  "observed": {
+    "contracts": 44840,
+    "unique_contracts": 44840,
+    "turnover": 5118594037.01,
+    "target_contracts": 1,
+    "target_turnover": 1506000,
+    "target_turnover_fraction": 0.0002942214188331533,
+    "target_rows": [
+      [
+        2026120101001617,
+        2827,
+        36,
+        28,
+        2000,
+        753,
+        1506000,
+        "11:51:16"
+      ]
+    ]
+  },
+  "limitations": "Single archive; not independent benchmark or identity verification."
+}
