@@ -35,7 +35,7 @@ def probe(DAY):
 
 def probe_zeutonx():
     from test_mapping_integrity import normalize_zeutonx
-    for day, revision in (("2026-11-30","805e7a50fb78e242becb716f086564193aa71142"),("2026-12-02","eb7ea458070fab7dea6c17276e029ce40a5b1856")):
+    for day, revision in (("2026-11-27","7a1a94cdf3e1325b9376d8f48daa065239880b4b"),("2026-11-30","805e7a50fb78e242becb716f086564193aa71142"),("2026-12-02","eb7ea458070fab7dea6c17276e029ce40a5b1856")):
         try:
             path = "data/floorsheet/daily/2026/floorsheet_"+day+".csv.gz"
             raw = read("https://raw.githubusercontent.com/zeutonx/NEPSE-Data/"+revision+"/"+path)
@@ -43,7 +43,7 @@ def probe_zeutonx():
             print("Zeutonx",day,revision,len(raw),hashlib.sha256(raw).hexdigest(),"YONEPSE",hashlib.sha256(y).hexdigest(),flush=True)
             import gzip, csv, io, re
             rows = list(csv.DictReader(io.StringIO(gzip.decompress(raw).decode("utf-8-sig"))))
-            invalid = sorted({r["symbol"] for r in rows if not re.fullmatch(r"[A-Z0-9]+",r["symbol"])})
+            invalid = sorted({r["symbol"] for r in rows if not re.fullmatch(r"[A-Z0-9]+(?:[0-9]{2}/[0-9]{2})?",r["symbol"])})
             print("Zeutonx invalid symbols",json.dumps(invalid[:100]),"count",len(invalid),flush=True)
             target = [r for r in json.loads(y)["transactions"] if r[1] == 2827]
             print("YONEPSE target 2827 count",len(target),flush=True)
