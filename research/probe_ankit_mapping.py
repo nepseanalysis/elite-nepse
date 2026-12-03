@@ -31,6 +31,15 @@ def probe(DAY):
     print("YONEPSE SHA256:",hashlib.sha256(y).hexdigest(),flush=True)
     print("Ankit target counts",json.dumps({sid:sum(r[1]==sid for r in json.loads(y)["transactions"]) for sid in (579,609,2827)}),flush=True)
     found = match(csv.decode(),y,DAY)
+    from test_security_mapping import verify_contract_identity
+    normalized_digest = hashlib.sha256(csv).hexdigest()
+    if parquet_csv(raw,DAY) != csv:
+        raise ValueError("Non-deterministic Parquet normalization")
+    print("Normalized Parquet SHA256:",normalized_digest,flush=True)
+    for sid in (579,609,2827):
+        for symbol in found.get(sid,{}):
+            count = verify_contract_identity(csv,y,normalized_digest,hashlib.sha256(y).hexdigest(),DAY,sid,symbol)
+            print("Recomputed historical identity",DAY,sid,symbol,count,flush=True)
     print("Target matches:",json.dumps({k:v for k,v in found.items() if k in (579,609,2827)},sort_keys=True),flush=True)
 
 
