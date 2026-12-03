@@ -32,7 +32,22 @@ def probe(DAY):
     found = match(csv.decode(),y,DAY)
     print("Target matches:",json.dumps({k:v for k,v in found.items() if k in (579,609,2827)},sort_keys=True),flush=True)
 
+
+def probe_zeutonx():
+    from test_mapping_integrity import normalize_zeutonx
+    for day, revision in (("2026-11-30","805e7a50fb78e242becb716f086564193aa71142"),("2026-12-02","eb7ea458070fab7dea6c17276e029ce40a5b1856")):
+        try:
+            path = "data/floorsheet/daily/2026/floorsheet_"+day+".csv.gz"
+            raw = read("https://raw.githubusercontent.com/zeutonx/NEPSE-Data/"+revision+"/"+path)
+            y = read("https://raw.githubusercontent.com/Shubhamnpk/yonepse/main/data/floor_sheet/daily/"+day+".json")
+            print("Zeutonx",day,revision,len(raw),hashlib.sha256(raw).hexdigest(),"YONEPSE",hashlib.sha256(y).hexdigest(),flush=True)
+            found = match(normalize_zeutonx(raw,day),y,day)
+            print("Zeutonx target matches",json.dumps({k:v for k,v in found.items() if k in (579,609,2827)}),flush=True)
+        except (OSError, ValueError) as exc:
+            print("Zeutonx probe unavailable",day,repr(exc),flush=True)
+
 if __name__ == "__main__":
+    probe_zeutonx()
     for day in ("2026-11-20", "2026-11-30", "2026-12-01"):
         print("Investigating:", day, flush=True)
         probe(day)
