@@ -24,6 +24,7 @@ jobs:
       - run: python -m unittest discover -s research -p test_completeness.py -v
       - run: python -m unittest discover -s research -p test_provider_coverage.py -v
       - run: python -m unittest discover -s research -p test_yonepse_probe.py -v
+      - run: python -m unittest discover -s research -p test_security_mapping.py -v
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
