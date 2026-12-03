@@ -537,5 +537,21 @@ class SecurityListQuarantineTests(unittest.TestCase):
         self.assertEqual(coverage["excluded_turnover_fraction"],"0.55")
         self.assertIsNone(quarantine_security_rows([], {})[2]["excluded_turnover_fraction"])
 
+class RecoveryIdentityTests(unittest.TestCase):
+    def test_reconciled_explicit_ids(self):
+        from recover_floorsheet import normalize, explicit_ids, attach_explicit_ids, validated_superset
+        import csv
+        day="2026-11-30"
+        raw=b"date,contract_no,stock_symbol,buyer,seller,quantity,rate,amount,security_id\n2026-11-30,202611301,ABC,1,2,10,100,1000,2827\n"
+        rows=normalize(raw,day)
+        ids=explicit_ids(raw,day)
+        self.assertEqual(ids,{"202611301":"2827"})
+        buf=attach_explicit_ids(validated_superset(rows,rows,day,1000),ids)
+        self.assertEqual(next(csv.DictReader(buf))["security_id"],"2827")
+        with self.assertRaises(ValueError):
+            attach_explicit_ids(validated_superset(rows,rows,day,1000),ids,{"202611301":"99"})
+        with self.assertRaises(ValueError):
+            explicit_ids(raw.replace(b",2827",b",-1"),day)
+
 if __name__ == "__main__":
     unittest.main()
