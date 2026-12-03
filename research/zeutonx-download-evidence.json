@@ -1,0 +1,25 @@
+{
+  "scope": "research-only",
+  "officially_verified": false,
+  "workflow": 47065070040,
+  "sessions": [
+    {
+      "date": "2026-11-30",
+      "revision": "805e7a50fb78e242becb716f086564193aa71142",
+      "bytes": 535811,
+      "sha256": "16a4304f8ed393b36371d4567999968a48a46298cfb91ade9bf41006598710cd",
+      "yonepse_sha256": "2e13876c0e7d4e482b3b6ec5127ef2856254bab981a74301b3241d9d92240977",
+      "target_2827_count": 0
+    },
+    {
+      "date": "2026-12-02",
+      "revision": "eb7ea458070fab7dea6c17276e029ce40a5b1856",
+      "bytes": 603760,
+      "sha256": "4610613905373a36b90bbe88f09b9e55dee3e45385a00e80edac5951471f2c2f",
+      "yonepse_sha256": "2081f4c1ee8b596c0aa3d0fde60004f8654deca987e9c4b4a7b2b86d9a5e4ee0",
+      "target_2827_count": 0
+    }
+  ],
+  "normalization": "failed in workflow 266",
+  "mappings": {}
+}
