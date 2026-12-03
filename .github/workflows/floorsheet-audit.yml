@@ -14,6 +14,9 @@ on:
       - 'research/test_broker_intelligence.py'
       - '.github/workflows/floorsheet-audit.yml'
   workflow_dispatch:
+concurrency:
+  group: v12-floorsheet-publication
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
@@ -37,12 +40,21 @@ jobs:
       - run: python research/build_scanner_dashboard.py
       - name: Publish historical bundle to development only
         run: |
+          git fetch origin v12-pro-development
+          if [ "$(git rev-parse HEAD)" != "$(git rev-parse FETCH_HEAD)" ]; then
+            echo "::notice::Branch advanced; skipping stale publication and retaining artifacts"
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add research/scanner-dashboard.json
           if ! git diff --cached --quiet; then
             git commit -m "Refresh historical scanner bundle"
-            git push origin HEAD:refs/heads/v12-pro-development
+            if ! git push origin HEAD:refs/heads/v12-pro-development; then
+              git fetch origin v12-pro-development
+              if [ "$(git rev-parse HEAD^)" = "$(git rev-parse FETCH_HEAD)" ]; then exit 1; fi
+              echo "::notice::Branch advanced during publication; retaining artifacts without overwrite"
+            fi
           fi
       - uses: actions/upload-artifact@v4
         with:
