@@ -33,6 +33,9 @@ jobs:
       - run: python -m unittest discover -s research -p test_yonepse_probe.py -v
       - run: python -m unittest discover -s research -p test_security_mapping.py -v
       - run: python -m unittest discover -s research -p test_mapping_integrity.py -v
+      - name: Investigate Ankit historical floorsheet
+        continue-on-error: true
+        run: python research/probe_ankit_mapping.py
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
