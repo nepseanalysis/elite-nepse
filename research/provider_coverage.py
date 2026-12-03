@@ -19,5 +19,6 @@ def main():
                 if d: groups[p.split("/")[0]].append((d.group(),p))
             out["providers"][name]={k:dict(first=min(d for d,p in v),last=max(d for d,p in v),sessions=len(set(d for d,p in v)),required_files=[p for d,p in v if d in days]) for k,v in groups.items()}
         except Exception as e: out["providers"][name]={"error":str(e)}
+    out["missing_floorsheet_sessions"]={name:[day for day in days if not any(day in p for p in groups.get("floorsheet",{}).get("required_files",[]))] for name,groups in out["providers"].items()}
     Path("provider-coverage.json").write_text(json.dumps(out,indent=2))
 if __name__=="__main__": main()
