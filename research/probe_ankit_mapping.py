@@ -95,7 +95,21 @@ def probe_public_security_reference():
     except (OSError, ValueError) as exc:
         print("Public security reference unavailable",repr(exc),flush=True)
 
+def probe_documented_research_reference():
+    # Unofficial public research endpoint; never a production authorization.
+    url = "https://nepseapi.surajrimal.dev/SecurityList"
+    try:
+        raw = read(url)
+        from test_mapping_integrity import normalize_security_reference
+        print("Research SecurityList raw SHA256",hashlib.sha256(raw).hexdigest(),"bytes",len(raw),flush=True)
+        data = normalize_security_reference(raw)
+        targets = {sid:data[sid] for sid in (579,609,2827) if sid in data}
+        print("Research SecurityList rows",len(data),"targets",json.dumps(targets),flush=True)
+    except (OSError, ValueError) as exc:
+        print("Research SecurityList unavailable",repr(exc),flush=True)
+
 if __name__ == "__main__":
+    probe_documented_research_reference()
     probe_public_security_reference()
     probe_zeutonx()
     for day in ("2026-08-19","2026-08-20","2026-08-21","2026-08-24","2026-08-25","2026-11-19","2026-11-20","2026-11-24","2026-11-30","2026-12-01"):
