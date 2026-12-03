@@ -59,15 +59,9 @@ def probe_public_security_reference():
     url = "https://www.nepalstock.com.np/api/nots/security?nonDelisted=true"
     try:
         raw = read(url)
-        data = json.loads(raw)
-        if not isinstance(data, list):
-            raise ValueError("Unexpected reference schema")
-        targets = []
-        for row in data:
-            if not isinstance(row, dict):
-                raise ValueError("Unexpected reference row")
-            if row.get("id") in (579,609,2827):
-                targets.append({k:row.get(k) for k in ("id","symbol","securityName")})
+        from test_mapping_integrity import normalize_security_reference
+        data = normalize_security_reference(raw)
+        targets = {sid:data[sid] for sid in (579,609,2827) if sid in data}
         print("Public security reference",len(raw),hashlib.sha256(raw).hexdigest(),"rows",len(data),"targets",json.dumps(targets),flush=True)
     except (OSError, ValueError) as exc:
         print("Public security reference unavailable",repr(exc),flush=True)
