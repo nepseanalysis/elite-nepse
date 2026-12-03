@@ -85,6 +85,15 @@ def promotion_candidates(observations, trusted_registry, raw_evidence):
     """Fail closed: registry is externally reviewed, never supplied by evidence."""
     from collections import defaultdict
     from datetime import date
+    provider_origins = {}
+    for key, entry in trusted_registry.items():
+        if not isinstance(key,tuple) or len(key) != 2 or not isinstance(key[0],str) or not key[0].strip() or not isinstance(key[1],str) or not re.fullmatch(r"[0-9a-f]{64}",key[1]) or not isinstance(entry,dict):
+            raise ValueError("Invalid reviewed registry entry")
+        if entry.get("authorized") is True:
+            origin = reviewed_origin(entry)
+            if key[0] in provider_origins and provider_origins[key[0]] != origin:
+                raise ValueError("Conflicting reviewed provider origins")
+            provider_origins[key[0]] = origin
     groups = defaultdict(list)
     references = defaultdict(set)
     verified = set()
@@ -179,6 +188,9 @@ class ProvenanceTests(unittest.TestCase):
         for altered in (dict(registry[peer_key],namespace="vendor-local"),dict(registry[peer_key],origin=" ID-Origin ")):
             with self.assertRaises(ValueError):
                 promotion_candidates(rows,registry | {peer_key:altered},raw)
+        extra = ("id-source","f"*64)
+        with self.assertRaises(ValueError):
+            promotion_candidates(rows,registry | {extra:dict(registry[peer_key],origin="different-origin")},raw)
         broken = dict(raw)
         broken.pop(tuple(registry[next(iter(registry))]["peer"]))
         with self.assertRaises(ValueError):
