@@ -334,5 +334,47 @@ class ReferenceTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 normalize_security_reference(raw)
 
+def verify_normalized_manifest(data):
+    from datetime import date
+    if data.get("scope") != "research-only" or data.get("officially_verified") is not False or data.get("promotion_eligible") is not False:
+        raise ValueError("Invalid normalized evidence scope")
+    seen, identities = set(), {}
+    for row in data["sessions"]:
+        day = row["date"]
+        if date.fromisoformat(day).isoformat() != day or day in seen:
+            raise ValueError("Duplicate or invalid session")
+        seen.add(day)
+        if type(row["bytes"]) is not int or row["bytes"] <= 0 or not re.fullmatch(r"[0-9a-f]{40}",row["revision"]):
+            raise ValueError("Invalid archive metadata")
+        for field in ("raw_sha256","peer_sha256","normalized_sha256"):
+            if not re.fullmatch(r"[0-9a-f]{64}",row[field]):
+                raise ValueError("Invalid archive digest")
+        counts = row["target_counts"]
+        if set(counts) != {"579","609","2827"} or any(type(v) is not int or v < 0 for v in counts.values()):
+            raise ValueError("Invalid target counts")
+        matched = set()
+        for m in row["matches"]:
+            sid, symbol, count = m["sid"],m["symbol"],m["count"]
+            if type(sid) is not int or str(sid) not in counts or sid in matched or type(count) is not int or not 0 < count <= counts[str(sid)] or not re.fullmatch(r"[A-Z0-9]+(?:[0-9]{2}/[0-9]{2})?",symbol):
+                raise ValueError("Invalid historical identity")
+            if sid in identities and identities[sid] != symbol:
+                raise ValueError("Conflicting historical identity")
+            matched.add(sid)
+            identities[sid] = symbol
+    return identities
+
+class NormalizedManifestTests(unittest.TestCase):
+    def test_committed_normalized_manifest(self):
+        from pathlib import Path
+        data = json.loads(Path(__file__).with_name("ankit-normalized-evidence.json").read_bytes())
+        self.assertEqual(len(data["sessions"]),9)
+        self.assertEqual(verify_normalized_manifest(data),{579:"JBBLPO",609:"MDBPO"})
+        import copy
+        for field,value in (("normalized_sha256","bad"),("bytes",0),("date","invalid")):
+            bad = copy.deepcopy(data)
+            bad["sessions"][0][field] = value
+            with self.assertRaises(ValueError):
+                verify_normalized_manifest(bad)
+
 if __name__ == "__main__":
     unittest.main()
