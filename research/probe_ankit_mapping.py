@@ -36,6 +36,15 @@ def probe(DAY):
     if parquet_csv(raw,DAY) != csv:
         raise ValueError("Non-deterministic Parquet normalization")
     print("Normalized Parquet SHA256:",normalized_digest,flush=True)
+    from pathlib import Path
+    baseline = json.loads(Path(__file__).with_name("ankit-normalized-evidence.json").read_bytes())
+    expected = next((r for r in baseline["sessions"] if r["date"] == DAY),None)
+    if expected is not None:
+        actual = (len(raw),hashlib.sha256(raw).hexdigest(),hashlib.sha256(y).hexdigest(),normalized_digest)
+        recorded = tuple(expected[k] for k in ("bytes","raw_sha256","peer_sha256","normalized_sha256"))
+        if actual != recorded:
+            raise RuntimeError("Committed historical archive reproducibility mismatch: "+DAY)
+        print("Committed historical hashes reproduced:",DAY,flush=True)
     for sid in (579,609,2827):
         for symbol in found.get(sid,{}):
             count = verify_contract_identity(csv,y,normalized_digest,hashlib.sha256(y).hexdigest(),DAY,sid,symbol)
