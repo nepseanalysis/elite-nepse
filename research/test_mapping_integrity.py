@@ -106,6 +106,9 @@ def promotion_candidates(observations, trusted_registry, raw_evidence):
                 raise ValueError("Identity not bound to reviewed raw evidence")
             kind = entry.get("kind", "reviewed-contract")
             if kind == "security-reference":
+                if entry.get("authorized") is not True or entry.get("namespace") != "nepse-security-id":
+                    raise ValueError("Unapproved security reference namespace")
+                reviewed_origin(entry)
                 verify_reference_identity(raw, row["sha256"], sid, symbol)
                 # A reference snapshot is not a dated trade observation.
                 references[sid].add(symbol)
@@ -323,8 +326,11 @@ class ReferenceTests(unittest.TestCase):
         digest = hashlib.sha256(raw).hexdigest()
         key = ("reference",digest)
         row = dict(sid=99,symbol="ABC",date="2026-11-20",provider="reference",sha256=digest)
-        entry = dict(origin="reference",kind="security-reference",identities=[(99,"ABC",row["date"])])
+        entry = dict(origin="reference",kind="security-reference",authorized=True,namespace="nepse-security-id",identities=[(99,"ABC",row["date"])])
         self.assertEqual(promotion_candidates([row],{key:entry},{key:raw}),{})
+        for altered in (dict(entry,authorized=False),dict(entry,namespace="sharesansar-company-id"),dict(entry,origin=" Reference ")):
+            with self.assertRaises(ValueError):
+                promotion_candidates([row],{key:altered},{key:raw})
         forged = dict(row,symbol="XYZ")
         with self.assertRaises(ValueError):
             promotion_candidates([forged],{key:dict(entry,identities=[(99,"XYZ",row["date"])])},{key:raw})
@@ -336,7 +342,7 @@ class ReferenceTests(unittest.TestCase):
         rows = [a,b,ref]
         keys = [(r["provider"],r["sha256"]) for r in rows]
         registry = {k:dict(origin=r["provider"],identities=[(r["sid"],r["symbol"],r["date"])]) for k,r in zip(keys,rows)}
-        registry[keys[2]]["kind"] = "security-reference"
+        registry[keys[2]].update(kind="security-reference",authorized=True,namespace="nepse-security-id")
         raw = dict(zip(keys,[b"a",b"b",raw_ref]))
         self.assertEqual(promotion_candidates([a,b],registry,raw),{})
         self.assertEqual(promotion_candidates(rows,registry,raw),{})
