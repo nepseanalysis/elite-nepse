@@ -64,3 +64,28 @@ def signal(flow, closes):
     if flow["net_quantity"]<0 and flow["negative_days"]==3 and closes[-1]<current and current<prior:
         return "SELL_CANDIDATE"
     return None
+
+def rank_flows(flows):
+    """Rank net share activity per symbol, never infer ownership."""
+    if not flows or any(f.get("identity_complete") is not True for f in flows):
+        return []
+    groups=defaultdict(list)
+    seen=set()
+    for f in flows:
+        key=(f["symbol"],f["broker"])
+        if key in seen:
+            raise ValueError("Duplicate broker flow")
+        seen.add(key)
+        if f["net_quantity"] != f["buy_quantity"]-f["sell_quantity"]:
+            raise ValueError("Inconsistent net quantity")
+        groups[f["symbol"]].append(f)
+    ranked=[]
+    for symbol, rows in sorted(groups.items()):
+        if sum(f["net_quantity"] for f in rows)!=0:
+            raise ValueError("Unbalanced broker flows")
+        for direction, sign in (("accumulation",1),("distribution",-1)):
+            selected=sorted((f for f in rows if sign*f["net_quantity"]>0),
+                            key=lambda f:(-sign*f["net_quantity"],int(f["broker"])))
+            for rank, f in enumerate(selected,1):
+                ranked.append(dict(f,direction=direction,rank=rank))
+    return ranked
