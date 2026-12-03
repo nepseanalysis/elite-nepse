@@ -53,7 +53,27 @@ def probe_zeutonx():
         except (OSError, ValueError) as exc:
             print("Zeutonx probe unavailable",day,repr(exc),flush=True)
 
+
+def probe_public_security_reference():
+    # Public reference endpoint only; no authentication bypass or TLS override.
+    url = "https://www.nepalstock.com.np/api/nots/security?nonDelisted=true"
+    try:
+        raw = read(url)
+        data = json.loads(raw)
+        if not isinstance(data, list):
+            raise ValueError("Unexpected reference schema")
+        targets = []
+        for row in data:
+            if not isinstance(row, dict):
+                raise ValueError("Unexpected reference row")
+            if row.get("id") in (579,609,2827):
+                targets.append({k:row.get(k) for k in ("id","symbol","securityName")})
+        print("Public security reference",len(raw),hashlib.sha256(raw).hexdigest(),"rows",len(data),"targets",json.dumps(targets),flush=True)
+    except (OSError, ValueError) as exc:
+        print("Public security reference unavailable",repr(exc),flush=True)
+
 if __name__ == "__main__":
+    probe_public_security_reference()
     probe_zeutonx()
     for day in ("2026-08-19","2026-08-20","2026-08-21","2026-08-24","2026-08-25","2026-11-19","2026-11-20","2026-11-24","2026-11-30","2026-12-01"):
         print("Investigating:", day, flush=True)
