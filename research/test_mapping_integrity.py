@@ -109,7 +109,22 @@ def promotion_candidates(observations, trusted_registry, raw_evidence):
                 peer = tuple(entry["peer"])
                 if len(peer) != 2 or peer[0] == key[0] or peer[1] == key[1]:
                     raise ValueError("Invalid contract peer")
-                verify_contract_identity(raw, raw_evidence.get(peer), key[1], peer[1], row["date"], sid, symbol)
+                peer_entry = trusted_registry.get(peer)
+                if not isinstance(peer_entry, dict) or peer_entry.get("kind") != "contract-id-source" or peer_entry.get("authorized") is not True or entry.get("authorized") is not True:
+                    raise ValueError("Unapproved contract source")
+                if not peer_entry.get("origin") or not entry.get("origin") or peer_entry["origin"] == entry["origin"]:
+                    raise ValueError("Contract sources lack distinct reviewed origins")
+                if peer_entry.get("date") != row["date"]:
+                    raise ValueError("Contract peer date mismatch")
+                archive_format = entry.get("format")
+                if archive_format == "zeutonx-gzip":
+                    normalized = normalize_zeutonx(raw,row["date"]).encode()
+                elif archive_format == "csv":
+                    normalized = raw
+                else:
+                    raise ValueError("Unapproved archive format")
+                normalized_digest = entry.get("normalized_sha256")
+                verify_contract_identity(normalized, raw_evidence.get(peer), normalized_digest, peer[1], row["date"], sid, symbol)
                 verified.add((key,sid,symbol,row["date"]))
             elif kind != "reviewed-contract":
                 raise ValueError("Unknown evidence kind")
@@ -134,9 +149,17 @@ class ProvenanceTests(unittest.TestCase):
             key = (f"source-{i}",hashlib.sha256(a).hexdigest())
             peer = ("id-source",hashlib.sha256(b).hexdigest())
             raw.update({key:a,peer:b})
-            registry[key] = dict(origin=f"origin-{i}",kind="dual-contract",peer=peer,identities=[(99,"ABC",day)])
+            registry[key] = dict(origin=f"origin-{i}",kind="dual-contract",peer=peer,identities=[(99,"ABC",day)],authorized=True,format="csv",normalized_sha256=key[1])
+            registry[peer] = dict(origin="id-origin",kind="contract-id-source",authorized=True,date=day)
             rows.append(dict(sid=99,symbol="ABC",date=day,provider=key[0],sha256=key[1]))
         self.assertEqual(promotion_candidates(rows,registry,raw),{99:"ABC"})
+        first = registry[next(iter(registry))]
+        peer_key = tuple(first["peer"])
+        for altered in (dict(registry[peer_key],authorized=False),dict(registry[peer_key],origin=first["origin"]),dict(registry[peer_key],date="2026-01-01")):
+            with self.assertRaises(ValueError):
+                promotion_candidates(rows,dict(registry, **{}) | {peer_key:altered},raw)
+        with self.assertRaises(ValueError):
+            promotion_candidates(rows,registry | {next(iter(registry)):dict(first,normalized_sha256="0"*64)},raw)
         broken = dict(raw)
         broken.pop(tuple(registry[next(iter(registry))]["peer"]))
         with self.assertRaises(ValueError):
