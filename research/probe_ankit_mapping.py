@@ -29,6 +29,7 @@ def probe(DAY):
     csv = parquet_csv(raw,DAY)
     y = read("https://raw.githubusercontent.com/Shubhamnpk/yonepse/main/data/floor_sheet/daily/"+DAY+".json")
     print("YONEPSE SHA256:",hashlib.sha256(y).hexdigest(),flush=True)
+    print("Ankit target counts",json.dumps({sid:sum(r[1]==sid for r in json.loads(y)["transactions"]) for sid in (579,609,2827)}),flush=True)
     found = match(csv.decode(),y,DAY)
     print("Target matches:",json.dumps({k:v for k,v in found.items() if k in (579,609,2827)},sort_keys=True),flush=True)
 
@@ -54,6 +55,9 @@ def probe_zeutonx():
 
 if __name__ == "__main__":
     probe_zeutonx()
-    for day in ("2026-11-20", "2026-11-30", "2026-12-01"):
+    for day in ("2026-08-19","2026-08-20","2026-08-21","2026-08-24","2026-08-25","2026-11-19","2026-11-20","2026-11-24","2026-11-30","2026-12-01"):
         print("Investigating:", day, flush=True)
-        probe(day)
+        try:
+            probe(day)
+        except (OSError, ValueError) as exc:
+            print("Historical probe unavailable",day,repr(exc),flush=True)
