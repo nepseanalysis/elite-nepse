@@ -121,5 +121,47 @@ class ProvenanceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             promotion_candidates([dict(a,sha256="bad")],registry,raw)
 
+
+def normalize_zeutonx(raw, day):
+    import gzip, csv, io
+    from decimal import Decimal
+    source = csv.DictReader(io.StringIO(gzip.decompress(raw).decode("utf-8-sig")))
+    required = ["date","symbol","contract_no","trade_seq","buyer_broker","seller_broker","quantity","rate","amount"]
+    if source.fieldnames != required:
+        raise ValueError("Unexpected Zeutonx schema")
+    out = io.StringIO()
+    writer = csv.writer(out)
+    writer.writerow(["date","sn","contract_no","stock_symbol","buyer","seller","quantity","rate","amount"])
+    seen = set()
+    for row in source:
+        key = row["contract_no"]
+        if row["date"] != day or not key.isdigit() or not key.startswith(day.replace("-","")) or key in seen:
+            raise ValueError("Invalid or duplicate contract")
+        seen.add(key)
+        if not re.fullmatch(r"[A-Z0-9]+",row["symbol"]):
+            raise ValueError("Invalid symbol")
+        for k in ("buyer_broker","seller_broker","quantity","rate","amount"):
+            n = Decimal(row[k])
+            if not n.is_finite() or n <= 0:
+                raise ValueError("Invalid numeric value")
+        writer.writerow([day,row["trade_seq"],key,row["symbol"],row["buyer_broker"],row["seller_broker"],row["quantity"],row["rate"],row["amount"]])
+    if not seen:
+        raise ValueError("Empty archive")
+    return out.getvalue()
+
+class ZeutonxTests(unittest.TestCase):
+    def test_normalization(self):
+        import gzip
+        from test_security_mapping import match
+        day = "2026-11-24"
+        header = "date,symbol,contract_no,trade_seq,buyer_broker,seller_broker,quantity,rate,amount\n"
+        row = day+",ABC,202611240001,1,1,2,10,20,200\n"
+        data = dict(date=day,columns=["contractId","stockId","buyer","seller","qty","rate","amount","time"],transactions=[[202611240001,99,1,2,10,20,200,""]])
+        self.assertEqual(match(normalize_zeutonx(gzip.compress((header+row).encode()),day),json.dumps(data),day),{99:{"ABC":1}})
+        with self.assertRaises(ValueError):
+            normalize_zeutonx(gzip.compress((header+row+row).encode()),day)
+        with self.assertRaises(ValueError):
+            normalize_zeutonx(gzip.compress((header+row).encode()),"2026-11-25")
+
 if __name__ == "__main__":
     unittest.main()
