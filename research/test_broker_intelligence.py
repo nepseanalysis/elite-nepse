@@ -10,8 +10,10 @@ class BrokerTests(unittest.TestCase):
         self.assertEqual(sum(x["net_quantity"] for x in a),0)
         self.assertEqual(sum(x["buy_quantity"] for x in a),30)
         self.assertEqual(a[1]["positive_days"],3)
-        self.assertEqual(signal(a[1],list(range(100,121))),"BUY_CANDIDATE")
-        self.assertEqual(signal(a[0],list(range(121,100,-1))),"SELL_CANDIDATE")
+        self.assertIsNone(signal(a[1],list(range(100,121))))
+        self.assertEqual(signal(dict(a[1],identity_complete=True),list(range(100,121))),"BUY_CANDIDATE")
+        self.assertIsNone(signal(a[0],list(range(121,100,-1))))
+        self.assertEqual(signal(dict(a[0],identity_complete=True),list(range(121,100,-1))),"SELL_CANDIDATE")
     def test_unconfirmed(self):
         with self.assertRaises(ValueError): aggregate(files(),D)
     def test_missing(self):
@@ -37,4 +39,13 @@ class BrokerTests(unittest.TestCase):
         f[D[1]]=StringIO("date,sn,contract_no,stock_symbol,buyer,seller,quantity,rate,amount\n"+f"{D[1]},1,202611251,TEST,41,16,10,100,1000\n")
         with self.assertRaisesRegex(ValueError,"Contract date mismatch"):
             aggregate(f,D,True)
+    def test_identity_quarantine(self):
+        f=files()
+        for day in D:
+            f[day]=StringIO(f[day].getvalue().replace("amount\n","amount,security_id\n").replace("1000\n","1000,2827\n"))
+        coverage={}
+        self.assertEqual(aggregate(f,D,True,{2827:"TEST"},coverage),[])
+        self.assertEqual(coverage["excluded_contracts"],3)
+        self.assertEqual(coverage["excluded_turnover_fraction"],"1")
+        self.assertFalse(coverage["identity_complete"])
 if __name__=="__main__": unittest.main()
