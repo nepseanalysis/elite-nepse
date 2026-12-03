@@ -10,12 +10,14 @@ from completeness import validate_totals
 DATASET="urekmazino69/Nepse-floorsheet-and-indices"
 ALT="https://huggingface.co/datasets/"+DATASET+"/resolve/main/"
 
-def parquet_csv(raw,day):
+def parquet_csv(raw,day,preserve_ids=False):
     import pyarrow.parquet as pq
     mapping=["business_date","contract_id","stock_symbol","buyer_member_id","seller_member_id","contract_quantity","contract_rate","contract_amount"]
-    table=pq.ParquetFile(io.BytesIO(raw)).read(columns=mapping,use_threads=False)
-    buf=io.StringIO(); w=csv.writer(buf); w.writerow(FIELDS)
-    for row in table.to_pylist(): w.writerow([row[k] for k in mapping])
+    parquet=pq.ParquetFile(io.BytesIO(raw))
+    has_id=preserve_ids and "security_id" in parquet.schema_arrow.names
+    table=parquet.read(columns=mapping+(["security_id"] if has_id else []),use_threads=False)
+    buf=io.StringIO(); w=csv.writer(buf); w.writerow(FIELDS+(["security_id"] if has_id else []))
+    for row in table.to_pylist(): w.writerow([row[k] for k in mapping]+([row["security_id"]] if has_id else []))
     result=buf.getvalue().encode()
     normalize(result,day)
     return result
