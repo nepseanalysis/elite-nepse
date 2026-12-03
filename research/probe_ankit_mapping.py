@@ -108,7 +108,31 @@ def probe_documented_research_reference():
     except (OSError, ValueError) as exc:
         print("Research SecurityList unavailable",repr(exc),flush=True)
 
+def probe_december_one():
+    import csv, io, gzip
+    from decimal import Decimal
+    from recover_floorsheet import normalize, socrate_csv
+    from test_mapping_integrity import normalize_zeutonx
+    day="2026-12-01"
+    candidates=[
+        ("socrate","https://raw.githubusercontent.com/socrateai-official/nepse-open-data/main/floorsheet/floorsheet_2026-12-01.csv"),
+        ("zeutonx","https://raw.githubusercontent.com/zeutonx/NEPSE-Data/eb7ea458070fab7dea6c17276e029ce40a5b1856/data/floorsheet/daily/2026/floorsheet_2026-12-01.csv.gz"),
+        ("samir","https://raw.githubusercontent.com/samirwagle/Nepse-All-Scraper/main/data/floorsheet/floorsheet_2026-12-02.csv"),
+        ("samir","https://raw.githubusercontent.com/samirwagle/Nepse-All-Scraper/main/data/floorsheet/floorsheet_2026-12-01.csv")]
+    for provider,url in candidates:
+        try:
+            raw=read(url)
+            print("December1 candidate",provider,url,len(raw),hashlib.sha256(raw).hexdigest(),flush=True)
+            normalized=socrate_csv(raw,day) if provider=="socrate" else normalize_zeutonx(raw,day) if provider=="zeutonx" else raw
+            rows=normalize(normalized,day,collection_label=provider=="samir")
+            target=rows.get("2026120101001617")
+            exact=bool(target and target[3:6]==("36","28","2000") and Decimal(target[6])==753 and Decimal(target[7])==1506000)
+            print("December1 result",provider,"count",len(rows),"turnover",str(sum(Decimal(r[7]) for r in rows.values())),"exact",exact,"symbol",target[2] if exact else None,flush=True)
+        except (OSError,ValueError,KeyError,ArithmeticError) as exc:
+            print("December1 candidate unavailable",provider,url,repr(exc),flush=True)
+
 if __name__ == "__main__":
+    probe_december_one()
     probe_documented_research_reference()
     probe_public_security_reference()
     probe_zeutonx()
