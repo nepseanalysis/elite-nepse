@@ -101,7 +101,8 @@ def main():
         reports.append(report)
     coverage={}
     flows=aggregate(files,days,confirmed_complete=True,coverage=coverage)
-    if sum(r["buy_quantity"] for r in flows)!=sum(r["quantity"] for r in reports): raise ValueError("Quantity mismatch")
+    if coverage["total_quantity"] != sum(r["quantity"] for r in reports) or sum(r["buy_quantity"] for r in flows)+coverage["excluded_quantity"] != coverage["total_quantity"] or sum(r["sell_quantity"] for r in flows)+coverage["excluded_quantity"] != coverage["total_quantity"]: raise ValueError("Quarantine-aware quantity mismatch")
+    if coverage["total_contracts"] != sum(r["unique_contracts"] for r in reports) or Decimal(coverage["total_turnover"]) != sum(Decimal(r["turnover"]) for r in reports): raise ValueError("Coverage totals mismatch")
     Path("floorsheet-audit.json").write_text(json.dumps(reports))
     Path("broker-flow-report.json").write_text(json.dumps(dict(sessions=days,source="two reconciled third-party archives; not officially verified",independently_verified=False,signals=[],coverage=coverage,flows=flows)))
     Path("rolling-status.json").write_text(json.dumps(dict(checked_at=now.isoformat(),sessions=days,missing_collection_labels=missing,officially_verified=False,status="reconciled",coverage=coverage,signals=[]),indent=2))
