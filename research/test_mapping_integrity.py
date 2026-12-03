@@ -75,7 +75,7 @@ class IntegrityTests(unittest.TestCase):
             research_broker_flows(raw,digest,days,{d:v.replace(", 99,",", 100,") for d,v in sessions.items()},confirmed_complete=True)
 
 
-def promotion_candidates(observations, trusted_registry):
+def promotion_candidates(observations, trusted_registry, raw_evidence):
     """Fail closed: registry is externally reviewed, never supplied by evidence."""
     from collections import defaultdict
     from datetime import date
@@ -87,6 +87,10 @@ def promotion_candidates(observations, trusted_registry):
         date.fromisoformat(row["date"])
         if not re.fullmatch(r"[0-9a-f]{64}", row["sha256"]):
             raise ValueError("Invalid digest")
+        key = (row["provider"], row["sha256"])
+        raw = raw_evidence.get(key)
+        if not isinstance(raw, bytes) or not hmac.compare_digest(hashlib.sha256(raw).hexdigest(), row["sha256"]):
+            raise ValueError("Missing or altered raw evidence")
         groups[sid].append(row)
     result = {}
     for sid, rows in groups.items():
@@ -100,17 +104,22 @@ def promotion_candidates(observations, trusted_registry):
 
 class ProvenanceTests(unittest.TestCase):
     def test_gate(self):
-        a = dict(sid=99,symbol="ABC",date="2026-11-20",provider="a",sha256="a"*64)
-        b = dict(a,date="2026-11-30",provider="b",sha256="b"*64)
-        registry = {("a","a"*64):"origin-a",("b","b"*64):"origin-b"}
-        self.assertEqual(promotion_candidates([a,b],registry),{99:"ABC"})
-        self.assertEqual(promotion_candidates([a,b],{}),{})
-        self.assertEqual(promotion_candidates([a,b],dict(registry, **{} ) | {("b","b"*64):"origin-a"}),{})
-        self.assertEqual(promotion_candidates([a,dict(b,symbol="XYZ")],registry),{})
-        self.assertEqual(promotion_candidates([a,dict(b,date=a["date"])],registry),{})
-        self.assertEqual(promotion_candidates([a,a],registry),{})
+        a = dict(sid=99,symbol="ABC",date="2026-11-20",provider="a",sha256=hashlib.sha256(b"a").hexdigest())
+        b = dict(a,date="2026-11-30",provider="b",sha256=hashlib.sha256(b"b").hexdigest())
+        ka, kb = ("a",a["sha256"]), ("b",b["sha256"])
+        registry = {ka:"origin-a",kb:"origin-b"}
+        raw = {ka:b"a",kb:b"b"}
+        self.assertEqual(promotion_candidates([a,b],registry,raw),{99:"ABC"})
+        self.assertEqual(promotion_candidates([a,b],{},raw),{})
+        self.assertEqual(promotion_candidates([a,b],{ka:"same",kb:"same"},raw),{})
+        self.assertEqual(promotion_candidates([a,dict(b,symbol="XYZ")],registry,raw),{})
+        self.assertEqual(promotion_candidates([a,dict(b,date=a["date"])],registry,raw),{})
+        self.assertEqual(promotion_candidates([a,a],registry,raw),{})
+        for evidence in ({}, {ka:b"tampered",kb:b"b"}):
+            with self.assertRaises(ValueError):
+                promotion_candidates([a,b],registry,evidence)
         with self.assertRaises(ValueError):
-            promotion_candidates([dict(a,sha256="bad")],registry)
+            promotion_candidates([dict(a,sha256="bad")],registry,raw)
 
 if __name__ == "__main__":
     unittest.main()
