@@ -1,7 +1,7 @@
 name: V12 regression tests
 on:
   push:
-    branches: [v12-pro-development]
+    branches: [v12-pro-development, v12-stable-integration]
   workflow_dispatch:
 permissions:
   contents: read
