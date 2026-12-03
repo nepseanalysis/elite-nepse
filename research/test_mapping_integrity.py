@@ -119,6 +119,9 @@ def promotion_candidates(observations, trusted_registry, raw_evidence):
                 archive_format = entry.get("format")
                 if archive_format == "zeutonx-gzip":
                     normalized = normalize_zeutonx(raw,row["date"]).encode()
+                elif archive_format == "ankit-parquet":
+                    from recover_floorsheet import parquet_csv
+                    normalized = parquet_csv(raw,row["date"])
                 elif archive_format == "csv":
                     normalized = raw
                 else:
@@ -164,6 +167,27 @@ class ProvenanceTests(unittest.TestCase):
         broken.pop(tuple(registry[next(iter(registry))]["peer"]))
         with self.assertRaises(ValueError):
             promotion_candidates(rows,registry,broken)
+
+    def test_parquet_gate(self):
+        import io
+        import pyarrow as pa
+        import pyarrow.parquet as pq
+        from recover_floorsheet import parquet_csv
+        day = "2026-11-20"
+        contract = 202611200001
+        buf = io.BytesIO()
+        pq.write_table(pa.table(dict(business_date=[day],contract_id=[contract],stock_symbol=["ABC"],buyer_member_id=[1],seller_member_id=[2],contract_quantity=[10],contract_rate=[20],contract_amount=[200])),buf)
+        a = buf.getvalue()
+        normalized = parquet_csv(a,day)
+        self.assertEqual(normalized,parquet_csv(a,day))
+        b = json.dumps(dict(date=day,columns=["contractId","stockId","buyer","seller","qty","rate","amount","time"],transactions=[[contract,99,1,2,10,20,200,""]])).encode()
+        key, peer = ("parquet",hashlib.sha256(a).hexdigest()),("id-source",hashlib.sha256(b).hexdigest())
+        row = dict(sid=99,symbol="ABC",date=day,provider=key[0],sha256=key[1])
+        registry = {key:dict(origin="a",kind="dual-contract",peer=peer,identities=[(99,"ABC",day)],authorized=True,format="ankit-parquet",normalized_sha256=hashlib.sha256(normalized).hexdigest()),peer:dict(origin="b",kind="contract-id-source",authorized=True,date=day)}
+        raw = {key:a,peer:b}
+        self.assertEqual(promotion_candidates([row],registry,raw),{})
+        with self.assertRaises(ValueError):
+            promotion_candidates([row],registry | {key:dict(registry[key],normalized_sha256="0"*64)},raw)
 
     def test_gate(self):
         a = dict(sid=99,symbol="ABC",date="2026-11-20",provider="a",sha256=hashlib.sha256(b"a").hexdigest())
