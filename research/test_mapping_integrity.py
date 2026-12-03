@@ -414,5 +414,40 @@ class ReproducibilityReportTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             verify_reproducibility_report(bad,baseline)
 
+def verify_pinned_report(report, earlier, baseline):
+    verify_reproducibility_report(earlier,baseline)
+    if report.get("workflow") != 288 or report.get("run_id") != 47070202565 or report.get("probe_commit") != "37adca4a1ab4e69ec352a7bfc7264a6b780a0a45":
+        raise ValueError("Unexpected pinned probe provenance")
+    if report.get("baseline_commit") != earlier["baseline_commit"] or report.get("scope") != "research-only" or report.get("officially_verified") is not False or report.get("promotion_eligible") is not False:
+        raise ValueError("Invalid pinned report scope")
+    dates = [r["date"] for r in report["sessions"]]
+    expected = {r["date"] for r in earlier["sessions"]}
+    if len(dates) != len(expected) or set(dates) != expected or any(r.get("hashes_and_identities_reproduced") is not True for r in report["sessions"]):
+        raise ValueError("Pinned report coverage mismatch")
+    def identity(r):
+        if type(r["sid"]) is not int or type(r["count"]) is not int:
+            raise ValueError("Invalid identity types")
+        return r["date"],r["sid"],r["symbol"],r["count"]
+    if sorted(map(identity,report["matches"])) != sorted(map(identity,earlier["matches"])):
+        raise ValueError("Pinned report identity mismatch")
+    return len(dates)
+
+class PinnedReportTests(unittest.TestCase):
+    def test_pinned_report_consistency(self):
+        from pathlib import Path
+        import copy
+        root = Path(__file__).parent
+        report, earlier, baseline = [json.loads((root/name).read_bytes()) for name in ("ankit-pinned-reproducibility.json","ankit-reproducibility-results.json","ankit-normalized-evidence.json")]
+        self.assertEqual(verify_pinned_report(report,earlier,baseline),9)
+        for field,value in (("probe_commit","0"*40),("promotion_eligible",True),("sessions",report["sessions"][:-1]),("matches",[])):
+            bad = copy.deepcopy(report)
+            bad[field] = value
+            with self.assertRaises(ValueError):
+                verify_pinned_report(bad,earlier,baseline)
+        bad = copy.deepcopy(report)
+        bad["matches"][0]["symbol"] = "XYZ"
+        with self.assertRaises(ValueError):
+            verify_pinned_report(bad,earlier,baseline)
+
 if __name__ == "__main__":
     unittest.main()
