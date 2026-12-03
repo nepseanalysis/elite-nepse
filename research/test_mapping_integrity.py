@@ -24,7 +24,7 @@ def verify_evidence(raw, expected_sha256):
     for session in data["sessions"]:
         for sid, record in session["matches"].items():
             symbol, count = record["symbol"], record["count"]
-            if not re.fullmatch(r"[1-9][0-9]*", sid) or not re.fullmatch(r"[A-Z0-9]+", symbol) or type(count) is not int or count <= 0:
+            if not re.fullmatch(r"[1-9][0-9]*", sid) or not re.fullmatch(r"[A-Z0-9]+(?:[0-9]{2}/[0-9]{2})?", symbol) or type(count) is not int or count <= 0:
                 raise ValueError("Invalid mapping")
             if sid in mappings and mappings[sid] != symbol:
                 raise ValueError("Conflicting mapping")
@@ -82,7 +82,7 @@ def promotion_candidates(observations, trusted_registry, raw_evidence):
     groups = defaultdict(list)
     for row in observations:
         sid, symbol = row["sid"], row["symbol"]
-        if type(sid) is not int or sid <= 0 or not re.fullmatch(r"[A-Z0-9]+", symbol):
+        if type(sid) is not int or sid <= 0 or not re.fullmatch(r"[A-Z0-9]+(?:[0-9]{2}/[0-9]{2})?", symbol):
             raise ValueError("Invalid identity")
         date.fromisoformat(row["date"])
         if not re.fullmatch(r"[0-9a-f]{64}", row["sha256"]):
@@ -138,7 +138,7 @@ def normalize_zeutonx(raw, day):
         if row["date"] != day or not key.isdigit() or not key.startswith(day.replace("-","")) or key in seen:
             raise ValueError("Invalid or duplicate contract")
         seen.add(key)
-        if not re.fullmatch(r"[A-Z0-9]+",row["symbol"]):
+        if not re.fullmatch(r"[A-Z0-9]+(?:[0-9]{2}/[0-9]{2})?",row["symbol"]):
             raise ValueError("Invalid symbol")
         for k in ("buyer_broker","seller_broker","quantity","rate","amount"):
             n = Decimal(row[k])
@@ -158,6 +158,11 @@ class ZeutonxTests(unittest.TestCase):
         row = day+",ABC,202611240001,1,1,2,10,20,200\n"
         data = dict(date=day,columns=["contractId","stockId","buyer","seller","qty","rate","amount","time"],transactions=[[202611240001,99,1,2,10,20,200,""]])
         self.assertEqual(match(normalize_zeutonx(gzip.compress((header+row).encode()),day),json.dumps(data),day),{99:{"ABC":1}})
+        for symbol in ("MND84/85","GBILD84/85","NICAD85/86","NIFRAUR85/86","NMBUR93/94"):
+            self.assertEqual(match(normalize_zeutonx(gzip.compress((header+row.replace("ABC",symbol)).encode()),day),json.dumps(data),day),{99:{symbol:1}})
+        for symbol in ("ABC/DEF","ABC/85","ABC84/85/86"):
+            with self.assertRaises(ValueError):
+                normalize_zeutonx(gzip.compress((header+row.replace("ABC",symbol)).encode()),day)
         with self.assertRaises(ValueError):
             normalize_zeutonx(gzip.compress((header+row+row).encode()),day)
         with self.assertRaises(ValueError):
