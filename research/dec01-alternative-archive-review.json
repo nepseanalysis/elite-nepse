@@ -1,0 +1,27 @@
+{
+  "scope": "research-only",
+  "officially_verified": false,
+  "promotion_eligible": false,
+  "target_contract": "2026120101001617",
+  "security_id": 2827,
+  "source": "samirwagle/Nepse-All-Scraper",
+  "files": [
+    {
+      "collection": "2026-12-01",
+      "actual": "2026-11-30",
+      "unique_contracts": 42745,
+      "git_blob": "006e7edfe7c851980de72b7389817d1120d905be",
+      "target_matches": 0
+    },
+    {
+      "collection": "2026-12-02",
+      "actual": "2026-12-02",
+      "unique_contracts": 47955,
+      "git_blob": "2d09aa2c0bf122ef8039fdb47074b81d010c09c9",
+      "target_matches": 0
+    }
+  ],
+  "socrate_candidate_http_status": 404,
+  "raw_sha256": null,
+  "independent_benchmark_verified": false
+}
