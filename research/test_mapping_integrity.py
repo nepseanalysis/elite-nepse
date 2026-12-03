@@ -174,5 +174,39 @@ class ZeutonxTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             normalize_zeutonx(gzip.compress((header+row).encode()),"2026-11-25")
 
+
+def normalize_security_reference(raw):
+    """Normalize documented NEPSE Client id/symbol schema, not a live verified response."""
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError("Duplicate reference key")
+            result[key] = value
+        return result
+    rows = json.loads(raw, object_pairs_hook=unique)
+    if not isinstance(rows, list) or not rows:
+        raise ValueError("Invalid reference list")
+    result, symbols = {}, set()
+    for row in rows:
+        if not isinstance(row, dict):
+            raise ValueError("Invalid reference row")
+        sid, symbol = row.get("id"), row.get("symbol")
+        if type(sid) is not int or sid <= 0 or not isinstance(symbol,str) or not re.fullmatch(r"[A-Z0-9]+(?:[0-9]{2}/[0-9]{2})?",symbol):
+            raise ValueError("Invalid reference identity")
+        if sid in result or symbol in symbols:
+            raise ValueError("Duplicate reference identity")
+        result[sid] = symbol
+        symbols.add(symbol)
+    return result
+
+class ReferenceTests(unittest.TestCase):
+    def test_reference_valid(self):
+        self.assertEqual(normalize_security_reference(b'[{"id":99,"symbol":"ABC84/85"}]'),{99:"ABC84/85"})
+    def test_reference_rejects(self):
+        for raw in (b'[]',b'{}',b'[{"id":true,"symbol":"ABC"}]',b'[{"id":99,"id":100,"symbol":"ABC"}]',b'[{"id":99,"symbol":"ABC"},{"id":99,"symbol":"XYZ"}]',b'[{"id":99,"symbol":"ABC"},{"id":100,"symbol":"ABC"}]',b'[{"id":99,"symbol":"A/B"}]'):
+            with self.assertRaises(ValueError):
+                normalize_security_reference(raw)
+
 if __name__ == "__main__":
     unittest.main()
