@@ -81,6 +81,7 @@ def promotion_candidates(observations, trusted_registry, raw_evidence):
     from datetime import date
     groups = defaultdict(list)
     references = defaultdict(set)
+    verified = set()
     for row in observations:
         sid, symbol = row["sid"], row["symbol"]
         if type(sid) is not int or sid <= 0 or not re.fullmatch(r"[A-Z0-9]+(?:[0-9]{2}/[0-9]{2})?", symbol):
@@ -103,27 +104,51 @@ def promotion_candidates(observations, trusted_registry, raw_evidence):
                 # A reference snapshot is not a dated trade observation.
                 references[sid].add(symbol)
                 continue
-            if kind != "reviewed-contract":
+            if kind == "dual-contract":
+                from test_security_mapping import verify_contract_identity
+                peer = tuple(entry["peer"])
+                if len(peer) != 2 or peer[0] == key[0] or peer[1] == key[1]:
+                    raise ValueError("Invalid contract peer")
+                verify_contract_identity(raw, raw_evidence.get(peer), key[1], peer[1], row["date"], sid, symbol)
+                verified.add((key,sid,symbol,row["date"]))
+            elif kind != "reviewed-contract":
                 raise ValueError("Unknown evidence kind")
         groups[sid].append(row)
     result = {}
     for sid, rows in groups.items():
         if len({r["symbol"] for r in rows} | references[sid]) != 1:
             continue
-        approved = [r for r in rows if (r["provider"], r["sha256"]) in trusted_registry]
+        approved = [r for r in rows if ((r["provider"],r["sha256"]),sid,r["symbol"],r["date"]) in verified]
         origins = {trusted_registry[(r["provider"], r["sha256"])]["origin"] for r in approved}
         if len(origins) >= 2 and len({r["date"] for r in approved}) >= 2 and len({r["sha256"] for r in approved}) >= 2:
             result[sid] = rows[0]["symbol"]
     return result
 
 class ProvenanceTests(unittest.TestCase):
+    def test_dual_contract_gate(self):
+        rows, registry, raw = [], {}, {}
+        for i, day in enumerate(("2026-11-20","2026-11-30")):
+            contract = int(day.replace("-","")+"0001")
+            a = ("date,sn,contract_no,stock_symbol,buyer,seller,quantity,rate,amount\n"+f"{day},1,{contract},ABC,1,2,10,20,200\n").encode()
+            b = json.dumps(dict(date=day,columns=["contractId","stockId","buyer","seller","qty","rate","amount","time"],transactions=[[contract,99,1,2,10,20,200,""]])).encode()
+            key = (f"source-{i}",hashlib.sha256(a).hexdigest())
+            peer = ("id-source",hashlib.sha256(b).hexdigest())
+            raw.update({key:a,peer:b})
+            registry[key] = dict(origin=f"origin-{i}",kind="dual-contract",peer=peer,identities=[(99,"ABC",day)])
+            rows.append(dict(sid=99,symbol="ABC",date=day,provider=key[0],sha256=key[1]))
+        self.assertEqual(promotion_candidates(rows,registry,raw),{99:"ABC"})
+        broken = dict(raw)
+        broken.pop(tuple(registry[next(iter(registry))]["peer"]))
+        with self.assertRaises(ValueError):
+            promotion_candidates(rows,registry,broken)
+
     def test_gate(self):
         a = dict(sid=99,symbol="ABC",date="2026-11-20",provider="a",sha256=hashlib.sha256(b"a").hexdigest())
         b = dict(a,date="2026-11-30",provider="b",sha256=hashlib.sha256(b"b").hexdigest())
         ka, kb = ("a",a["sha256"]), ("b",b["sha256"])
         registry = {ka:dict(origin="origin-a",identities=[(99,"ABC",a["date"])]),kb:dict(origin="origin-b",identities=[(99,"ABC",b["date"])])}
         raw = {ka:b"a",kb:b"b"}
-        self.assertEqual(promotion_candidates([a,b],registry,raw),{99:"ABC"})
+        self.assertEqual(promotion_candidates([a,b],registry,raw),{})
         self.assertEqual(promotion_candidates([a,b],{},raw),{})
         self.assertEqual(promotion_candidates([a,b],{ka:dict(registry[ka],origin="same"),kb:dict(registry[kb],origin="same")},raw),{})
         for forged in (dict(b,symbol="XYZ"),dict(b,date=a["date"]),dict(b,sid=100)):
@@ -253,7 +278,7 @@ class ReferenceTests(unittest.TestCase):
         registry = {k:dict(origin=r["provider"],identities=[(r["sid"],r["symbol"],r["date"])]) for k,r in zip(keys,rows)}
         registry[keys[2]]["kind"] = "security-reference"
         raw = dict(zip(keys,[b"a",b"b",raw_ref]))
-        self.assertEqual(promotion_candidates([a,b],registry,raw),{99:"ABC"})
+        self.assertEqual(promotion_candidates([a,b],registry,raw),{})
         self.assertEqual(promotion_candidates(rows,registry,raw),{})
     def test_reference_valid(self):
         self.assertEqual(normalize_security_reference(b'[{"id":99,"symbol":"ABC84/85"}]'),{99:"ABC84/85"})
