@@ -184,7 +184,11 @@ def normalize_security_reference(raw):
                 raise ValueError("Duplicate reference key")
             result[key] = value
         return result
-    rows = json.loads(raw, object_pairs_hook=unique)
+    if not isinstance(raw, bytes):
+        raise ValueError("Reference evidence must be raw bytes")
+    def reject_constant(value):
+        raise ValueError("Non-finite JSON constant")
+    rows = json.loads(raw, object_pairs_hook=unique, parse_constant=reject_constant)
     if not isinstance(rows, list) or not rows:
         raise ValueError("Invalid reference list")
     result, symbols = {}, set()
@@ -200,7 +204,26 @@ def normalize_security_reference(raw):
         symbols.add(symbol)
     return result
 
+def verify_reference_identity(raw, expected_digest, sid, symbol):
+    if not isinstance(raw, bytes) or not isinstance(expected_digest, str) or not re.fullmatch(r"[0-9a-f]{64}", expected_digest):
+        raise ValueError("Invalid reference evidence")
+    if not hmac.compare_digest(hashlib.sha256(raw).hexdigest(), expected_digest):
+        raise ValueError("Reference digest mismatch")
+    if type(sid) is not int or normalize_security_reference(raw).get(sid) != symbol or not isinstance(symbol, str):
+        raise ValueError("Reference identity mismatch")
+    return True
+
 class ReferenceTests(unittest.TestCase):
+    def test_reference_binding(self):
+        raw = b'[{"id":99,"symbol":"ABC"}]'
+        digest = hashlib.sha256(raw).hexdigest()
+        self.assertTrue(verify_reference_identity(raw,digest,99,"ABC"))
+        for args in ((raw,digest,100,"ABC"),(raw,digest,99,"XYZ"),(raw+b" ",digest,99,"ABC")):
+            with self.assertRaises(ValueError):
+                verify_reference_identity(*args)
+        with self.assertRaises(ValueError):
+            normalize_security_reference(b'[{"id":99,"symbol":"ABC","extra":NaN}]')
+
     def test_reference_valid(self):
         self.assertEqual(normalize_security_reference(b'[{"id":99,"symbol":"ABC84/85"}]'),{99:"ABC84/85"})
     def test_reference_rejects(self):
