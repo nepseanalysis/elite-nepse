@@ -91,13 +91,18 @@ def promotion_candidates(observations, trusted_registry, raw_evidence):
         raw = raw_evidence.get(key)
         if not isinstance(raw, bytes) or not hmac.compare_digest(hashlib.sha256(raw).hexdigest(), row["sha256"]):
             raise ValueError("Missing or altered raw evidence")
+        # The externally reviewed registry binds the digest to exact identities.
+        entry = trusted_registry.get(key)
+        if entry is not None:
+            if not isinstance(entry, dict) or (sid, symbol, row["date"]) not in entry.get("identities", ()):
+                raise ValueError("Identity not bound to reviewed raw evidence")
         groups[sid].append(row)
     result = {}
     for sid, rows in groups.items():
         if len({r["symbol"] for r in rows}) != 1:
             continue
         approved = [r for r in rows if (r["provider"], r["sha256"]) in trusted_registry]
-        origins = {trusted_registry[(r["provider"], r["sha256"])] for r in approved}
+        origins = {trusted_registry[(r["provider"], r["sha256"])]["origin"] for r in approved}
         if len(origins) >= 2 and len({r["date"] for r in approved}) >= 2 and len({r["sha256"] for r in approved}) >= 2:
             result[sid] = rows[0]["symbol"]
     return result
@@ -107,13 +112,14 @@ class ProvenanceTests(unittest.TestCase):
         a = dict(sid=99,symbol="ABC",date="2026-11-20",provider="a",sha256=hashlib.sha256(b"a").hexdigest())
         b = dict(a,date="2026-11-30",provider="b",sha256=hashlib.sha256(b"b").hexdigest())
         ka, kb = ("a",a["sha256"]), ("b",b["sha256"])
-        registry = {ka:"origin-a",kb:"origin-b"}
+        registry = {ka:dict(origin="origin-a",identities=[(99,"ABC",a["date"])]),kb:dict(origin="origin-b",identities=[(99,"ABC",b["date"])])}
         raw = {ka:b"a",kb:b"b"}
         self.assertEqual(promotion_candidates([a,b],registry,raw),{99:"ABC"})
         self.assertEqual(promotion_candidates([a,b],{},raw),{})
-        self.assertEqual(promotion_candidates([a,b],{ka:"same",kb:"same"},raw),{})
-        self.assertEqual(promotion_candidates([a,dict(b,symbol="XYZ")],registry,raw),{})
-        self.assertEqual(promotion_candidates([a,dict(b,date=a["date"])],registry,raw),{})
+        self.assertEqual(promotion_candidates([a,b],{ka:dict(registry[ka],origin="same"),kb:dict(registry[kb],origin="same")},raw),{})
+        for forged in (dict(b,symbol="XYZ"),dict(b,date=a["date"]),dict(b,sid=100)):
+            with self.assertRaises(ValueError):
+                promotion_candidates([a,forged],registry,raw)
         self.assertEqual(promotion_candidates([a,a],registry,raw),{})
         for evidence in ({}, {ka:b"tampered",kb:b"b"}):
             with self.assertRaises(ValueError):
