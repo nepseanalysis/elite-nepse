@@ -58,5 +58,21 @@ class IntegrityTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.check()
 
+
+    def test_broker_adapter(self):
+        from research_broker_mapping import research_broker_flows
+        raw = json.dumps(self.data).encode()
+        digest = hashlib.sha256(raw).hexdigest()
+        days = ["2026-11-23","2026-11-24","2026-11-25"]
+        sessions = {d:json.dumps(dict(date=d,columns=["contractId","stockId","buyer","seller","qty","rate","amount","time"],transactions=[[int(d.replace("-","")+"0001"),99,1,2,10,20,200,""]])) for d in days}
+        result = research_broker_flows(raw,digest,days,sessions,confirmed_complete=True)
+        self.assertEqual(result["scope"],"research-only")
+        self.assertFalse(result["officially_verified"])
+        self.assertEqual(result["flows"][0]["net_quantity"],30)
+        with self.assertRaises(ValueError):
+            research_broker_flows(raw,digest,days,sessions)
+        with self.assertRaises(ValueError):
+            research_broker_flows(raw,digest,days,{d:v.replace(", 99,",", 100,") for d,v in sessions.items()},confirmed_complete=True)
+
 if __name__ == "__main__":
     unittest.main()
