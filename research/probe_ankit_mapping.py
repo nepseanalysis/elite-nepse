@@ -13,17 +13,26 @@ def read(url):
         return r.read()
 
 def probe(DAY):
-    meta = json.loads(read("https://huggingface.co/api/datasets/"+DATASET))
+    from pathlib import Path
+    from test_mapping_integrity import verify_normalized_manifest
+    baseline = json.loads(Path(__file__).with_name("ankit-normalized-evidence.json").read_bytes())
+    verify_normalized_manifest(baseline)
+    expected = next((r for r in baseline["sessions"] if r["date"] == DAY),None)
+    meta = json.loads(read("https://huggingface.co/api/datasets/"+DATASET+("/revision/"+expected["revision"] if expected else "")))
     files = [r["rfilename"] for r in meta.get("siblings", []) if r["rfilename"].startswith("floorsheet/")]
     print("Manifest floorsheet count:",len(files), "sample:",files[:10], "last:",files[-10:],flush=True)
     paths = [p for p in files if p.endswith(".parquet") and (DAY in p or DAY.replace("-","") in p)]
     print("Exact dated candidates:",paths,flush=True)
     if not paths:
+        if expected is not None:
+            raise RuntimeError("Committed archive missing: "+DAY)
         print("No exact dated Parquet file; no mapping promoted")
         return
     if len(paths)!=1:
         raise ValueError("Ambiguous dated files")
     revision = meta["sha"]
+    if expected is not None and revision != expected["revision"]:
+        raise RuntimeError("Committed archive revision mismatch: "+DAY)
     raw = read("https://huggingface.co/datasets/"+DATASET+"/resolve/"+revision+"/"+quote(paths[0],safe="/"))
     print("Source revision:",revision,"bytes:",len(raw),"SHA256:",hashlib.sha256(raw).hexdigest(),flush=True)
     csv = parquet_csv(raw,DAY)
@@ -36,15 +45,17 @@ def probe(DAY):
     if parquet_csv(raw,DAY) != csv:
         raise ValueError("Non-deterministic Parquet normalization")
     print("Normalized Parquet SHA256:",normalized_digest,flush=True)
-    from pathlib import Path
-    baseline = json.loads(Path(__file__).with_name("ankit-normalized-evidence.json").read_bytes())
-    expected = next((r for r in baseline["sessions"] if r["date"] == DAY),None)
     if expected is not None:
         actual = (len(raw),hashlib.sha256(raw).hexdigest(),hashlib.sha256(y).hexdigest(),normalized_digest)
         recorded = tuple(expected[k] for k in ("bytes","raw_sha256","peer_sha256","normalized_sha256"))
         if actual != recorded:
             raise RuntimeError("Committed historical archive reproducibility mismatch: "+DAY)
-        print("Committed historical hashes reproduced:",DAY,flush=True)
+        actual_counts = {str(sid):sum(r[1]==sid for r in json.loads(y)["transactions"]) for sid in (579,609,2827)}
+        actual_matches = sorted((sid,symbol,count) for sid in (579,609,2827) for symbol,count in found.get(sid,{}).items())
+        recorded_matches = sorted((m["sid"],m["symbol"],m["count"]) for m in expected["matches"])
+        if actual_counts != expected["target_counts"] or actual_matches != recorded_matches:
+            raise RuntimeError("Committed historical identity mismatch: "+DAY)
+        print("Committed historical hashes and identities reproduced:",DAY,flush=True)
     for sid in (579,609,2827):
         for symbol in found.get(sid,{}):
             count = verify_contract_identity(csv,y,normalized_digest,hashlib.sha256(y).hexdigest(),DAY,sid,symbol)
@@ -92,4 +103,6 @@ if __name__ == "__main__":
         try:
             probe(day)
         except (OSError, ValueError) as exc:
+            if day != "2026-12-01":
+                raise RuntimeError("Committed historical session unavailable: "+day) from exc
             print("Historical probe unavailable",day,repr(exc),flush=True)
