@@ -39,6 +39,17 @@ jobs:
           assert(Math.abs(a.mac[219]-7)<1e-8);
           assert.equal(a.vol[219],1000);
           assert(a.upper[219]>a.SMA20[219] && a.lower[219]<a.SMA20[219]);
+          const techStart=chart.indexOf('function technical(i)'), techEnd=chart.indexOf('function show()',techStart);
+          assert(techStart>=0 && techEnd>techStart);
+          ctx.rows=rows.map(r=>({...r,h:r.c+2,l:r.c-2}));
+          ctx.ind=a;
+          vm.runInContext(chart.slice(techStart,techEnd),ctx);
+          assert.equal(ctx.technical(219).support,297);
+          assert.equal(ctx.technical(219).resistance,320);
+          assert.equal(ctx.technical(219).trend,'Bullish');
+          assert.equal(ctx.technical(19),null);
+          ctx.rows[218].h=NaN;
+          assert.equal(ctx.technical(219),null);
           const main=scripts.find(s=>s.includes('function coScore('));
           const co=main.slice(main.indexOf('function coScore('),main.indexOf('function coRender('));
           vm.runInContext(co,ctx);
