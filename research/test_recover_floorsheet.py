@@ -132,3 +132,21 @@ class RecoveryTests(unittest.TestCase):
             archive_session(mixed)
         self.assertEqual(candidate_labels(D,{"2026-12-02":{},"2026-11-29":{},D:{}}),
                          [D,"2026-11-29","2026-12-02"])
+
+    def test_recovery_exact_completeness(self):
+        from recover_floorsheet import recover
+        primary=(H+R).encode()
+        secondary_raw=(H+R+R.replace("20261130001","20261130002")).encode()
+        def read(url):
+            if url.startswith("https://primary/"): return primary
+            if "/api/" in url:
+                return json.dumps({"siblings":[{"rfilename":"archive/"+D+".csv"}]}).encode()
+            return secondary_raw
+        manifest={D:{"size_bytes":len(primary)}}
+        buf,report=recover(D,manifest,read,"https://primary/","2000",2)
+        self.assertEqual(len(list(buf)),3)
+        self.assertEqual(report["added_contracts"],1)
+        self.assertFalse(report["independently_verified"])
+        for count,turnover in ((None,"2000"),(3,"2000"),(2,"2000.01")):
+            with self.assertRaises(ValueError):
+                recover(D,manifest,read,"https://primary/",turnover,count)
