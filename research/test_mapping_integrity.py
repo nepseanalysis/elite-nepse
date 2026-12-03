@@ -376,5 +376,43 @@ class NormalizedManifestTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 verify_normalized_manifest(bad)
 
+def verify_reproducibility_report(report, baseline):
+    verify_normalized_manifest(baseline)
+    if report.get("scope") != "research-only" or report.get("officially_verified") is not False or report.get("promotion_eligible") is not False:
+        raise ValueError("Invalid reproducibility scope")
+    if report.get("baseline_commit") != "19346963104553a4f87dcde01dd0ee848be01518" or report.get("workflow") != 287 or report.get("run_id") != 47070067500:
+        raise ValueError("Unexpected report provenance")
+    expected = {r["date"] for r in baseline["sessions"]}
+    dates = [r["date"] for r in report["sessions"]]
+    if len(dates) != len(expected) or set(dates) != expected or any(r.get("raw_peer_normalized_hashes_match") is not True for r in report["sessions"]):
+        raise ValueError("Incomplete reproducibility coverage")
+    def identity(r):
+        if type(r["sid"]) is not int or type(r["count"]) is not int:
+            raise ValueError("Invalid identity types")
+        return r["date"],r["sid"],r["symbol"],r["count"]
+    actual = sorted(identity(r) for r in report["matches"])
+    recorded = sorted(identity(dict(m,date=s["date"])) for s in baseline["sessions"] for m in s["matches"])
+    if actual != recorded:
+        raise ValueError("Reproducibility identity mismatch")
+    return len(dates)
+
+class ReproducibilityReportTests(unittest.TestCase):
+    def test_committed_report(self):
+        from pathlib import Path
+        import copy
+        root = Path(__file__).parent
+        report = json.loads((root/"ankit-reproducibility-results.json").read_bytes())
+        baseline = json.loads((root/"ankit-normalized-evidence.json").read_bytes())
+        self.assertEqual(verify_reproducibility_report(report,baseline),9)
+        for field,value in (("promotion_eligible",True),("run_id",0),("sessions",report["sessions"][:-1]),("matches",[])):
+            bad = copy.deepcopy(report)
+            bad[field] = value
+            with self.assertRaises(ValueError):
+                verify_reproducibility_report(bad,baseline)
+        bad = copy.deepcopy(report)
+        bad["sessions"][0]["raw_peer_normalized_hashes_match"] = False
+        with self.assertRaises(ValueError):
+            verify_reproducibility_report(bad,baseline)
+
 if __name__ == "__main__":
     unittest.main()
