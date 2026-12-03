@@ -1,8 +1,8 @@
 {
-  "checked_at": "2026-12-03T15:37:10.618636+00:00",
+  "checked_at": "2026-12-03T17:40:38.189143+00:00",
   "languages": {
     "en": {
-      "count": 1074,
+      "count": 1082,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
@@ -14,7 +14,7 @@
         },
         "Nepse Alpha": {
           "status": "reachable",
-          "new_unique": 2
+          "new_unique": 0
         },
         "Nepal Stock Exchange": {
           "status": "reachable",
@@ -30,7 +30,7 @@
         },
         "Share Hub": {
           "status": "reachable",
-          "new_unique": 11
+          "new_unique": 7
         },
         "Bizmandu": {
           "status": "reachable",
@@ -90,7 +90,7 @@
         },
         "Onlinekhabar": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Kantipur": {
           "status": "reachable",
@@ -178,8 +178,8 @@
           "new_unique": 0
         },
         "Banking Khabar": {
-          "status": "reachable",
-          "new_unique": 0
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
         },
         "Aarthik News": {
           "status": "reachable",
@@ -198,8 +198,8 @@
           "new_unique": 0
         },
         "Onlinekhabar": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Kantipur": {
           "status": "reachable",
