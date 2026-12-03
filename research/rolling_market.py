@@ -99,9 +99,10 @@ def main():
             Path("rolling-status.json").write_text(json.dumps(dict(checked_at=now.isoformat(),sessions=days,missing_collection_labels=missing,failed_session=day,completed_sessions=list(files),officially_verified=False,status="blocked",reason=str(exc),signals=[],fallback="Preserve previously published dashboard; no new signals"),indent=2))
             raise
         reports.append(report)
-    flows=aggregate(files,days,confirmed_complete=True)
+    coverage={}
+    flows=aggregate(files,days,confirmed_complete=True,coverage=coverage)
     if sum(r["buy_quantity"] for r in flows)!=sum(r["quantity"] for r in reports): raise ValueError("Quantity mismatch")
     Path("floorsheet-audit.json").write_text(json.dumps(reports))
-    Path("broker-flow-report.json").write_text(json.dumps(dict(sessions=days,source="two reconciled third-party archives; not officially verified",independently_verified=False,signals=[],flows=flows)))
-    Path("rolling-status.json").write_text(json.dumps(dict(checked_at=now.isoformat(),sessions=days,missing_collection_labels=missing,officially_verified=False,status="reconciled",signals=[]),indent=2))
+    Path("broker-flow-report.json").write_text(json.dumps(dict(sessions=days,source="two reconciled third-party archives; not officially verified",independently_verified=False,signals=[],coverage=coverage,flows=flows)))
+    Path("rolling-status.json").write_text(json.dumps(dict(checked_at=now.isoformat(),sessions=days,missing_collection_labels=missing,officially_verified=False,status="reconciled",coverage=coverage,signals=[]),indent=2))
 if __name__=="__main__": main()
