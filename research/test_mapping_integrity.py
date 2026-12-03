@@ -74,5 +74,43 @@ class IntegrityTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             research_broker_flows(raw,digest,days,{d:v.replace(", 99,",", 100,") for d,v in sessions.items()},confirmed_complete=True)
 
+
+def promotion_candidates(observations, trusted_registry):
+    """Fail closed: registry is externally reviewed, never supplied by evidence."""
+    from collections import defaultdict
+    from datetime import date
+    groups = defaultdict(list)
+    for row in observations:
+        sid, symbol = row["sid"], row["symbol"]
+        if type(sid) is not int or sid <= 0 or not re.fullmatch(r"[A-Z0-9]+", symbol):
+            raise ValueError("Invalid identity")
+        date.fromisoformat(row["date"])
+        if not re.fullmatch(r"[0-9a-f]{64}", row["sha256"]):
+            raise ValueError("Invalid digest")
+        groups[sid].append(row)
+    result = {}
+    for sid, rows in groups.items():
+        if len({r["symbol"] for r in rows}) != 1:
+            continue
+        approved = [r for r in rows if (r["provider"], r["sha256"]) in trusted_registry]
+        origins = {trusted_registry[(r["provider"], r["sha256"])] for r in approved}
+        if len(origins) >= 2 and len({r["date"] for r in approved}) >= 2 and len({r["sha256"] for r in approved}) >= 2:
+            result[sid] = rows[0]["symbol"]
+    return result
+
+class ProvenanceTests(unittest.TestCase):
+    def test_gate(self):
+        a = dict(sid=99,symbol="ABC",date="2026-11-20",provider="a",sha256="a"*64)
+        b = dict(a,date="2026-11-30",provider="b",sha256="b"*64)
+        registry = {("a","a"*64):"origin-a",("b","b"*64):"origin-b"}
+        self.assertEqual(promotion_candidates([a,b],registry),{99:"ABC"})
+        self.assertEqual(promotion_candidates([a,b],{}),{})
+        self.assertEqual(promotion_candidates([a,b],dict(registry, **{} ) | {("b","b"*64):"origin-a"}),{})
+        self.assertEqual(promotion_candidates([a,dict(b,symbol="XYZ")],registry),{})
+        self.assertEqual(promotion_candidates([a,dict(b,date=a["date"])],registry),{})
+        self.assertEqual(promotion_candidates([a,a],registry),{})
+        with self.assertRaises(ValueError):
+            promotion_candidates([dict(a,sha256="bad")],registry)
+
 if __name__ == "__main__":
     unittest.main()
