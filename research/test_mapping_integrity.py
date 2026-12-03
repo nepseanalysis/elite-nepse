@@ -75,6 +75,12 @@ class IntegrityTests(unittest.TestCase):
             research_broker_flows(raw,digest,days,{d:v.replace(", 99,",", 100,") for d,v in sessions.items()},confirmed_complete=True)
 
 
+def reviewed_origin(entry):
+    origin = entry.get("origin")
+    if not isinstance(origin,str) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*",origin):
+        raise ValueError("Invalid canonical reviewed origin")
+    return origin
+
 def promotion_candidates(observations, trusted_registry, raw_evidence):
     """Fail closed: registry is externally reviewed, never supplied by evidence."""
     from collections import defaultdict
@@ -112,7 +118,9 @@ def promotion_candidates(observations, trusted_registry, raw_evidence):
                 peer_entry = trusted_registry.get(peer)
                 if not isinstance(peer_entry, dict) or peer_entry.get("kind") != "contract-id-source" or peer_entry.get("authorized") is not True or entry.get("authorized") is not True:
                     raise ValueError("Unapproved contract source")
-                if not peer_entry.get("origin") or not entry.get("origin") or peer_entry["origin"] == entry["origin"]:
+                if entry.get("namespace") != "nepse-security-id" or peer_entry.get("namespace") != "nepse-security-id":
+                    raise ValueError("Security ID namespace mismatch")
+                if reviewed_origin(peer_entry) == reviewed_origin(entry):
                     raise ValueError("Contract sources lack distinct reviewed origins")
                 if peer_entry.get("date") != row["date"]:
                     raise ValueError("Contract peer date mismatch")
@@ -137,7 +145,7 @@ def promotion_candidates(observations, trusted_registry, raw_evidence):
         if len({r["symbol"] for r in rows} | references[sid]) != 1:
             continue
         approved = [r for r in rows if ((r["provider"],r["sha256"]),sid,r["symbol"],r["date"]) in verified]
-        origins = {trusted_registry[(r["provider"], r["sha256"])]["origin"] for r in approved}
+        origins = {reviewed_origin(trusted_registry[(r["provider"], r["sha256"])]) for r in approved}
         if len(origins) >= 2 and len({r["date"] for r in approved}) >= 2 and len({r["sha256"] for r in approved}) >= 2:
             result[sid] = rows[0]["symbol"]
     return result
@@ -152,8 +160,8 @@ class ProvenanceTests(unittest.TestCase):
             key = (f"source-{i}",hashlib.sha256(a).hexdigest())
             peer = ("id-source",hashlib.sha256(b).hexdigest())
             raw.update({key:a,peer:b})
-            registry[key] = dict(origin=f"origin-{i}",kind="dual-contract",peer=peer,identities=[(99,"ABC",day)],authorized=True,format="csv",normalized_sha256=key[1])
-            registry[peer] = dict(origin="id-origin",kind="contract-id-source",authorized=True,date=day)
+            registry[key] = dict(origin=f"origin-{i}",kind="dual-contract",peer=peer,identities=[(99,"ABC",day)],authorized=True,namespace="nepse-security-id",format="csv",normalized_sha256=key[1])
+            registry[peer] = dict(origin="id-origin",kind="contract-id-source",authorized=True,namespace="nepse-security-id",date=day)
             rows.append(dict(sid=99,symbol="ABC",date=day,provider=key[0],sha256=key[1]))
         self.assertEqual(promotion_candidates(rows,registry,raw),{99:"ABC"})
         first = registry[next(iter(registry))]
@@ -163,6 +171,11 @@ class ProvenanceTests(unittest.TestCase):
                 promotion_candidates(rows,dict(registry, **{}) | {peer_key:altered},raw)
         with self.assertRaises(ValueError):
             promotion_candidates(rows,registry | {next(iter(registry)):dict(first,normalized_sha256="0"*64)},raw)
+        second_key = (rows[1]["provider"],rows[1]["sha256"])
+        self.assertEqual(promotion_candidates(rows,registry | {second_key:dict(registry[second_key],origin=first["origin"])},raw),{})
+        for altered in (dict(registry[peer_key],namespace="vendor-local"),dict(registry[peer_key],origin=" ID-Origin ")):
+            with self.assertRaises(ValueError):
+                promotion_candidates(rows,registry | {peer_key:altered},raw)
         broken = dict(raw)
         broken.pop(tuple(registry[next(iter(registry))]["peer"]))
         with self.assertRaises(ValueError):
@@ -183,7 +196,7 @@ class ProvenanceTests(unittest.TestCase):
         b = json.dumps(dict(date=day,columns=["contractId","stockId","buyer","seller","qty","rate","amount","time"],transactions=[[contract,99,1,2,10,20,200,""]])).encode()
         key, peer = ("parquet",hashlib.sha256(a).hexdigest()),("id-source",hashlib.sha256(b).hexdigest())
         row = dict(sid=99,symbol="ABC",date=day,provider=key[0],sha256=key[1])
-        registry = {key:dict(origin="a",kind="dual-contract",peer=peer,identities=[(99,"ABC",day)],authorized=True,format="ankit-parquet",normalized_sha256=hashlib.sha256(normalized).hexdigest()),peer:dict(origin="b",kind="contract-id-source",authorized=True,date=day)}
+        registry = {key:dict(origin="a",kind="dual-contract",peer=peer,identities=[(99,"ABC",day)],authorized=True,namespace="nepse-security-id",format="ankit-parquet",normalized_sha256=hashlib.sha256(normalized).hexdigest()),peer:dict(origin="b",kind="contract-id-source",authorized=True,namespace="nepse-security-id",date=day)}
         raw = {key:a,peer:b}
         self.assertEqual(promotion_candidates([row],registry,raw),{})
         with self.assertRaises(ValueError):
