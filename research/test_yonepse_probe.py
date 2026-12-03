@@ -31,3 +31,22 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(quarantine(raw,d["date"],{})[0],[])
         for mapping in ({True:"ABC"},{131:"ABC",2827:"ABC"},{131:"?"}):
             with self.assertRaises(ValueError): quarantine(raw,d["date"],mapping)
+
+    def test_provenance_broker_quarantine(self):
+        from research_broker_mapping import provenance_broker_flows
+        days=["2026-11-20","2026-11-23","2026-11-24"]
+        raw={}
+        for day in days:
+            d=self.fixture()
+            d["date"]=day
+            d["transactions"][0][0]=int(day.replace("-","")+"001")
+            d["transactions"][0][1]=2827
+            raw[day]=json.dumps(d).encode()
+        result=provenance_broker_flows([],{}, {},days,raw,confirmed_complete=True)
+        self.assertEqual(result["status"],"blocked-unresolved-identities")
+        self.assertEqual(result["flows"],[])
+        self.assertEqual(result["signals"],[])
+        self.assertFalse(result["signal_eligible"])
+        self.assertEqual(sum(r["quarantined_contracts"] for r in result["coverage"]),3)
+        with self.assertRaises(ValueError):
+            provenance_broker_flows([],{}, {},days,raw)
