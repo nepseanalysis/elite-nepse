@@ -14,6 +14,7 @@ jobs:
         run: |
           git fetch --no-tags --depth=1 origin cf94bc784eda410e95cbeb183c0ee30498d54de0
           git show cf94bc784eda410e95cbeb183c0ee30498d54de0:research/security-mapping-evidence.json > /tmp/pinned-evidence.json
+          echo '8ca969fc61c86e714f0de5c40d069e4576e800ababb259e8702b80139f43a273  /tmp/pinned-evidence.json' | sha256sum --check
           sha256sum /tmp/pinned-evidence.json
           cmp /tmp/pinned-evidence.json research/security-mapping-evidence.json
       - uses: actions/setup-python@v5
