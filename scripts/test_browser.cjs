@@ -7,23 +7,33 @@ const assert=require('node:assert/strict');
  const page=await browser.newPage({viewport,isMobile:viewport.width<500,hasTouch:viewport.width<500});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto('http://127.0.0.1:8765/index.html',{waitUntil:'domcontentloaded'});
- const tabs=await page.locator('nav .tab').evaluateAll(xs=>xs.map(x=>x.dataset.tab));
- assert.equal(tabs.length,14);
- for(const tab of tabs){
- if(viewport.width<500)await page.locator('#v12NavSelect').selectOption(tab);
- else await page.locator('nav .tab[data-tab="'+tab+'"]').click();
- assert.equal(await page.locator('#tab-'+tab).evaluate(x=>x.classList.contains('hidden')),false,tab);
+ const groups={
+  market:['market'], detail:['detail','wave'], brokers:['brokers','favourite','smart','corner'],
+  signals:['signals'], fundamental:['fundamental','evidence'], news:['news'],
+  portfolio:['portfolio'], performance:['performance','tools']
+ };
+ const modules=page.locator('#v12Modules button');
+ assert.deepEqual(await modules.evaluateAll(buttons=>buttons.map(button=>button.dataset.module)),Object.keys(groups));
+ async function openTab(module, tab=module){
+  const button=page.locator('#v12Modules [data-module="'+module+'"]');
+  await button.click();
+  if(tab!==module)await page.locator('#v12Tools [data-tab="'+tab+'"]').click();
+  assert.equal(await button.getAttribute('aria-current'),'page');
+  assert.equal(await page.locator('#tab-'+tab).evaluate(panel=>panel.classList.contains('hidden')),false,tab);
  }
- if(viewport.width<500)await page.locator('#v12NavSelect').selectOption('detail');
- else await page.locator('nav .tab[data-tab="detail"]').click();
+ await page.waitForFunction(()=>document.querySelector('#overviewIndexDate').textContent.includes('Third-party archive'));
+ assert.match(await page.locator('#overviewIndex').textContent(),/[0-9]/);
+ await page.waitForFunction(()=>document.querySelector('#overviewBreadth').textContent.includes(' down'));
+ assert.match(await page.locator('#overviewBreadthDate').textContent(),/unchanged/);
+ for(const [module,tabs] of Object.entries(groups))for(const tab of tabs)await openTab(module,tab);
+ await openTab('detail');
  const toggles=page.locator('#v11Toggles');
  const before=await toggles.evaluate(x=>x.hidden);
  await page.locator('#chartIndicators').click();
  assert.notEqual(await toggles.evaluate(x=>x.hidden),before);
  assert.ok(await page.locator('#v11Canvas').isVisible());
  // Functional acceptance with explicitly synthetic fixtures.
- if(viewport.width<500)await page.locator('#v12NavSelect').selectOption('tools');
- else await page.locator('nav .tab[data-tab="tools"]').click();
+ await openTab('performance','tools');
  const form=page.locator('#v12PlanForm');
  for(const [name,value] of Object.entries({capital:'100000',entry:'500',stop:'480',risk:'1',fee:'0'}))await form.locator('[name="'+name+'"]').fill(value);
  await form.locator('[name="target"]').selectOption('5');
@@ -56,8 +66,7 @@ const assert=require('node:assert/strict');
  assert.equal(await page.locator('#v12BrokerRows tr').count(),0);
  console.log('Risk planner and eight unverified broker windows blocked as required',viewport);
  // Portfolio persistence and missing quote safety.
- if(viewport.width<500)await page.locator('#v12NavSelect').selectOption('portfolio');
- else await page.locator('nav .tab[data-tab="portfolio"]').click();
+ await openTab('portfolio');
  await page.locator('#pfSymbol').fill('V12TESTUNKNOWN');
  await page.locator('#pfQty').fill('10');
  await page.locator('#pfCost').fill('500');
@@ -66,15 +75,13 @@ const assert=require('node:assert/strict');
  assert.match(await page.locator('#portfolioTable tfoot').textContent(),/Unavailable/);
  await page.route('**/docs/api/latest.json', route => route.abort());
  await page.reload({waitUntil:'domcontentloaded'});
- if(viewport.width<500)await page.locator('#v12NavSelect').selectOption('portfolio');
- else await page.locator('nav .tab[data-tab="portfolio"]').click();
+ await openTab('portfolio');
  await page.locator('#portfolioTable').getByText('V12TESTUNKNOWN',{exact:true}).waitFor();
  assert.match(await page.locator('#portfolioTable').textContent(),/Price unavailable/);
  await page.unroute('**/docs/api/latest.json');
  await page.locator('#portfolioTable tr').filter({hasText:'V12TESTUNKNOWN'}).getByRole('button',{name:'Remove'}).click();
  assert.match(await page.locator('#portfolioTable').textContent(),/No holdings yet/);
- if(viewport.width<500)await page.locator('#v12NavSelect').selectOption('detail');
- else await page.locator('nav .tab[data-tab="detail"]').click();
+ await openTab('detail');
  const range=page.locator('#v11Range');
  await range.selectOption('120');
  await page.locator('#v12ZoomIn').click();
@@ -84,12 +91,12 @@ const assert=require('node:assert/strict');
  console.log('Portfolio persistence, missing price safety and zoom controls passed',viewport);
  await page.locator('#v12Language').selectOption('ne');
  assert.equal(await page.locator('html').getAttribute('lang'),'ne');
- assert.equal(await page.locator('nav [data-tab="market"]').textContent(),'बजार');
- assert.equal(await page.locator('#v12NavSelect option[value="market"]').textContent(),'बजार');
+ assert.equal(await page.locator('nav [data-tab="market"]').textContent(),'बजार अवलोकन');
+ assert.equal(await page.locator('#v12Modules [data-module="market"]').textContent(),'बजार अवलोकन');
  await page.reload({waitUntil:'domcontentloaded'});
  assert.equal(await page.locator('#v12Language').inputValue(),'ne');
  await page.locator('#v12Language').selectOption('en');
- assert.equal(await page.locator('nav [data-tab="market"]').textContent(),'Market');
+ assert.equal(await page.locator('#v12Modules [data-module="market"]').textContent(),'Market Overview');
  const news=await page.evaluate(()=>{const item=(n,title='NEPSE market',url='https://example.com/'+n)=>({title,url,date:new Date(Date.now()-n*86400000).toISOString()});const rows=[item(1),item(29),item(31),item(364),item(366),item(-1),item(2,'Nifty India'),item(3,'NEPSE','http://example.com/3'),item(1)];return [nepalNews(rows).length,nepalNews(rows,30).length]});
  assert.deepEqual(news,[4,2]);
  console.log('Language persistence and news age filters passed',viewport);

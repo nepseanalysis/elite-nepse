@@ -21,15 +21,26 @@
     .signal-neutral { background: rgba(148,163,184,0.1); color: #94a3b8; }
   *{box-sizing:border-box}body{margin:0;line-height:1.5}header,nav{background:#0b1220;border-bottom:1px solid #334155}header,main,nav>div{padding:14px}main,header>div,nav>div{max-width:1280px;margin:auto}h1,h2,h3,h4,p{margin:0 0 8px}button,input,select{font:inherit;color:inherit;background:#172337;border:1px solid #475569;border-radius:8px;padding:8px 12px;max-width:100%}button{cursor:pointer}button:disabled{opacity:.5}a{color:#7dd3fc}.hidden{display:none!important}.flex{display:flex}.grid{display:grid;grid-template-columns:1fr;gap:12px}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-between{justify-content:space-between}.overflow-x-auto,.overflow-auto{overflow:auto}.tab{white-space:nowrap}.card{padding:14px;margin-bottom:12px;min-width:0;overflow:auto}.text-sm{font-size:14px}.text-xs{font-size:12px}.text-slate-400,.text-slate-500{color:#94a3b8}.text-emerald-400{color:#22c55e}.text-red-400{color:#ef4444}.text-amber-400{color:#fbbf24}.font-bold,.font-semibold{font-weight:700}.text-2xl{font-size:25px}.text-3xl{font-size:30px}.text-right{text-align:right}.text-center{text-align:center}.w-full{width:100%}table{border-collapse:collapse;min-width:100%;font-size:13px}td,th{padding:8px;border-bottom:1px solid #334155;white-space:nowrap}canvas{max-width:100%;width:100%;height:320px}.block{display:block}.gap-1,.gap-2,.gap-3,.gap-4,.gap-6{gap:8px}.mb-4,.mb-6{margin-bottom:16px}.mt-3,.mt-4{margin-top:12px}footer{padding:20px} @media(min-width:800px){[class*="md:grid-cols-2"],[class*="lg:grid-cols-2"]{grid-template-columns:repeat(2,minmax(0,1fr))}[class*="md:grid-cols-4"]{grid-template-columns:repeat(4,minmax(0,1fr))}}</style>
 <script>const safeStore={getItem(k){try{return window.localStorage.getItem(k)}catch{return null}},setItem(k,v){try{window.localStorage.setItem(k,v)}catch{}}};class Chart{constructor(c,config){this.c=c;const ctx=c.getContext('2d'),w=c.width=Math.max(300,c.clientWidth),h=c.height=320;const ds=config.data.datasets,values=ds.flatMap(d=>d.data.filter(v=>typeof v==='number'&&Number.isFinite(v)));let lo=Math.min(...values),hi=Math.max(...values);if(hi===lo)hi=lo+1;const x=i=>45+i*(w-60)/Math.max(1,config.data.labels.length-1),y=v=>h-35-(v-lo)/(hi-lo)*(h-65);ctx.font='11px sans-serif';for(let i=0;i<5;i++){let v=lo+(hi-lo)*i/4;ctx.fillStyle='#94a3b8';ctx.fillText(v.toFixed(1),0,y(v));ctx.strokeStyle='#334155';ctx.beginPath();ctx.moveTo(45,y(v));ctx.lineTo(w-10,y(v));ctx.stroke()}for(const d of ds){ctx.strokeStyle=d.borderColor||'#94a3b8';ctx.lineWidth=d.borderWidth||2;ctx.setLineDash(d.borderDash||[]);ctx.beginPath();let started=false;d.data.forEach((v,i)=>{if(v==null){if(!d.spanGaps)started=false;return}if(started)ctx.lineTo(x(i),y(v));else ctx.moveTo(x(i),y(v));started=true});ctx.stroke();ctx.setLineDash([]);if(d.pointRadius) d.data.forEach((v,i)=>{if(v==null)return;ctx.fillStyle=d.borderColor;ctx.beginPath();ctx.arc(x(i),y(v),d.pointRadius,0,Math.PI*2);ctx.fill()})}ctx.fillStyle='#94a3b8';ctx.fillText('Historical / projected price (NPR)',45,h-8)}destroy(){this.c.getContext('2d').clearRect(0,0,this.c.width,this.c.height)}};</script><style>nav>div{display:flex;overflow-x:auto;gap:6px}nav .tab{flex:none}header h1{font-size:20px}button:hover{border-color:#22c55e}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #38bdf8}.v11chart{background:#101827}.v11chart label{font-size:12px}.v11chart canvas{display:block;max-width:100%}#v11Metrics>div{padding:9px;background:#0b1220;border:1px solid #263449;border-radius:8px}#v11Toggles{margin:12px 0}#v11Toggles label{padding:5px 8px;border:1px solid #334155;border-radius:6px} @media(max-width:600px){header,main{padding:9px}#impactBar button{padding:5px;font-size:11px}#v11Canvas{height:420px!important}.card{padding:10px}}</style><style>#chartShell{background:#fff;color:#20242c;padding:0;overflow:hidden;border:1px solid #dfe3eb}#chartShell button,#chartShell select,#chartShell input{background:white;color:#20242c;border:0;border-radius:0;padding:9px;font-size:14px}#chartShell button:hover{background:#eef2fa}#chartShell input#detailSymbol{width:115px;font-weight:bold}#chartShell .chartbar{display:flex;align-items:center;gap:4px;overflow:auto;border-bottom:1px solid #dfe3eb;white-space:nowrap}#chartShell .chartbody{display:flex}#chartTools{display:flex;flex-direction:column;border-right:1px solid #dfe3eb;width:44px;flex-shrink:0}#chartTools button{font-size:23px}#chartTools button.active{color:#2962ff;background:#edf3ff}#chartShell .chartplot{flex:1;min-width:0;position:relative}#chartLegend{font-size:18px;padding:8px 12px 0}#chartQuote{padding:0 12px;font-size:16px}#v11Hover{font-size:11px;padding:0 12px;min-height:16px;margin:0}#chartShell #v11Canvas{width:100%;height:480px;touch-action:pan-y}#chartShell #v11Toggles[hidden]{display:none}#chartShell #v11Toggles label{border:1px solid #ddd}#chartShell #v11Status{font-size:11px;padding:8px;color:#64748b}#chartShell #v11Metrics>div{background:#f7f8fa;border-color:#ddd;color:#333}#chartShell:fullscreen{overflow:auto}#chartShell:fullscreen #v11Canvas{height:70vh!important}</style><style>
-#v12NavSelect{display:none;width:100%;min-height:44px}
-nav .tab[aria-current="page"]{border-bottom:2px solid #22c55e}
+#v12Modules{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+#v12Modules button{padding:9px 6px;min-height:44px;font-size:13px;line-height:1.2;background:transparent;border-color:transparent}
+#v12Modules button[aria-current="page"]{color:#6ee7b7;background:#15342f;border-color:#286150}
+#v12Tools{display:flex;flex-wrap:wrap;gap:6px;padding-top:0;overflow:visible}
+#v12Tools[hidden],#v12Tools [hidden]{display:none}
+#v12Tools .tab{padding:7px 10px;white-space:normal}
+#v12Tools .tab[aria-current="page"]{border-color:#22c55e;color:#6ee7b7}
+.market-hero{padding:24px;border:1px solid #2b444a;border-radius:14px;background:linear-gradient(115deg,#142b30,#121b2d 75%);margin-bottom:16px}
+.market-hero h2{font-size:clamp(24px,4vw,36px);margin-bottom:5px}
+.market-hero a{color:#a7f3d0}
+.market-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.market-summary dd{margin:4px 0;color:#e2e8f0;font-size:20px;font-weight:700}
+.market-summary small{display:block;color:#a5b5cb}
+@media(max-width:900px){#v12Modules,.market-summary{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:760px){
-nav>div{padding:8px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}
-nav .tab{display:none}
-nav .tab:is([data-tab="market"],[data-tab="detail"],[data-tab="smart"],[data-tab="portfolio"]){display:block;white-space:normal;padding:8px 3px;font-size:12px;min-height:44px}
-#v12NavSelect{display:block;grid-column:1/-1}
-#tab-market>div:first-child{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-#tab-market>div:first-child .card{margin-bottom:0}
+#v12Modules{padding:8px}
+.market-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+.market-hero{padding:16px}
+#tab-market>div:nth-of-type(2){grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#tab-market>div:nth-of-type(2) .card{margin-bottom:0}
 main .card{max-width:100%;min-width:0}
 main input:not([type=checkbox]):not([type=radio]),main select{font-size:16px;min-width:0}
 main button{min-height:40px}
@@ -65,8 +76,18 @@ main button{min-height:40px}
   </header>
 
   <!-- Navigation Tabs -->
-  <div class="max-w-7xl mx-auto px-4 py-2"><label for="v12Language">Language / भाषा </label><select id="v12Language" class="bg-slate-800 p-2 rounded"><option value="en">English</option><option value="ne">नेपाली</option></select></div><nav class="border-b border-slate-800 bg-slate-950">
-    <div class="max-w-7xl mx-auto px-4 flex gap-1 overflow-x-auto scroll-thin">
+  <div class="max-w-7xl mx-auto px-4 py-2"><label for="v12Language">Language / भाषा </label><select id="v12Language" class="bg-slate-800 p-2 rounded"><option value="en">English</option><option value="ne">नेपाली</option></select></div><nav aria-label="Dashboard modules" class="border-b border-slate-800 bg-slate-950">
+    <div id="v12Modules">
+      <button type="button" data-module="market" data-ne="बजार अवलोकन" aria-current="page">Market Overview</button>
+      <button type="button" data-module="detail" data-ne="नेप्से चार्ट">NEPSE Chart</button>
+      <button type="button" data-module="brokers" data-ne="कारोबार विश्लेषण">Floorsheet Intelligence</button>
+      <button type="button" data-module="signals" data-ne="कारोबार संकेत">Trading Signals</button>
+      <button type="button" data-module="fundamental" data-ne="सेयर अनुसन्धान">Stock Research</button>
+      <button type="button" data-module="news" data-ne="बजार समाचार">Market News</button>
+      <button type="button" data-module="portfolio" data-ne="पोर्टफोलियो र निगरानी सूची">Portfolio &amp; Watchlist</button>
+      <button type="button" data-module="performance" data-ne="रणनीति परीक्षण">Strategy Lab</button>
+    </div>
+    <div id="v12Tools" aria-label="Module tools" hidden>
       <button class="tab tab-active px-4 py-3 text-sm font-medium" data-tab="market">Market</button>
       <button class="tab px-4 py-3 text-sm font-medium text-slate-400" data-tab="detail">NEPSE Chart</button>
       <button class="tab px-4 py-3 text-sm font-medium text-slate-400" data-tab="signals">Signals</button>
@@ -77,11 +98,22 @@ main button{min-height:40px}
 <button class="tab px-4 py-3 text-sm text-slate-400 whitespace-nowrap" data-tab="smart">Smart Money Scanner</button>
 <button class="tab px-4 py-3 text-sm whitespace-nowrap" data-tab="corner">Aggressive Buying</button>
       <button class="tab px-4 py-3 text-sm font-medium text-slate-400" data-tab="tools">Elite Tools</button>
-    <button class="tab px-4 py-3 text-sm" data-tab="news">News &amp; Data Centre</button><button class="tab px-4 py-3 text-sm" data-tab="fundamental">Fundamental Analysis</button><button class="tab px-4 py-3 text-sm" data-tab="performance">Stock Performance</button><button class="tab px-4 py-3 text-sm" data-tab="evidence">Stock Reasons</button><select id="v12NavSelect" aria-label="Choose dashboard section"></select></div></nav><div style="max-width:1280px;margin:auto;padding:8px 14px"><a href="scanner.html" style="display:inline-block;padding:10px 14px;border:1px solid #475569;border-radius:8px">Professional Market Scanner</a></div>
+    <button class="tab px-4 py-3 text-sm" data-tab="news">News &amp; Data Centre</button><button class="tab px-4 py-3 text-sm" data-tab="fundamental">Fundamental Analysis</button><button class="tab px-4 py-3 text-sm" data-tab="performance">Stock Performance</button><button class="tab px-4 py-3 text-sm" data-tab="evidence">Stock Reasons</button></div></nav>
 
   <main class="max-w-7xl mx-auto px-4 py-6">
     <!-- MARKET TAB -->
     <section id="tab-market" class="tab-content">
+      <div class="market-hero">
+        <h2>Market Overview</h2>
+        <p>Market intelligence and trading research</p>
+        <a href="scanner.html">Open the professional market scanner</a>
+      </div>
+      <dl class="market-summary" aria-label="Archived market summary">
+        <div class="card p-4"><dt>NEPSE Index</dt><dd id="overviewIndex">—</dd><small id="overviewIndexDate">Awaiting archived benchmark</small></div>
+        <div class="card p-4"><dt>Total Turnover</dt><dd>—</dd><small>Verified market total unavailable</small></div>
+        <div class="card p-4"><dt>Market Sentiment</dt><dd id="overviewSentiment">—</dd><small id="overviewSentimentDate">Awaiting archived breadth</small></div>
+        <div class="card p-4"><dt>Market Breadth</dt><dd id="overviewBreadth">—</dd><small id="overviewBreadthDate">Awaiting archived snapshot</small></div>
+      </dl>
       <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
         <div class="card p-4">
           <p class="text-xs text-slate-400 mb-1">Symbols Traded</p>
@@ -874,11 +906,75 @@ $('chartIndicators').onclick=()=>{$('v11Toggles').hidden=!$('v11Toggles').hidden
 })();
 
 </script><script>
-(()=>{const menu=document.getElementById('v12NavSelect'),tabs=[...document.querySelectorAll('nav .tab')];if(!menu||!tabs.length)return;
-for(const tab of tabs){menu.add(new Option(tab.textContent.trim(),tab.dataset.tab));}
-function sync(){const active=tabs.find(t=>t.classList.contains('tab-active'));if(!active)return;menu.value=active.dataset.tab;for(const t of tabs){if(t===active)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')}}
-menu.addEventListener('change',()=>tabs.find(t=>t.dataset.tab===menu.value)?.click());for(const t of tabs)t.addEventListener('click',sync);sync();
+(() => {
+  const modules = [...document.querySelectorAll('#v12Modules button')];
+  const tools = document.getElementById('v12Tools');
+  const tabs = [...tools.querySelectorAll('.tab')];
+  const groups = {
+    market: ['market'], detail: ['detail', 'wave'],
+    brokers: ['brokers', 'favourite', 'smart', 'corner'], signals: ['signals'],
+    fundamental: ['fundamental', 'evidence'], news: ['news'],
+    portfolio: ['portfolio'], performance: ['performance', 'tools']
+  };
+  function sync() {
+    const active = tabs.find(tab => tab.classList.contains('tab-active'));
+    if (!active) return;
+    const group = Object.keys(groups).find(key => groups[key].includes(active.dataset.tab));
+    tools.hidden = groups[group].length === 1;
+    for (const tab of tabs) {
+      tab.hidden = !groups[group].includes(tab.dataset.tab);
+      if (tab === active) tab.setAttribute('aria-current', 'page');
+      else tab.removeAttribute('aria-current');
+    }
+    for (const module of modules) {
+      if (module.dataset.module === group) module.setAttribute('aria-current', 'page');
+      else module.removeAttribute('aria-current');
+    }
+  }
+  for (const module of modules) {
+    module.addEventListener('click', () => tabs.find(tab => tab.dataset.tab === module.dataset.module).click());
+  }
+  for (const tab of tabs) tab.addEventListener('click', sync);
+  sync();
 })();
+
+async function loadMarketOverview() {
+  const get = async path => {
+    const response = await fetch(path);
+    if (!response.ok) throw Error('Archive unavailable');
+    return response.json();
+  };
+  const set = (id, value) => { document.getElementById(id).textContent = value; };
+  const datePattern = /^\d{4}-\d{2}-\d{2}$/;
+  try {
+    const benchmark = await get('research/benchmark_nepse.json');
+    const row = benchmark.rows.at(-1);
+    if (!datePattern.test(row?.date) || !Number.isFinite(row.ltp) || row.ltp <= 0) throw Error('Invalid benchmark');
+    set('overviewIndex', row.ltp.toLocaleString('en', {minimumFractionDigits: 2, maximumFractionDigits: 2}));
+    set('overviewIndexDate', row.date + ' · Third-party archive');
+  } catch {
+    set('overviewIndexDate', 'Archived benchmark unavailable');
+  }
+  try {
+    const snapshot = await get('data/latest.json');
+    const rows = Object.values(snapshot).filter(row => datePattern.test(row?.date) &&
+      row.percent_change != null && String(row.percent_change).trim() !== '' &&
+      Number.isFinite(Number(row.percent_change)) && Number(row.ltp) > 0);
+    const date = rows.map(row => row.date).sort().at(-1);
+    const current = rows.filter(row => row.date === date);
+    if (!current.length) throw Error('No archived breadth');
+    const up = current.filter(row => Number(row.percent_change) > 0).length;
+    const down = current.filter(row => Number(row.percent_change) < 0).length;
+    set('overviewSentiment', up > down ? 'Positive breadth' : up < down ? 'Negative breadth' : 'Balanced breadth');
+    set('overviewSentimentDate', date + ' · Based on archived breadth');
+    set('overviewBreadth', up + ' up / ' + down + ' down');
+    set('overviewBreadthDate', date + ' · ' + (current.length - up - down) + ' unchanged');
+  } catch {
+    set('overviewSentimentDate', 'Archived breadth unavailable');
+    set('overviewBreadthDate', 'Archived snapshot unavailable');
+  }
+}
+loadMarketOverview();
 </script><script>
 (()=>{const f=document.getElementById('v12PlanForm'),out=document.getElementById('v12PlanResult');f.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(f),[c,p,z,r,t,b]=['capital','entry','stop','risk','target','fee'].map(k=>Number(d.get(k)));if(![c,p,z,r,t,b].every(Number.isFinite)||!(c>0&&p>z&&z>0&&r>0&&r<=100&&t>0&&b>=0&&b<100)){out.textContent='Invalid assumptions: stop must be below entry.';return}const cost=p*(1+b/100),loss=cost-z*(1-b/100),q=Math.max(0,Math.floor(Math.min(c/cost,c*r/100/loss))),target=p*(1+t/100),profit=q*(target*(1-b/100)-cost);if(![q,target,profit,q*loss].every(Number.isFinite)||!Number.isSafeInteger(q)){out.textContent='Inputs outside supported range.';return}out.textContent='Research only | Shares: '+q+' | Target: NPR '+target.toFixed(2)+' | Capital used: NPR '+(q*cost).toFixed(2)+' | Estimated loss: NPR '+(q*loss).toFixed(2)+' | Estimated net gain before tax: NPR '+profit.toFixed(2)+' | Reward/risk: '+(q?(profit/(q*loss)).toFixed(2):'N/A');});})();
 </script><script>
@@ -893,7 +989,7 @@ let debounce;$('v12BrokerSymbol').addEventListener('input',()=>{if(manual)return
 refresh();setInterval(refresh,900000);
 })();
 </script><script>
-(()=>{const select=document.getElementById('v12Language'),tabs=[...document.querySelectorAll('nav .tab[data-tab]')],ne={"market":"बजार","detail":"नेप्से चार्ट","signals":"संकेतहरू","brokers":"दलालहरू","portfolio":"पोर्टफोलियो","wave":"इलियट पूर्वानुमान","favourite":"दलालको रोजाइ","smart":"स्मार्ट मनी स्क्यानर","corner":"आक्रामक खरिद","tools":"विश्लेषण उपकरण","news":"समाचार तथा तथ्याङ्क","fundamental":"आधारभूत विश्लेषण","performance":"सेयर प्रदर्शन","evidence":"सेयरका आधारहरू"},en=Object.fromEntries(tabs.map(t=>[t.dataset.tab,t.textContent]));const headings=[...document.querySelectorAll('main section.tab-content')].map(section=>({key:section.id.slice(4),el:section.querySelector('h2')})).filter(x=>x.el&&ne[x.key]).map(x=>({...x,original:x.el.textContent}));function apply(lang){lang=lang==='ne'?'ne':'en';select.value=lang;document.documentElement.lang=lang;for(const t of tabs)t.textContent=(lang==='ne'?ne:en)[t.dataset.tab];for(const o of document.querySelectorAll('#v12NavSelect option'))if(en[o.value])o.textContent=(lang==='ne'?ne:en)[o.value];for(const h of headings)h.el.textContent=lang==='ne'?ne[h.key]:h.original;try{localStorage.setItem('v12Language',lang)}catch{}}let saved='en';try{saved=localStorage.getItem('v12Language')||'en'}catch{}select.addEventListener('change',()=>apply(select.value));apply(saved);})();
+(()=>{const select=document.getElementById('v12Language'),tabs=[...document.querySelectorAll('nav .tab[data-tab]')],ne={"market":"बजार अवलोकन","detail":"नेप्से चार्ट","signals":"संकेतहरू","brokers":"दलालहरू","portfolio":"पोर्टफोलियो","wave":"इलियट पूर्वानुमान","favourite":"दलालको रोजाइ","smart":"स्मार्ट मनी स्क्यानर","corner":"आक्रामक खरिद","tools":"विश्लेषण उपकरण","news":"समाचार तथा तथ्याङ्क","fundamental":"आधारभूत विश्लेषण","performance":"सेयर प्रदर्शन","evidence":"सेयरका आधारहरू"},en=Object.fromEntries(tabs.map(t=>[t.dataset.tab,t.textContent]));const modules=[...document.querySelectorAll('#v12Modules button')].map(el=>({el,en:el.textContent}));const headings=[...document.querySelectorAll('main section.tab-content')].map(section=>({key:section.id.slice(4),el:section.querySelector('h2')})).filter(x=>x.el&&ne[x.key]).map(x=>({...x,original:x.el.textContent}));function apply(lang){lang=lang==='ne'?'ne':'en';select.value=lang;document.documentElement.lang=lang;for(const t of tabs)t.textContent=(lang==='ne'?ne:en)[t.dataset.tab];for(const m of modules)m.el.textContent=lang==='ne'?m.el.dataset.ne:m.en;for(const h of headings)h.el.textContent=lang==='ne'?ne[h.key]:h.original;try{localStorage.setItem('v12Language',lang)}catch{}}let saved='en';try{saved=localStorage.getItem('v12Language')||'en'}catch{}select.addEventListener('change',()=>apply(select.value));apply(saved);})();
 </script><script>
 (()=>{const $=id=>document.getElementById(id);let data=null;const price=v=>v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v))&&Number(v)>0?Number(v).toFixed(2):'—';$('v12ScanLoad').addEventListener('click',async()=>{const btn=$('v12ScanLoad'),body=$('v12ScanRows'),status=$('v12ScanStatus');btn.disabled=true;body.replaceChildren();try{if(!data){const res=await fetch('research/scanner-dashboard.json',{cache:'no-store'});if(!res.ok)throw Error('Snapshot unavailable');const j=await res.json();if(!Array.isArray(j.brokers)||!/^\d{4}-\d{2}-\d{2}$/.test(j.market?.as_of)||j.market.officially_verified!==false)throw Error('Unexpected snapshot');data=j;}const sym=$('v12ScanSymbol').value.trim().toUpperCase();const rows=data.brokers.filter(x=>x.symbol===sym&&/^\d+$/.test(String(x.broker))&&[x.buy_quantity,x.sell_quantity,x.net_quantity].every(Number.isSafeInteger)&&x.buy_quantity>=0&&x.sell_quantity>=0&&x.net_quantity===x.buy_quantity-x.sell_quantity).sort((a,b)=>Math.abs(b.net_quantity)-Math.abs(a.net_quantity));for(const x of rows){const tr=document.createElement('tr');for(const v of [x.broker,x.buy_quantity,x.sell_quantity,x.net_quantity,price(x.average_buy_price),price(x.average_sell_price)]){const td=document.createElement('td');td.textContent=String(v);tr.append(td);}body.append(tr);}status.textContent='Historical snapshot '+data.market.as_of+' | '+rows.length+' broker records | Unverified — NO TRADE. Net transactions are not holdings. '+(rows.length&&rows.every(x=>x.identity_complete===true)?'Identity checks reported complete; independent verification still required.':'Security identity coverage incomplete or unavailable; broker signals disabled.');}catch(e){status.textContent='Snapshot unavailable or invalid — NO TRADE.';}finally{btn.disabled=false;}});})();
 </script>
