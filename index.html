@@ -248,7 +248,16 @@ main button{min-height:40px}
     // ========== STATE ==========
     let marketData = {};
     let sortedStocks = [];
-    let portfolio = []; try { portfolio = JSON.parse(safeStore.getItem('elitePortfolio') || '[]'); if(!Array.isArray(portfolio)) portfolio=[]; } catch {}
+    let portfolio = [];
+    try {
+      const saved = JSON.parse(safeStore.getItem('elitePortfolio') || '[]');
+      if (Array.isArray(saved)) {
+        portfolio = saved.filter(holding => holding &&
+          typeof holding.symbol === 'string' && /^[A-Z0-9_-]{1,24}$/.test(holding.symbol) &&
+          Number.isFinite(holding.qty) && holding.qty > 0 &&
+          Number.isFinite(holding.cost) && holding.cost > 0);
+      }
+    } catch {}
     let floorsheetIndex = [];
 
     const DATA_URL = 'https://samirwagle.github.io/Nepse-All-Scraper/docs/api/latest.json';
@@ -600,6 +609,8 @@ main button{min-height:40px}
           </tfoot>
         </table>`;
     }
+
+    renderPortfolio();
 
     // ========== ELITE TOOLS ==========
     function calcAD() {
