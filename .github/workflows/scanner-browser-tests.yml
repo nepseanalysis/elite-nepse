@@ -1,7 +1,7 @@
 name: V12 scanner browser tests
 on:
   push:
-    branches: [v12-pro-development]
+    branches: [v12-pro-development, v12-stable-integration]
     paths:
       - patterns.html
       - tests/patterns.spec.cjs
@@ -17,7 +17,7 @@ permissions:
   contents: read
 jobs:
   browser:
-    if: github.ref == 'refs/heads/v12-pro-development'
+    if: github.ref == 'refs/heads/v12-pro-development' || github.ref == 'refs/heads/v12-stable-integration'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
