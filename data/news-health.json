@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-04T21:57:17.394282+00:00",
+  "checked_at": "2026-12-04T22:59:31.610727+00:00",
   "languages": {
     "en": {
-      "count": 1278,
+      "count": 1279,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Mero Lagani": {
           "status": "reachable",
@@ -30,7 +30,7 @@
         },
         "Share Hub": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Bizmandu": {
           "status": "reachable",
@@ -98,7 +98,7 @@
         },
         "Kathmandu Post": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Nepal Rastra Bank": {
           "status": "reachable",
