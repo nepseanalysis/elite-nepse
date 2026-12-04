@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-04T18:38:14.818048+00:00",
+  "checked_at": "2026-12-04T19:47:59.259982+00:00",
   "languages": {
     "en": {
-      "count": 1266,
+      "count": 1267,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 1
         },
         "Mero Lagani": {
           "status": "reachable",
@@ -50,7 +50,7 @@
         },
         "Financial Notices": {
           "status": "reachable",
-          "new_unique": 2
+          "new_unique": 0
         },
         "Bizpati": {
           "status": "reachable",
