@@ -1,16 +1,16 @@
 {
-  "checked_at": "2026-12-04T17:40:11.894273+00:00",
+  "checked_at": "2026-12-04T18:38:14.818048+00:00",
   "languages": {
     "en": {
-      "count": 1264,
+      "count": 1266,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
-          "new_unique": 2
+          "new_unique": 0
         },
         "Mero Lagani": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Nepse Alpha": {
           "status": "reachable",
@@ -50,7 +50,7 @@
         },
         "Financial Notices": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 2
         },
         "Bizpati": {
           "status": "reachable",
@@ -86,7 +86,7 @@
         },
         "Insurance Khabar": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Onlinekhabar": {
           "status": "reachable",
@@ -198,8 +198,8 @@
           "new_unique": 0
         },
         "Onlinekhabar": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Kantipur": {
           "status": "reachable",
