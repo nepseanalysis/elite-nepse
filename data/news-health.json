@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-04T04:53:50.892076+00:00",
+  "checked_at": "2026-12-04T06:08:06.650776+00:00",
   "languages": {
     "en": {
-      "count": 1182,
+      "count": 1202,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
-          "new_unique": 2
+          "new_unique": 6
         },
         "Mero Lagani": {
           "status": "reachable",
@@ -17,8 +17,8 @@
           "new_unique": 0
         },
         "Nepal Stock Exchange": {
-          "status": "reachable",
-          "new_unique": 0
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
         },
         "Chukul": {
           "status": "reachable",
@@ -30,15 +30,15 @@
         },
         "Share Hub": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 13
         },
         "Bizmandu": {
           "status": "reachable",
           "new_unique": 0
         },
         "Artha Sarokar": {
-          "status": "reachable",
-          "new_unique": 0
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
         },
         "Arthapath": {
           "status": "reachable",
@@ -98,7 +98,7 @@
         },
         "Kathmandu Post": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Nepal Rastra Bank": {
           "status": "reachable",
@@ -111,11 +111,11 @@
       }
     },
     "ne": {
-      "count": 10,
+      "count": 12,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 2
         },
         "Mero Lagani": {
           "status": "reachable",
