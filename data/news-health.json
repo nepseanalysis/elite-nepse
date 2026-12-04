@@ -1,8 +1,8 @@
 {
-  "checked_at": "2026-12-04T20:58:13.460326+00:00",
+  "checked_at": "2026-12-04T21:57:17.394282+00:00",
   "languages": {
     "en": {
-      "count": 1274,
+      "count": 1278,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
@@ -30,7 +30,7 @@
         },
         "Share Hub": {
           "status": "reachable",
-          "new_unique": 5
+          "new_unique": 1
         },
         "Bizmandu": {
           "status": "reachable",
@@ -98,7 +98,7 @@
         },
         "Kathmandu Post": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 1
         },
         "Nepal Rastra Bank": {
           "status": "reachable",
