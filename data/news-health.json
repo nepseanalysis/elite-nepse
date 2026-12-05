@@ -1,8 +1,8 @@
 {
-  "checked_at": "2026-12-05T21:27:29.572603+00:00",
+  "checked_at": "2026-12-05T22:26:05.673041+00:00",
   "languages": {
     "en": {
-      "count": 1447,
+      "count": 1448,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
@@ -14,7 +14,7 @@
         },
         "Nepse Alpha": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Nepal Stock Exchange": {
           "status": "reachable",
@@ -90,7 +90,7 @@
         },
         "Onlinekhabar": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Kantipur": {
           "status": "reachable",
