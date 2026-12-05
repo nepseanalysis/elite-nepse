@@ -202,6 +202,8 @@ main button{min-height:40px}
         <div id="manualFloorsheetResults" hidden style="overflow-x:auto">
           <label for="manualFloorsheetSymbol">Stock</label>
           <select id="manualFloorsheetSymbol"></select>
+          <label for="manualFloorsheetBroker">Broker (buyer or seller)</label>
+          <select id="manualFloorsheetBroker"></select>
           <button type="button" id="manualFloorsheetExport">Download analysis CSV</button>
           <table class="w-full text-sm">
             <thead><tr><th scope="col">Date</th><th scope="col">Contracts</th><th scope="col">Shares</th><th scope="col">Turnover (NPR)</th></tr></thead>
@@ -854,6 +856,7 @@ function favCSV(text) {
   const status = document.getElementById('manualFloorsheetStatus');
   const results = document.getElementById('manualFloorsheetResults');
   const symbolSelect = document.getElementById('manualFloorsheetSymbol');
+  const brokerSelect = document.getElementById('manualFloorsheetBroker');
   const body = document.getElementById('manualFloorsheetRows');
   const aliases = {
     date: ['date', 'businessdate', 'tradedate'],
@@ -891,7 +894,7 @@ function favCSV(text) {
     total.amount += amount;
   }
 
-  function readFile(text, seen, next) {
+  function readFile(text, seen, next, brokerIds) {
     const rows = favCSV(text);
     const header = (rows.shift() || []).map(value => value.toLowerCase().replace(/[^a-z0-9]/g, ''));
     const columns = Object.fromEntries(Object.entries(aliases).map(([key, names]) =>
@@ -902,29 +905,43 @@ function favCSV(text) {
     for (const [index, row] of rows.entries()) {
       const get = name => (row[columns[name][0]] || '').trim();
       const day = get('date'), contract = get('contract'), symbol = get('symbol').toUpperCase();
+      const buyer = integer(get('buyer')), seller = integer(get('seller'));
       const quantity = integer(get('quantity')), rate = paisa(get('rate')), amount = paisa(get('amount'));
       const difference = quantity * rate - amount;
       const parsed = new Date(day + 'T00:00:00Z');
       if (row.length !== header.length || !/^\d{4}-\d{2}-\d{2}$/.test(day) ||
           !Number.isFinite(+parsed) || parsed.toISOString().slice(0, 10) !== day ||
           !/^\d{9,}$/.test(contract) || !contract.startsWith(day.replaceAll('-', '')) ||
-          !/^[A-Z0-9._/-]{1,30}$/.test(symbol) || integer(get('buyer')) <= 0n ||
-          integer(get('seller')) <= 0n || quantity <= 0n || rate <= 0n || amount <= 0n ||
+          !/^[A-Z0-9._/-]{1,30}$/.test(symbol) || buyer <= 0n ||
+          seller <= 0n || quantity <= 0n || rate <= 0n || amount <= 0n ||
           difference < -1n || difference > 1n) throw Error('Invalid trade at data row ' + (index + 1));
       if (seen.has(contract)) throw Error('Duplicate contract ' + contract);
       seen.add(contract);
-      if (!next.has(day)) next.set(day, {market: {contracts: 0, quantity: 0n, amount: 0n}, stocks: new Map()});
-      const {market, stocks} = next.get(day);
+      if (!next.has(day)) next.set(day, {market: {contracts: 0, quantity: 0n, amount: 0n}, stocks: new Map(), trades: []});
+      const {market, stocks, trades} = next.get(day);
       if (!stocks.has(symbol)) stocks.set(symbol, {contracts: 0, quantity: 0n, amount: 0n});
       addTrade(market, quantity, amount);
       addTrade(stocks.get(symbol), quantity, amount);
+      brokerIds.add(buyer);
+      brokerIds.add(seller);
+      trades.push({symbol, buyer, seller, quantity, amount});
     }
   }
 
   function selectedSessions() {
     const symbol = symbolSelect.value;
+    const broker = brokerSelect.value ? BigInt(brokerSelect.value) : null;
     return [...sessions].sort(([a], [b]) => a.localeCompare(b))
-      .map(([day, {market, stocks}]) => [day, symbol ? stocks.get(symbol) : market]);
+      .map(([day, {market, stocks, trades}]) => {
+        if (broker === null) return [day, symbol ? stocks.get(symbol) : market];
+        const total = {contracts: 0, quantity: 0n, amount: 0n};
+        for (const trade of trades) {
+          if ((!symbol || trade.symbol === symbol) && (trade.buyer === broker || trade.seller === broker)) {
+            addTrade(total, trade.quantity, trade.amount);
+          }
+        }
+        return [day, total.contracts ? total : undefined];
+      });
   }
 
   function formatTurnover(amount, grouped = false) {
@@ -947,6 +964,7 @@ function favCSV(text) {
   }
 
   symbolSelect.addEventListener('change', render);
+  brokerSelect.addEventListener('change', render);
   document.getElementById('manualFloorsheetTemplate').addEventListener('click', () => {
     downloadCsv('nepse-floorsheet-template.csv', 'date,contract_no,stock_symbol,buyer,seller,quantity,rate,amount\r\n');
   });
@@ -956,10 +974,10 @@ function favCSV(text) {
     const symbol = value.startsWith('-') ? "'" + value : value;
     const rows = selectedSessions().map(([day, selected]) => [
       day, symbol, selected?.contracts ?? '', selected?.quantity ?? '',
-      selected ? formatTurnover(selected.amount) : '', 'uploaded_rows_unverified',
+      selected ? formatTurnover(selected.amount) : '', 'uploaded_rows_unverified', brokerSelect.value,
     ].join(','));
     downloadCsv('nepse-floorsheet-analysis.csv',
-      ['date,stock_symbol,contract_count,quantity,turnover_npr,verification_status', ...rows].join('\r\n') + '\r\n');
+      ['date,stock_symbol,contract_count,quantity,turnover_npr,verification_status,broker_id', ...rows].join('\r\n') + '\r\n');
   });
   form.addEventListener('submit', async event => {
     event.preventDefault();
@@ -972,9 +990,9 @@ function favCSV(text) {
       if (files.reduce((sum, file) => sum + file.size, 0) > 30 * 1024 * 1024) {
         throw Error('Select no more than 30 MiB at a time');
       }
-      const seen = new Set(), next = new Map();
+      const seen = new Set(), next = new Map(), brokerIds = new Set();
       for (const file of files) {
-        try { readFile(await file.text(), seen, next); }
+        try { readFile(await file.text(), seen, next, brokerIds); }
         catch (error) { throw Error(file.name + ': ' + error.message); }
       }
       sessions = next;
@@ -982,6 +1000,10 @@ function favCSV(text) {
       for (const {stocks} of sessions.values()) for (const symbol of stocks.keys()) symbols.add(symbol);
       symbolSelect.replaceChildren(new Option('All uploaded stocks', ''));
       for (const symbol of [...symbols].sort()) symbolSelect.add(new Option(symbol, symbol));
+      brokerSelect.replaceChildren(new Option('All uploaded brokers', ''));
+      for (const broker of [...brokerIds].sort((a, b) => a < b ? -1 : 1)) {
+        brokerSelect.add(new Option(String(broker), String(broker)));
+      }
       render();
       results.hidden = false;
       status.textContent = seen.size.toLocaleString('en') + ' contracts across ' + sessions.size +

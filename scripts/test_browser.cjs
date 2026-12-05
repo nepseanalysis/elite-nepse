@@ -47,7 +47,7 @@ const {readFile}=require('node:fs/promises');
   'date,contract_no,stock_symbol,buyer,seller,quantity,rate,amount\r\n');
  const csvHeader='date,contract_no,stock_symbol,buyer,seller,quantity,rate,amount\n';
  const row1='2026-12-02,2026120201,TEST,41,16,2,100.05,200.10\n';
- const row2='2026-12-02,2026120202,OTHER,16,41,1,15.50,15.50\n';
+ const row2='2026-12-02,2026120202,OTHER,16,16,1,15.50,15.50\n';
  const upload=page.locator('#manualFloorsheetFiles');
  const submit=page.getByRole('button',{name:'Analyse files'});
  const uploadCsv=(name,rows)=>({name,mimeType:'text/csv',buffer:Buffer.from(csvHeader+rows)});
@@ -55,11 +55,21 @@ const {readFile}=require('node:fs/promises');
  await submit.click();
  await page.waitForFunction(()=>document.querySelector('#manualFloorsheetStatus').textContent.includes('2 contracts'));
  assert.match(await page.locator('#manualFloorsheetRows').textContent(),/215\.60/);
+ const broker=page.locator('#manualFloorsheetBroker');
+ await broker.selectOption('16');
+ assert.deepEqual(await page.locator('#manualFloorsheetRows td').allTextContents(),
+  ['2026-12-02','2','3','215.60']);
+ await broker.selectOption('41');
+ assert.deepEqual(await page.locator('#manualFloorsheetRows td').allTextContents(),
+  ['2026-12-02','1','2','200.10']);
+ await page.locator('#manualFloorsheetSymbol').selectOption('OTHER');
+ assert.deepEqual(await page.locator('#manualFloorsheetRows td').allTextContents(),
+  ['2026-12-02','—','—','—']);
  await page.locator('#manualFloorsheetSymbol').selectOption('TEST');
  assert.match(await page.locator('#manualFloorsheetRows').textContent(),/200\.10/);
  assert.equal(await downloadText('Download analysis CSV','nepse-floorsheet-analysis.csv'),
-  'date,stock_symbol,contract_count,quantity,turnover_npr,verification_status\r\n' +
-  '2026-12-02,TEST,1,2,200.10,uploaded_rows_unverified\r\n');
+  'date,stock_symbol,contract_count,quantity,turnover_npr,verification_status,broker_id\r\n' +
+  '2026-12-02,TEST,1,2,200.10,uploaded_rows_unverified,41\r\n');
  await upload.setInputFiles([uploadCsv('first.csv',row1),uploadCsv('duplicate.csv',row1)]);
  await submit.click();
  await page.waitForFunction(()=>document.querySelector('#manualFloorsheetStatus').textContent.includes('Duplicate contract'));
