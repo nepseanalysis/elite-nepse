@@ -188,7 +188,26 @@ main button{min-height:40px}
     </section>
 
     <!-- BROKERS TAB -->
-    <section id="tab-brokers" class="tab-content hidden"><div class="card p-4 mb-4"><h3 class="font-semibold">Three-session broker prices</h3><div class="rounded border border-slate-600 p-3 mb-3" id="v12IdentityCoverage"><h4 class="font-semibold">Security identity coverage</h4><p class="text-sm" role="status" id="v12CoverageStatus">Current session coverage unavailable — NO TRADE.</p><button id="v12CoverageLoad" class="bg-slate-700 p-2 rounded my-2">Refresh coverage</button><div id="v12CoverageRows" class="grid grid-cols-1 md:grid-cols-3 gap-2 text-sm"></div><p class="text-xs text-slate-400">Historical research mappings are not approved for live broker signals. Unresolved identities are excluded; complete provenance and session coverage are required.</p></div><p id="v12ScanStatus" role="status">Historical research only — NO TRADE.</p><label>Symbol <input id="v12ScanSymbol" value="NABIL" maxlength="24" class="bg-slate-900 p-2 rounded"></label> <button id="v12ScanLoad" class="bg-slate-700 p-2 rounded">Load snapshot</button><div class="overflow-x-auto"><table class="w-full text-sm"><thead><tr><th>Broker</th><th>Buy qty</th><th>Sell qty</th><th>Net qty</th><th>Avg buy NPR</th><th>Avg sell NPR</th></tr></thead><tbody id="v12ScanRows"></tbody></table></div></div>
+    <section id="tab-brokers" class="tab-content hidden">
+      <section class="card p-4 mb-4 space-y-3" aria-labelledby="manualFloorsheetTitle">
+        <h3 id="manualFloorsheetTitle" class="text-xl font-bold">Manual Floorsheet Upload</h3>
+        <p class="text-sm text-slate-400" id="manualFloorsheetHelp">Select one or more CSV files (30 MiB total). Include date (YYYY-MM-DD), contract_no, stock_symbol, buyer, seller, quantity, rate, and amount. Files are processed in this browser.</p>
+        <form id="manualFloorsheetForm" class="flex flex-wrap gap-2">
+          <label for="manualFloorsheetFiles">Floorsheet CSV files</label>
+          <input id="manualFloorsheetFiles" type="file" accept=".csv,text/csv" multiple required aria-describedby="manualFloorsheetHelp">
+          <button type="submit" class="bg-emerald-700">Analyse files</button>
+        </form>
+        <p id="manualFloorsheetStatus" role="status">Select floorsheet files to review.</p>
+        <div id="manualFloorsheetResults" hidden style="overflow-x:auto">
+          <label for="manualFloorsheetSymbol">Stock</label>
+          <select id="manualFloorsheetSymbol"></select>
+          <table class="w-full text-sm">
+            <thead><tr><th scope="col">Date</th><th scope="col">Contracts</th><th scope="col">Shares</th><th scope="col">Turnover (NPR)</th></tr></thead>
+            <tbody id="manualFloorsheetRows"></tbody>
+          </table>
+        </div>
+      </section>
+<div class="card p-4 mb-4"><h3 class="font-semibold">Three-session broker prices</h3><div class="rounded border border-slate-600 p-3 mb-3" id="v12IdentityCoverage"><h4 class="font-semibold">Security identity coverage</h4><p class="text-sm" role="status" id="v12CoverageStatus">Current session coverage unavailable — NO TRADE.</p><button id="v12CoverageLoad" class="bg-slate-700 p-2 rounded my-2">Refresh coverage</button><div id="v12CoverageRows" class="grid grid-cols-1 md:grid-cols-3 gap-2 text-sm"></div><p class="text-xs text-slate-400">Historical research mappings are not approved for live broker signals. Unresolved identities are excluded; complete provenance and session coverage are required.</p></div><p id="v12ScanStatus" role="status">Historical research only — NO TRADE.</p><label>Symbol <input id="v12ScanSymbol" value="NABIL" maxlength="24" class="bg-slate-900 p-2 rounded"></label> <button id="v12ScanLoad" class="bg-slate-700 p-2 rounded">Load snapshot</button><div class="overflow-x-auto"><table class="w-full text-sm"><thead><tr><th>Broker</th><th>Buy qty</th><th>Sell qty</th><th>Net qty</th><th>Avg buy NPR</th><th>Avg sell NPR</th></tr></thead><tbody id="v12ScanRows"></tbody></table></div></div>
       <div class="card p-4 mb-4">
         <h3 class="font-semibold mb-2">Broker Buy / Sell Analysis</h3>
         <p class="text-sm text-slate-400 mb-4">
@@ -826,6 +845,121 @@ function favCSV(text) {
  for(let i=0;i<text.length;i++){const c=text[i];if(c==='"'){if(quoted&&text[i+1]==='"'){field+='"';i++;}else quoted=!quoted;}else if(c===','&&!quoted){row.push(field);field='';}else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&text[i+1]==='\n')i++;row.push(field);if(row.some(x=>x.trim()))rows.push(row);row=[];field='';}else field+=c;}
  if(quoted)throw Error('Unclosed CSV quote');row.push(field);if(row.some(x=>x.trim()))rows.push(row);return rows;
 }
+
+(() => {
+  const form = document.getElementById('manualFloorsheetForm');
+  const input = document.getElementById('manualFloorsheetFiles');
+  const status = document.getElementById('manualFloorsheetStatus');
+  const results = document.getElementById('manualFloorsheetResults');
+  const symbolSelect = document.getElementById('manualFloorsheetSymbol');
+  const body = document.getElementById('manualFloorsheetRows');
+  const aliases = {
+    date: ['date', 'businessdate', 'tradedate'],
+    contract: ['contractno', 'contractid', 'contractnumber', 'transactionno', 'transactno'],
+    symbol: ['stocksymbol', 'symbol', 'securitysymbol'],
+    buyer: ['buyer', 'buyermemberid', 'buyerbroker'],
+    seller: ['seller', 'sellermemberid', 'sellerbroker'],
+    quantity: ['quantity', 'contractquantity', 'qty'],
+    rate: ['rate', 'raters', 'contractrate', 'price'],
+    amount: ['amount', 'amountrs', 'contractamount', 'calculatedamount'],
+  };
+  let sessions = new Map();
+
+  function integer(text) {
+    return /^(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)$/.test(text) ? BigInt(text.replaceAll(',', '')) : 0n;
+  }
+
+  function paisa(text) {
+    const match = /^([0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)(?:\.([0-9]{1,2})0*)?$/.exec(text);
+    return match ? integer(match[1]) * 100n + BigInt((match[2] || '').padEnd(2, '0')) : 0n;
+  }
+
+  function addTrade(total, quantity, amount) {
+    total.contracts++;
+    total.quantity += quantity;
+    total.amount += amount;
+  }
+
+  function readFile(text, seen, next) {
+    const rows = favCSV(text);
+    const header = (rows.shift() || []).map(value => value.toLowerCase().replace(/[^a-z0-9]/g, ''));
+    const columns = Object.fromEntries(Object.entries(aliases).map(([key, names]) =>
+      [key, header.map((name, index) => names.includes(name) ? index : -1).filter(index => index >= 0)]));
+    const invalid = Object.keys(columns).filter(key => columns[key].length !== 1);
+    if (invalid.length) throw Error('Missing or ambiguous columns: ' + invalid.join(', '));
+    if (!rows.length) throw Error('No trade rows');
+    for (const [index, row] of rows.entries()) {
+      const get = name => (row[columns[name][0]] || '').trim();
+      const day = get('date'), contract = get('contract'), symbol = get('symbol').toUpperCase();
+      const quantity = integer(get('quantity')), rate = paisa(get('rate')), amount = paisa(get('amount'));
+      const difference = quantity * rate - amount;
+      const parsed = new Date(day + 'T00:00:00Z');
+      if (row.length !== header.length || !/^\d{4}-\d{2}-\d{2}$/.test(day) ||
+          !Number.isFinite(+parsed) || parsed.toISOString().slice(0, 10) !== day ||
+          !/^\d{9,}$/.test(contract) || !contract.startsWith(day.replaceAll('-', '')) ||
+          !/^[A-Z0-9._/-]{1,30}$/.test(symbol) || integer(get('buyer')) <= 0n ||
+          integer(get('seller')) <= 0n || quantity <= 0n || rate <= 0n || amount <= 0n ||
+          difference < -1n || difference > 1n) throw Error('Invalid trade at data row ' + (index + 1));
+      if (seen.has(contract)) throw Error('Duplicate contract ' + contract);
+      seen.add(contract);
+      if (!next.has(day)) next.set(day, {market: {contracts: 0, quantity: 0n, amount: 0n}, stocks: new Map()});
+      const {market, stocks} = next.get(day);
+      if (!stocks.has(symbol)) stocks.set(symbol, {contracts: 0, quantity: 0n, amount: 0n});
+      addTrade(market, quantity, amount);
+      addTrade(stocks.get(symbol), quantity, amount);
+    }
+  }
+
+  function render() {
+    body.replaceChildren();
+    const symbol = symbolSelect.value;
+    for (const [day, {market, stocks}] of [...sessions].sort(([a], [b]) => a.localeCompare(b))) {
+      const row = body.insertRow();
+      const selected = symbol ? stocks.get(symbol) : market;
+      const values = selected ? [
+        selected.contracts.toLocaleString('en'),
+        selected.quantity.toLocaleString('en'),
+        (selected.amount / 100n).toLocaleString('en') + '.' + String(selected.amount % 100n).padStart(2, '0'),
+      ] : ['—', '—', '—'];
+      for (const value of [day, ...values]) row.insertCell().textContent = value;
+    }
+  }
+
+  symbolSelect.addEventListener('change', render);
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const files = [...input.files];
+    const submit = form.querySelector('button');
+    input.disabled = submit.disabled = true;
+    results.hidden = true;
+    status.textContent = 'Checking files…';
+    try {
+      if (files.reduce((sum, file) => sum + file.size, 0) > 30 * 1024 * 1024) {
+        throw Error('Select no more than 30 MiB at a time');
+      }
+      const seen = new Set(), next = new Map();
+      for (const file of files) {
+        try { readFile(await file.text(), seen, next); }
+        catch (error) { throw Error(file.name + ': ' + error.message); }
+      }
+      sessions = next;
+      const symbols = new Set();
+      for (const {stocks} of sessions.values()) for (const symbol of stocks.keys()) symbols.add(symbol);
+      symbolSelect.replaceChildren(new Option('All uploaded stocks', ''));
+      for (const symbol of [...symbols].sort()) symbolSelect.add(new Option(symbol, symbol));
+      render();
+      results.hidden = false;
+      status.textContent = seen.size.toLocaleString('en') + ' contracts across ' + sessions.size +
+        ' dated sessions. Totals reflect the uploaded rows. Independent verification is pending.';
+    } catch (error) {
+      sessions = new Map();
+      body.replaceChildren();
+      status.textContent = error.message;
+    } finally {
+      input.disabled = submit.disabled = false;
+    }
+  });
+})();
 function favAggregate(text,broker,totals){const rows=favCSV(text);if(!rows.length)throw Error('Empty CSV');const h=rows.shift().map(x=>x.replace(/^\uFEFF/,'').toLowerCase().replace(/[^a-z0-9]/g,''));const find=(re)=>h.findIndex(x=>re.test(x));const si=find(/^(stocksymbol|symbol|stock|scrip|scripsymbol|securitysymbol|stockname|security|ticker)$/),bi=find(/buyer/),se=find(/seller/),qi=find(/quantity|qty/);if([si,bi,se,qi].some(x=>x<0))throw Error('Missing symbol, buyer, seller or quantity columns');let valid=0;for(const r of rows){const sym=(r[si]||'').trim().toUpperCase(),q=Number((r[qi]||'').replace(/,/g,''));if(!/^[A-Z0-9._-]{1,30}$/.test(sym)||!Number.isFinite(q)||q<=0)continue;valid++;const b=favBrokerId(r[bi])===broker, sell=favBrokerId(r[se])===broker;if(!b&&!sell)continue;const a=totals.get(sym)||{sym,buy:0,sell:0,trades:0};if(b)a.buy+=q;if(sell)a.sell+=q;a.trades++;totals.set(sym,a);}if(!valid)throw Error('No valid trades in CSV');}
 let favResults=[];
 function favBrokerId(x){const m=String(x??'').trim().match(/^(?:broker\s*(?:no\.?|number|#)?\s*)?(\d+)(?:\s*[-:–].*|\s+.*)?$/i);return m?Number(m[1]):NaN;}
