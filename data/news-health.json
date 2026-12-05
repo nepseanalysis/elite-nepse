@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-05T11:00:13.197542+00:00",
+  "checked_at": "2026-12-05T11:57:28.675394+00:00",
   "languages": {
     "en": {
-      "count": 1421,
+      "count": 1423,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 1
         },
         "Mero Lagani": {
           "status": "reachable",
@@ -29,8 +29,8 @@
           "new_unique": 0
         },
         "Share Hub": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 1
         },
         "Bizmandu": {
           "status": "reachable",
@@ -49,16 +49,16 @@
           "new_unique": 0
         },
         "Financial Notices": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Bizpati": {
           "status": "reachable",
           "new_unique": 0
         },
         "Bikash News": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Arthasansar": {
           "status": "reachable",
@@ -93,20 +93,20 @@
           "new_unique": 0
         },
         "Kantipur": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Kathmandu Post": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Nepal Rastra Bank": {
           "status": "reachable",
           "new_unique": 0
         },
         "SEBON": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         }
       }
     },
@@ -126,8 +126,8 @@
           "new_unique": 0
         },
         "Nepal Stock Exchange": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Chukul": {
           "status": "reachable",
