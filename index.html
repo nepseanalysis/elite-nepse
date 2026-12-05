@@ -196,11 +196,13 @@ main button{min-height:40px}
           <label for="manualFloorsheetFiles">Floorsheet CSV files</label>
           <input id="manualFloorsheetFiles" type="file" accept=".csv,text/csv" multiple required aria-describedby="manualFloorsheetHelp">
           <button type="submit" class="bg-emerald-700">Analyse files</button>
+          <button type="button" id="manualFloorsheetTemplate">Download CSV template</button>
         </form>
         <p id="manualFloorsheetStatus" role="status">Select floorsheet files to review.</p>
         <div id="manualFloorsheetResults" hidden style="overflow-x:auto">
           <label for="manualFloorsheetSymbol">Stock</label>
           <select id="manualFloorsheetSymbol"></select>
+          <button type="button" id="manualFloorsheetExport">Download analysis CSV</button>
           <table class="w-full text-sm">
             <thead><tr><th scope="col">Date</th><th scope="col">Contracts</th><th scope="col">Shares</th><th scope="col">Turnover (NPR)</th></tr></thead>
             <tbody id="manualFloorsheetRows"></tbody>
@@ -865,6 +867,15 @@ function favCSV(text) {
   };
   let sessions = new Map();
 
+  function downloadCsv(filename, content) {
+    const url = URL.createObjectURL(new Blob([content], {type: 'text/csv;charset=utf-8'}));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
   function integer(text) {
     return /^(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)$/.test(text) ? BigInt(text.replaceAll(',', '')) : 0n;
   }
@@ -910,22 +921,46 @@ function favCSV(text) {
     }
   }
 
+  function selectedSessions() {
+    const symbol = symbolSelect.value;
+    return [...sessions].sort(([a], [b]) => a.localeCompare(b))
+      .map(([day, {market, stocks}]) => [day, symbol ? stocks.get(symbol) : market]);
+  }
+
+  function formatTurnover(amount, grouped = false) {
+    const rupees = amount / 100n;
+    return (grouped ? rupees.toLocaleString('en') : String(rupees)) +
+      '.' + String(amount % 100n).padStart(2, '0');
+  }
+
   function render() {
     body.replaceChildren();
-    const symbol = symbolSelect.value;
-    for (const [day, {market, stocks}] of [...sessions].sort(([a], [b]) => a.localeCompare(b))) {
+    for (const [day, selected] of selectedSessions()) {
       const row = body.insertRow();
-      const selected = symbol ? stocks.get(symbol) : market;
       const values = selected ? [
         selected.contracts.toLocaleString('en'),
         selected.quantity.toLocaleString('en'),
-        (selected.amount / 100n).toLocaleString('en') + '.' + String(selected.amount % 100n).padStart(2, '0'),
+        formatTurnover(selected.amount, true),
       ] : ['—', '—', '—'];
       for (const value of [day, ...values]) row.insertCell().textContent = value;
     }
   }
 
   symbolSelect.addEventListener('change', render);
+  document.getElementById('manualFloorsheetTemplate').addEventListener('click', () => {
+    downloadCsv('nepse-floorsheet-template.csv', 'date,contract_no,stock_symbol,buyer,seller,quantity,rate,amount\r\n');
+  });
+  document.getElementById('manualFloorsheetExport').addEventListener('click', () => {
+    if (!sessions.size || results.hidden) return;
+    const value = symbolSelect.value;
+    const symbol = value.startsWith('-') ? "'" + value : value;
+    const rows = selectedSessions().map(([day, selected]) => [
+      day, symbol, selected?.contracts ?? '', selected?.quantity ?? '',
+      selected ? formatTurnover(selected.amount) : '', 'uploaded_rows_unverified',
+    ].join(','));
+    downloadCsv('nepse-floorsheet-analysis.csv',
+      ['date,stock_symbol,contract_count,quantity,turnover_npr,verification_status', ...rows].join('\r\n') + '\r\n');
+  });
   form.addEventListener('submit', async event => {
     event.preventDefault();
     const files = [...input.files];

@@ -1,5 +1,6 @@
 const { chromium }=require('playwright');
 const assert=require('node:assert/strict');
+const {readFile}=require('node:fs/promises');
 (async()=>{
  const browser=await chromium.launch({headless:true});
  try{
@@ -34,6 +35,16 @@ const assert=require('node:assert/strict');
  assert.match(await page.locator('#overviewBreadthDate').textContent(),/unchanged/);
  for(const [module,tabs] of Object.entries(groups))for(const tab of tabs)await openTab(module,tab);
  await openTab('brokers');
+ async function downloadText(name,filename){
+  const [download]=await Promise.all([
+   page.waitForEvent('download'),
+   page.getByRole('button',{name}).click(),
+  ]);
+  assert.equal(download.suggestedFilename(),filename);
+  return readFile(await download.path(),'utf8');
+ }
+ assert.equal(await downloadText('Download CSV template','nepse-floorsheet-template.csv'),
+  'date,contract_no,stock_symbol,buyer,seller,quantity,rate,amount\r\n');
  const csvHeader='date,contract_no,stock_symbol,buyer,seller,quantity,rate,amount\n';
  const row1='2026-12-02,2026120201,TEST,41,16,2,100.05,200.10\n';
  const row2='2026-12-02,2026120202,OTHER,16,41,1,15.50,15.50\n';
@@ -46,6 +57,9 @@ const assert=require('node:assert/strict');
  assert.match(await page.locator('#manualFloorsheetRows').textContent(),/215\.60/);
  await page.locator('#manualFloorsheetSymbol').selectOption('TEST');
  assert.match(await page.locator('#manualFloorsheetRows').textContent(),/200\.10/);
+ assert.equal(await downloadText('Download analysis CSV','nepse-floorsheet-analysis.csv'),
+  'date,stock_symbol,contract_count,quantity,turnover_npr,verification_status\r\n' +
+  '2026-12-02,TEST,1,2,200.10,uploaded_rows_unverified\r\n');
  await upload.setInputFiles([uploadCsv('first.csv',row1),uploadCsv('duplicate.csv',row1)]);
  await submit.click();
  await page.waitForFunction(()=>document.querySelector('#manualFloorsheetStatus').textContent.includes('Duplicate contract'));
