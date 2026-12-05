@@ -84,21 +84,31 @@ def main():
     Path("rolling-status.json").write_text(json.dumps(dict(checked_at=now.isoformat(),sessions=days,missing_collection_labels=missing,officially_verified=False,status="checking"),indent=2))
     evidence_path=Path('research/verified-session-totals.json')
     evidence=json.loads(evidence_path.read_text()) if evidence_path.exists() else {}
-    files={}; reports=[]; seen=set()
+    files={}; reports=[]; failures={}
     for day in days:
-        expected=next(r["traded_amount"] for r in rows if r["published_date"]==day)
         try:
+            expected=next(r["traded_amount"] for r in rows if r["published_date"]==day)
             count,market_turnover=market_benchmark(day,evidence)
             registry=json.loads(Path("research/approved-benchmark-providers.json").read_text())
             for source in evidence[day]["sources"]:
                 verify_evidence(source,registry,Path("research/benchmark-evidence"))
-            files[day],report=recover(day,manifest,read,BASE,market_turnover,expected_count=count)
+            session_file,report=recover(day,manifest,read,BASE,market_turnover,expected_count=count)
             report["index_turnover"]=str(expected)
             report["benchmark_sources"]=evidence[day]["sources"]
         except Exception as exc:
-            Path("rolling-status.json").write_text(json.dumps(dict(checked_at=now.isoformat(),sessions=days,missing_collection_labels=missing,failed_session=day,completed_sessions=list(files),officially_verified=False,status="blocked",reason=str(exc),signals=[],fallback="Preserve previously published dashboard; no new signals"),indent=2))
-            raise
+            failures[day]=str(exc) or type(exc).__name__
+            continue
+        files[day]=session_file
         reports.append(report)
+    if failures:
+        first_failed=next(iter(failures))
+        Path("rolling-status.json").write_text(json.dumps(dict(
+            checked_at=now.isoformat(), sessions=days, missing_collection_labels=missing,
+            failed_session=first_failed, reason=failures[first_failed], session_failures=failures,
+            completed_sessions=list(files), officially_verified=False, status="blocked", signals=[],
+            fallback="Preserve previously published dashboard; no new signals",
+        ),indent=2))
+        raise ValueError(f"Rolling market blocked on {len(failures)} of {len(days)} sessions. See rolling-status.json.")
     coverage={}
     flows=aggregate(files,days,confirmed_complete=True,coverage=coverage)
     if coverage["total_quantity"] != sum(r["quantity"] for r in reports) or sum(r["buy_quantity"] for r in flows)+coverage["excluded_quantity"] != coverage["total_quantity"] or sum(r["sell_quantity"] for r in flows)+coverage["excluded_quantity"] != coverage["total_quantity"]: raise ValueError("Quarantine-aware quantity mismatch")

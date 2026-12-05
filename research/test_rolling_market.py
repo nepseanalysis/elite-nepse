@@ -1,7 +1,37 @@
 import unittest
+import json
+from contextlib import chdir
 from datetime import datetime
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+
+import rolling_market
 from rolling_market import select_sessions,audit
 class RollingTests(unittest.TestCase):
+    def test_reports_every_blocked_session_without_publishing(self):
+        days = ["2026-12-02", "2026-12-03", "2026-12-04"]
+        benchmark = ("published_date,close,traded_amount\n"
+                     + "".join(f"{day},100,1000\n" for day in days)).encode()
+        manifest = json.dumps([{"date": day} for day in days]).encode()
+        with TemporaryDirectory() as directory, chdir(directory):
+            published = Path("broker-flow-report.json")
+            published.write_text("previous report")
+            with patch.object(rolling_market, "select_sessions", return_value=days), \
+                 patch.object(rolling_market, "read", side_effect=[benchmark, manifest]), \
+                 patch.object(rolling_market, "recover") as recover:
+                with self.assertRaisesRegex(ValueError, "blocked on 3 of 3 sessions"):
+                    rolling_market.main()
+                recover.assert_not_called()
+            status = json.loads(Path("rolling-status.json").read_text())
+            self.assertEqual(status["session_failures"], {
+                day: f"Independent contract count unavailable for {day}" for day in days
+            })
+            self.assertEqual(status["failed_session"], days[0])
+            self.assertEqual(status["completed_sessions"], [])
+            self.assertEqual(status["signals"], [])
+            self.assertEqual(published.read_text(), "previous report")
+
     def test_cutoff(self):
         rows=[dict(published_date="2026-11-"+str(d),close="100") for d in (24,25,26,27)]
         self.assertEqual(select_sessions(rows,datetime(2026,11,27,15)),["2026-11-24","2026-11-25","2026-11-26"])
