@@ -6,7 +6,14 @@ const assert=require('node:assert/strict');
  for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
  const page=await browser.newPage({viewport,isMobile:viewport.width<500,hasTouch:viewport.width<500});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.route('**/docs/api/latest.json', route => route.abort());
  await page.goto('http://127.0.0.1:8765/index.html',{waitUntil:'domcontentloaded'});
+ await page.waitForFunction(()=>document.querySelector('#lastUpdate').textContent.includes('Saved snapshot'));
+ assert.match(await page.locator('#lastUpdate').textContent(),/external feed unavailable.*\d{4}-\d{2}-\d{2}/);
+ assert.ok(await page.locator('#stockTable tr').count()>0);
+ assert.equal(await page.evaluate(()=>window.v12SnapshotAudit.verified),false);
+ await page.waitForFunction(()=>document.querySelector('#eodStatus').textContent.includes('OFFLINE'));
+ await page.unroute('**/docs/api/latest.json');
  const groups={
   market:['market'], detail:['detail','wave'], brokers:['brokers','favourite','smart','corner'],
   signals:['signals'], fundamental:['fundamental','evidence'], news:['news'],

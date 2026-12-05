@@ -322,24 +322,46 @@ main button{min-height:40px}
           fetch(STATUS_URL,{cache:"no-store",signal:AbortSignal.timeout(15000)})
         ]);
         if(!dataRes.ok || !statusRes.ok) throw Error("Market source unavailable");
-        const incoming = await dataRes.json();
-        if(!incoming || Array.isArray(incoming) || typeof incoming!=='object') throw Error('Invalid market snapshot');
-        const validRows=Object.entries(incoming).filter(([symbol,d])=>{if(!d||!(/^[A-Z0-9_-]{1,24}$/).test(symbol)||!/^\d{4}-\d{2}-\d{2}$/.test(d.date))return false;const [o,h,l,c,q]=['open','high','low','ltp','qty'].map(k=>d[k]==null||String(d[k]).trim()===''?NaN:Number(d[k]));return [o,h,l,c,q].every(Number.isFinite)&&l>0&&l<=Math.min(o,c)&&h>=Math.max(o,c)&&q>=0});
-        if(!validRows.length)throw Error('No valid price rows');
-        marketData=Object.fromEntries(validRows);
-        window.v12SnapshotAudit={accepted:validRows.length,rejected:Object.keys(incoming).length-validRows.length,checkedAt:new Date().toISOString(),verified:false};
-        const status = await statusRes.json();
-        processMarket(status);
+        const [incoming, status] = await Promise.all([dataRes.json(), statusRes.json()]);
+        if (!status || Array.isArray(status) || typeof status !== 'object') throw Error('Invalid archive status');
+        applyMarketSnapshot(incoming, 'Archive price snapshot');
         await loadFloorsheetIndex();
         return true;
       } catch (e) {
         console.error(e);
-        document.getElementById('lastUpdate').textContent = 'Failed to load data — previous values may be stale';
+        if (!sortedStocks.length) {
+          try {
+            const saved = await fetch('data/latest.json', {signal: AbortSignal.timeout(5000)});
+            if (!saved.ok) throw Error('Saved snapshot unavailable');
+            applyMarketSnapshot(await saved.json(), 'Saved snapshot · external feed unavailable');
+            return false;
+          } catch (snapshotError) {
+            console.error(snapshotError);
+          }
+        }
+        const update = document.getElementById('lastUpdate');
+        update.textContent = sortedStocks.length
+          ? 'Refresh failed · showing previous prices through ' + sortedStocks.map(row => row.date).sort().at(-1)
+          : 'Market data unavailable';
         return false;
       } finally {marketBusy=false;}
     }
 
-    function processMarket(status) {
+    function applyMarketSnapshot(incoming, label) {
+      if(!incoming || Array.isArray(incoming) || typeof incoming!=='object') throw Error('Invalid market snapshot');
+      const validRows=Object.entries(incoming).filter(([symbol,d])=>{if(!d||!(/^[A-Z0-9_-]{1,24}$/).test(symbol)||!/^\d{4}-\d{2}-\d{2}$/.test(d.date))return false;const [o,h,l,c,q]=['open','high','low','ltp','qty'].map(k=>d[k]==null||String(d[k]).trim()===''?NaN:Number(d[k]));return [o,h,l,c,q].every(Number.isFinite)&&l>0&&l<=Math.min(o,c)&&h>=Math.max(o,c)&&q>=0});
+      if(!validRows.length)throw Error('No valid price rows');
+      marketData = Object.fromEntries(validRows);
+      window.v12SnapshotAudit = {
+        accepted: validRows.length,
+        rejected: Object.keys(incoming).length - validRows.length,
+        checkedAt: new Date().toISOString(),
+        verified: false,
+      };
+      processMarket(label);
+    }
+
+    function processMarket(label) {
       const entries = Object.entries(marketData).map(([symbol, d]) => ({
         symbol,
         ltp: parseFloat(d.ltp) || 0,
@@ -361,7 +383,9 @@ main button{min-height:40px}
       document.getElementById('statAdv').textContent = adv;
       document.getElementById('statDec').textContent = dec;
       document.getElementById('statUnch').textContent = unch;
-      document.getElementById('lastUpdate').textContent = `Archive session (not live): ${status.floorsheet_latest || status.scrape_date || '—'} • ${entries.length} symbols`;
+      const dates = [...new Set(entries.map(row => row.date))].sort();
+      const priceDates = dates.length > 1 ? dates[0] + ' to ' + dates.at(-1) : dates[0];
+      document.getElementById('lastUpdate').textContent = `${label} • ${priceDates} • ${entries.length} symbols`;
 
       // Top gainers / losers
       const byChange = [...entries].sort((a, b) => b.change - a.change);
