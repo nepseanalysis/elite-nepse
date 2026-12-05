@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-05T07:56:00.922330+00:00",
+  "checked_at": "2026-12-05T08:58:45.546354+00:00",
   "languages": {
     "en": {
       "count": 1421,
@@ -30,7 +30,7 @@
         },
         "Share Hub": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Bizmandu": {
           "status": "reachable",
@@ -94,7 +94,7 @@
         },
         "Kantipur": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 1
         },
         "Kathmandu Post": {
           "status": "reachable",
