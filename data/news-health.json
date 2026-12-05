@@ -1,8 +1,8 @@
 {
-  "checked_at": "2026-12-04T22:59:31.610727+00:00",
+  "checked_at": "2026-12-04T23:59:29.866142+00:00",
   "languages": {
     "en": {
-      "count": 1279,
+      "count": 1281,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
@@ -14,7 +14,7 @@
         },
         "Nepse Alpha": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Nepal Stock Exchange": {
           "status": "reachable",
@@ -30,7 +30,7 @@
         },
         "Share Hub": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 1
         },
         "Bizmandu": {
           "status": "reachable",
@@ -38,7 +38,7 @@
         },
         "Artha Sarokar": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 1
         },
         "Arthapath": {
           "status": "reachable",
