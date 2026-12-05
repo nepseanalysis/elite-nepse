@@ -1,8 +1,8 @@
 {
-  "checked_at": "2026-12-05T15:24:49.595334+00:00",
+  "checked_at": "2026-12-05T16:28:33.606035+00:00",
   "languages": {
     "en": {
-      "count": 1425,
+      "count": 1427,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
@@ -65,12 +65,12 @@
           "new_unique": 0
         },
         "Aarthik Abhiyan": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Banking Khabar": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Aarthik News": {
           "status": "reachable",
@@ -81,8 +81,8 @@
           "new_unique": 0
         },
         "Corporate Khabar": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Insurance Khabar": {
           "status": "reachable",
@@ -101,12 +101,12 @@
           "new_unique": 0
         },
         "Nepal Rastra Bank": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "SEBON": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 2
         }
       }
     },
@@ -118,8 +118,8 @@
           "new_unique": 0
         },
         "Mero Lagani": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Nepse Alpha": {
           "status": "reachable",
