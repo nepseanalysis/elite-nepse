@@ -205,10 +205,12 @@ main button{min-height:40px}
           <label for="manualFloorsheetBroker">Broker (buyer or seller)</label>
           <select id="manualFloorsheetBroker"></select>
           <button type="button" id="manualFloorsheetExport">Download analysis CSV</button>
+          <div class="overflow-x-auto">
           <table class="w-full text-sm">
-            <thead><tr><th scope="col">Date</th><th scope="col">Contracts</th><th scope="col">Shares</th><th scope="col">Turnover (NPR)</th></tr></thead>
+            <thead><tr><th scope="col">Date</th><th scope="col">Contracts</th><th scope="col">Shares</th><th scope="col">Turnover (NPR)</th><th scope="col" data-broker-quantity hidden>Buy shares</th><th scope="col" data-broker-quantity hidden>Sell shares</th><th scope="col" data-broker-quantity hidden>Net shares</th></tr></thead>
             <tbody id="manualFloorsheetRows"></tbody>
           </table>
+          </div>
         </div>
       </section>
 <div class="card p-4 mb-4"><h3 class="font-semibold">Three-session broker prices</h3><div class="rounded border border-slate-600 p-3 mb-3" id="v12IdentityCoverage"><h4 class="font-semibold">Security identity coverage</h4><p class="text-sm" role="status" id="v12CoverageStatus">Current session coverage unavailable — NO TRADE.</p><button id="v12CoverageLoad" class="bg-slate-700 p-2 rounded my-2">Refresh coverage</button><div id="v12CoverageRows" class="grid grid-cols-1 md:grid-cols-3 gap-2 text-sm"></div><p class="text-xs text-slate-400">Historical research mappings are not approved for live broker signals. Unresolved identities are excluded; complete provenance and session coverage are required.</p></div><p id="v12ScanStatus" role="status">Historical research only — NO TRADE.</p><label>Symbol <input id="v12ScanSymbol" value="NABIL" maxlength="24" class="bg-slate-900 p-2 rounded"></label> <button id="v12ScanLoad" class="bg-slate-700 p-2 rounded">Load snapshot</button><div class="overflow-x-auto"><table class="w-full text-sm"><thead><tr><th>Broker</th><th>Buy qty</th><th>Sell qty</th><th>Net qty</th><th>Avg buy NPR</th><th>Avg sell NPR</th></tr></thead><tbody id="v12ScanRows"></tbody></table></div></div>
@@ -858,6 +860,7 @@ function favCSV(text) {
   const symbolSelect = document.getElementById('manualFloorsheetSymbol');
   const brokerSelect = document.getElementById('manualFloorsheetBroker');
   const body = document.getElementById('manualFloorsheetRows');
+  const brokerColumns = results.querySelectorAll('[data-broker-quantity]');
   const aliases = {
     date: ['date', 'businessdate', 'tradedate'],
     contract: ['contractno', 'contractid', 'contractnumber', 'transactionno', 'transactno'],
@@ -934,10 +937,12 @@ function favCSV(text) {
     return [...sessions].sort(([a], [b]) => a.localeCompare(b))
       .map(([day, {market, stocks, trades}]) => {
         if (broker === null) return [day, symbol ? stocks.get(symbol) : market];
-        const total = {contracts: 0, quantity: 0n, amount: 0n};
+        const total = {contracts: 0, quantity: 0n, amount: 0n, buy: 0n, sell: 0n};
         for (const trade of trades) {
           if ((!symbol || trade.symbol === symbol) && (trade.buyer === broker || trade.seller === broker)) {
             addTrade(total, trade.quantity, trade.amount);
+            if (trade.buyer === broker) total.buy += trade.quantity;
+            if (trade.seller === broker) total.sell += trade.quantity;
           }
         }
         return [day, total.contracts ? total : undefined];
@@ -952,6 +957,8 @@ function favCSV(text) {
 
   function render() {
     body.replaceChildren();
+    const showBroker = Boolean(brokerSelect.value);
+    for (const column of brokerColumns) column.hidden = !showBroker;
     for (const [day, selected] of selectedSessions()) {
       const row = body.insertRow();
       const values = selected ? [
@@ -959,6 +966,9 @@ function favCSV(text) {
         selected.quantity.toLocaleString('en'),
         formatTurnover(selected.amount, true),
       ] : ['—', '—', '—'];
+      if (showBroker) values.push(...(selected
+        ? [selected.buy, selected.sell, selected.buy - selected.sell].map(value => value.toLocaleString('en'))
+        : ['—', '—', '—']));
       for (const value of [day, ...values]) row.insertCell().textContent = value;
     }
   }
@@ -975,9 +985,11 @@ function favCSV(text) {
     const rows = selectedSessions().map(([day, selected]) => [
       day, symbol, selected?.contracts ?? '', selected?.quantity ?? '',
       selected ? formatTurnover(selected.amount) : '', 'uploaded_rows_unverified', brokerSelect.value,
+      selected?.buy ?? '', selected?.sell ?? '',
+      selected?.buy === undefined ? '' : selected.buy - selected.sell,
     ].join(','));
     downloadCsv('nepse-floorsheet-analysis.csv',
-      ['date,stock_symbol,contract_count,quantity,turnover_npr,verification_status,broker_id', ...rows].join('\r\n') + '\r\n');
+      ['date,stock_symbol,contract_count,quantity,turnover_npr,verification_status,broker_id,buy_quantity,sell_quantity,net_quantity', ...rows].join('\r\n') + '\r\n');
   });
   form.addEventListener('submit', async event => {
     event.preventDefault();
