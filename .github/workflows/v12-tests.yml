@@ -1,0 +1,53 @@
+name: V12 regression tests
+on:
+  push:
+    branches: [v12-pro-development, v12-stable-integration]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Hash pinned research evidence
+        run: |
+          git fetch --no-tags --depth=1 origin cf94bc784eda410e95cbeb183c0ee30498d54de0
+          git show cf94bc784eda410e95cbeb183c0ee30498d54de0:research/security-mapping-evidence.json > /tmp/pinned-evidence.json
+          echo '8ca969fc61c86e714f0de5c40d069e4576e800ababb259e8702b80139f43a273  /tmp/pinned-evidence.json' | sha256sum --check
+          sha256sum /tmp/pinned-evidence.json
+          cmp /tmp/pinned-evidence.json research/security-mapping-evidence.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m compileall -q scripts
+      - run: python -m unittest discover -s scripts -p 'test_v12.py' -v
+
+      - run: python -m unittest discover -s scripts -p 'test_recovery.py' -v
+      - run: python -m pip install pyarrow==22.0.0
+      - run: python -m unittest discover -s research -p test_recover_floorsheet.py -v
+      - run: python -m unittest discover -s research -p test_sync_benchmark.py -v
+      - run: python -m unittest discover -s research -p test_benchmark_provenance.py -v
+      - run: python -m unittest discover -s research -p test_completeness.py -v
+      - run: python -m unittest discover -s research -p test_provider_coverage.py -v
+      - run: python -m unittest discover -s research -p test_yonepse_probe.py -v
+      - run: python -m unittest discover -s research -p test_security_mapping.py -v
+      - run: python -m unittest discover -s research -p test_mapping_integrity.py -v
+      - run: python -m unittest discover -s research -p test_verify_sharehub_floorsheet.py -v
+      - name: Investigate Ankit historical floorsheet
+        continue-on-error: true
+        run: python research/probe_ankit_mapping.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/test_chart_indicators.cjs
+      - run: node scripts/test_website_static.cjs
+      - run: npm install --no-save --package-lock=false playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - name: Desktop and mobile browser smoke tests
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break; sleep 1; done
+          node scripts/test_browser.cjs

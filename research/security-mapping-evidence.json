@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "scope": "research-only",
+  "officially_verified": false,
+  "method": "Exact contract ID, buyer, seller, quantity, rate and amount agreement; no duplicate or conflicting matches observed for reported IDs",
+  "sessions": [
+    {
+      "date": "2026-12-02",
+      "symbol_source": "https://github.com/samirwagle/Nepse-All-Scraper/blob/main/data/floorsheet/floorsheet_2026-12-02.csv",
+      "symbol_source_git_blob": "2d09aa2c0bf122ef8039fdb47074b81d010c09c9",
+      "id_source": "https://github.com/Shubhamnpk/yonepse/blob/main/data/floor_sheet/daily/2026-12-02.json",
+      "matches": {
+        "469": {
+          "symbol": "NIMBPO",
+          "count": 41
+        },
+        "493": {
+          "symbol": "CZBILP",
+          "count": 1
+        },
+        "700": {
+          "symbol": "HEIP",
+          "count": 2
+        },
+        "8111": {
+          "symbol": "HIDCLP",
+          "count": 150
+        }
+      }
+    },
+    {
+      "date": "2026-11-23",
+      "symbol_source": "https://github.com/socrateai-official/nepse-open-data/blob/main/floorsheet/floorsheet_2026-11-23.csv",
+      "symbol_source_git_blob": "c51d30d1c5b75383022968fd58016ff1a609ac1d",
+      "id_source": "https://github.com/Shubhamnpk/yonepse/blob/main/data/floor_sheet/daily/2026-11-23.json",
+      "matches": {
+        "283": {
+          "symbol": "KBLPO",
+          "count": 1
+        },
+        "634": {
+          "symbol": "RBCLPO",
+          "count": 2
+        }
+      }
+    }
+  ],
+  "unresolved": [
+    579,
+    609,
+    2827
+  ],
+  "limitations": [
+    "No production authorization",
+    "Evidence counts from research comparison, not official certification",
+    "December 1 archive contains November 30 contracts"
+  ]
+}

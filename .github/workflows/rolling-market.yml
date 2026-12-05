@@ -41,12 +41,22 @@ jobs:
       - run: python research/build_scanner_dashboard.py
       - name: Publish only validated development research
         run: |
+          git fetch origin v12-pro-development
+          if [ "$(git rev-parse HEAD)" != "$(git rev-parse FETCH_HEAD)" ]; then
+            echo "::notice::Branch advanced; keeping the research bundle as an artifact"
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add research/scanner-dashboard.json
           if ! git diff --cached --quiet; then
             git commit -m "Refresh rolling research bundle"
-            git push origin HEAD:refs/heads/v12-pro-development
+            if ! git push origin HEAD:refs/heads/v12-pro-development; then
+              git fetch origin v12-pro-development
+              if git merge-base --is-ancestor HEAD FETCH_HEAD; then exit 0; fi
+              if [ "$(git rev-parse HEAD^)" = "$(git rev-parse FETCH_HEAD)" ] || ! git merge-base --is-ancestor HEAD^ FETCH_HEAD; then exit 1; fi
+              echo "::notice::Branch advanced during publication; keeping the research bundle as an artifact"
+            fi
           fi
       - uses: actions/upload-artifact@v4
         if: always()
@@ -59,3 +69,4 @@ jobs:
             floorsheet-audit.json
             broker-flow-report.json
             full-market-report.json
+            research/scanner-dashboard.json

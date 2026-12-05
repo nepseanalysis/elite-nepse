@@ -1,5 +1,8 @@
 name: V12 benchmark synchronization
 on:
+  push:
+    branches: [v12-pro-development]
+    paths: ['.github/workflows/benchmark-sync.yml', 'research/sync_benchmark.py', 'research/test_sync_benchmark.py']
   workflow_dispatch:
   schedule:
     - cron: '30 10,12,14 * * *'
@@ -10,7 +13,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   sync:
+    if: github.event_name == 'schedule' || github.ref == 'refs/heads/v12-pro-development'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:

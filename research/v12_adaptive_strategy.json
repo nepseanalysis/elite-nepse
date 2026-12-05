@@ -1,0 +1,575 @@
+{
+  "assumptions": "Eight previously accepted stocks; unverified unadjusted archive; early before June 1 2026, late June 1 onward; common 50-bar warmup; baseline SMA20 rising close volume 1.5x prior20; trend SMA20>SMA50; anti_chase five-day return <5% and close <4% above SMA20; 5% target 3% stop five sessions next open entry 0.5% fee each side no tax/slippage; stop first on ambiguous intraday bar; no cross-boundary trades; retrospective split not independent holdout",
+  "aggregate": [
+    {
+      "period": "early",
+      "rule": "baseline",
+      "n": 23,
+      "w": 5,
+      "mean": -1.664944248649361
+    },
+    {
+      "period": "early",
+      "rule": "trend",
+      "n": 19,
+      "w": 3,
+      "mean": -1.9978688442940948
+    },
+    {
+      "period": "early",
+      "rule": "anti_chase",
+      "n": 3,
+      "w": 2,
+      "mean": 1.2048555898435638
+    },
+    {
+      "period": "early",
+      "rule": "combined",
+      "n": 2,
+      "w": 1,
+      "mean": 1.2777732590453894
+    },
+    {
+      "period": "late",
+      "rule": "baseline",
+      "n": 62,
+      "w": 23,
+      "mean": -0.9362220012741084
+    },
+    {
+      "period": "late",
+      "rule": "trend",
+      "n": 33,
+      "w": 11,
+      "mean": -1.1767621053745412
+    },
+    {
+      "period": "late",
+      "rule": "anti_chase",
+      "n": 31,
+      "w": 11,
+      "mean": -1.139450627334404
+    },
+    {
+      "period": "late",
+      "rule": "combined",
+      "n": 18,
+      "w": 6,
+      "mean": -1.5833607276468993
+    }
+  ],
+  "details": [
+    {
+      "symbol": "NABIL",
+      "period": "early",
+      "rule": "baseline",
+      "n": 1,
+      "w": 0,
+      "sum": -1.358345885252621
+    },
+    {
+      "symbol": "NABIL",
+      "period": "early",
+      "rule": "trend",
+      "n": 1,
+      "w": 0,
+      "sum": -1.358345885252621
+    },
+    {
+      "symbol": "NABIL",
+      "period": "early",
+      "rule": "anti_chase",
+      "n": 0,
+      "w": 0,
+      "sum": 0
+    },
+    {
+      "symbol": "NABIL",
+      "period": "early",
+      "rule": "combined",
+      "n": 0,
+      "w": 0,
+      "sum": 0
+    },
+    {
+      "symbol": "NABIL",
+      "period": "late",
+      "rule": "baseline",
+      "n": 7,
+      "w": 2,
+      "sum": -9.93649261204894
+    },
+    {
+      "symbol": "NABIL",
+      "period": "late",
+      "rule": "trend",
+      "n": 5,
+      "w": 1,
+      "sum": -9.021932871756743
+    },
+    {
+      "symbol": "NABIL",
+      "period": "late",
+      "rule": "anti_chase",
+      "n": 6,
+      "w": 2,
+      "sum": -3.6376297833353837
+    },
+    {
+      "symbol": "NABIL",
+      "period": "late",
+      "rule": "combined",
+      "n": 4,
+      "w": 1,
+      "sum": -2.723070043043186
+    },
+    {
+      "symbol": "AHPC",
+      "period": "early",
+      "rule": "baseline",
+      "n": 1,
+      "w": 0,
+      "sum": -0.5834276013599871
+    },
+    {
+      "symbol": "AHPC",
+      "period": "early",
+      "rule": "trend",
+      "n": 1,
+      "w": 0,
+      "sum": -0.5834276013599871
+    },
+    {
+      "symbol": "AHPC",
+      "period": "early",
+      "rule": "anti_chase",
+      "n": 0,
+      "w": 0,
+      "sum": 0
+    },
+    {
+      "symbol": "AHPC",
+      "period": "early",
+      "rule": "combined",
+      "n": 0,
+      "w": 0,
+      "sum": 0
+    },
+    {
+      "symbol": "AHPC",
+      "period": "late",
+      "rule": "baseline",
+      "n": 6,
+      "w": 1,
+      "sum": -11.064335591253194
+    },
+    {
+      "symbol": "AHPC",
+      "period": "late",
+      "rule": "trend",
+      "n": 0,
+      "w": 0,
+      "sum": 0
+    },
+    {
+      "symbol": "AHPC",
+      "period": "late",
+      "rule": "anti_chase",
+      "n": 3,
+      "w": 1,
+      "sum": -2.508384005896402
+    },
+    {
+      "symbol": "AHPC",
+      "period": "late",
+      "rule": "combined",
+      "n": 0,
+      "w": 0,
+      "sum": 0
+    },
+    {
+      "symbol": "SHIVM",
+      "period": "early",
+      "rule": "baseline",
+      "n": 4,
+      "w": 2,
+      "sum": 0.1694794791177623
+    },
+    {
+      "symbol": "SHIVM",
+      "period": "early",
+      "rule": "trend",
+      "n": 4,
+      "w": 2,
+      "sum": 0.1694794791177623
+    },
+    {
+      "symbol": "SHIVM",
+      "period": "early",
+      "rule": "anti_chase",
+      "n": 1,
+      "w": 1,
+      "sum": 3.9552238805970363
+    },
+    {
+      "symbol": "SHIVM",
+      "period": "early",
+      "rule": "combined",
+      "n": 1,
+      "w": 1,
+      "sum": 3.9552238805970363
+    },
+    {
+      "symbol": "SHIVM",
+      "period": "late",
+      "rule": "baseline",
+      "n": 5,
+      "w": 1,
+      "sum": -6.550657005513415
+    },
+    {
+      "symbol": "SHIVM",
+      "period": "late",
+      "rule": "trend",
+      "n": 4,
+      "w": 1,
+      "sum": -1.034508117440025
+    },
+    {
+      "symbol": "SHIVM",
+      "period": "late",
+      "rule": "anti_chase",
+      "n": 2,
+      "w": 0,
+      "sum": -5.079302734448044
+    },
+    {
+      "symbol": "SHIVM",
+      "period": "late",
+      "rule": "combined",
+      "n": 1,
+      "w": 0,
+      "sum": -3.9651741293532328
+    },
+    {
+      "symbol": "NICA",
+      "period": "early",
+      "rule": "baseline",
+      "n": 4,
+      "w": 1,
+      "sum": -7.940298507462651
+    },
+    {
+      "symbol": "NICA",
+      "period": "early",
+      "rule": "trend",
+      "n": 2,
+      "w": 0,
+      "sum": -7.930348258706454
+    },
+    {
+      "symbol": "NICA",
+      "period": "early",
+      "rule": "anti_chase",
+      "n": 0,
+      "w": 0,
+      "sum": 0
+    },
+    {
+      "symbol": "NICA",
+      "period": "early",
+      "rule": "combined",
+      "n": 0,
+      "w": 0,
+      "sum": 0
+    },
+    {
+      "symbol": "NICA",
+      "period": "late",
+      "rule": "baseline",
+      "n": 7,
+      "w": 3,
+      "sum": -2.250943425288332
+    },
+    {
+      "symbol": "NICA",
+      "period": "late",
+      "rule": "trend",
+      "n": 3,
+      "w": 2,
+      "sum": 3.945273631840851
+    },
+    {
+      "symbol": "NICA",
+      "period": "late",
+      "rule": "anti_chase",
+      "n": 2,
+      "w": 0,
+      "sum": -6.186266808372986
+    },
+    {
+      "symbol": "NICA",
+      "period": "late",
+      "rule": "combined",
+      "n": 0,
+      "w": 0,
+      "sum": 0
+    },
+    {
+      "symbol": "HBL",
+      "period": "early",
+      "rule": "baseline",
+      "n": 3,
+      "w": 0,
+      "sum": -12.063611598974289
+    },
+    {
+      "symbol": "HBL",
+      "period": "early",
+      "rule": "trend",
+      "n": 3,
+      "w": 0,
+      "sum": -12.063611598974289
+    },
+    {
+      "symbol": "HBL",
+      "period": "early",
+      "rule": "anti_chase",
+      "n": 0,
+      "w": 0,
+      "sum": 0
+    },
+    {
+      "symbol": "HBL",
+      "period": "early",
+      "rule": "combined",
+      "n": 0,
+      "w": 0,
+      "sum": 0
+    },
+    {
+      "symbol": "HBL",
+      "period": "late",
+      "rule": "baseline",
+      "n": 8,
+      "w": 3,
+      "sum": -14.592470691043646
+    },
+    {
+      "symbol": "HBL",
+      "period": "late",
+      "rule": "trend",
+      "n": 3,
+      "w": 1,
+      "sum": -9.316909528861395
+    },
+    {
+      "symbol": "HBL",
+      "period": "late",
+      "rule": "anti_chase",
+      "n": 4,
+      "w": 3,
+      "sum": 0.4578750846563677
+    },
+    {
+      "symbol": "HBL",
+      "period": "late",
+      "rule": "combined",
+      "n": 2,
+      "w": 1,
+      "sum": -7.4525726765376605
+    },
+    {
+      "symbol": "SANIMA",
+      "period": "early",
+      "rule": "baseline",
+      "n": 4,
+      "w": 1,
+      "sum": -6.398507574054713
+    },
+    {
+      "symbol": "SANIMA",
+      "period": "early",
+      "rule": "trend",
+      "n": 4,
+      "w": 1,
+      "sum": -6.398507574054713
+    },
+    {
+      "symbol": "SANIMA",
+      "period": "early",
+      "rule": "anti_chase",
+      "n": 1,
+      "w": 0,
+      "sum": -1.3996773625062575
+    },
+    {
+      "symbol": "SANIMA",
+      "period": "early",
+      "rule": "combined",
+      "n": 1,
+      "w": 0,
+      "sum": -1.3996773625062575
+    },
+    {
+      "symbol": "SANIMA",
+      "period": "late",
+      "rule": "baseline",
+      "n": 7,
+      "w": 3,
+      "sum": -5.381736028281869
+    },
+    {
+      "symbol": "SANIMA",
+      "period": "late",
+      "rule": "trend",
+      "n": 4,
+      "w": 1,
+      "sum": -9.000527090158938
+    },
+    {
+      "symbol": "SANIMA",
+      "period": "late",
+      "rule": "anti_chase",
+      "n": 3,
+      "w": 1,
+      "sum": -3.9751243781094514
+    },
+    {
+      "symbol": "SANIMA",
+      "period": "late",
+      "rule": "combined",
+      "n": 3,
+      "w": 1,
+      "sum": -6.604944029850723
+    },
+    {
+      "symbol": "GBIME",
+      "period": "early",
+      "rule": "baseline",
+      "n": 3,
+      "w": 0,
+      "sum": -8.83709619828128
+    },
+    {
+      "symbol": "GBIME",
+      "period": "early",
+      "rule": "trend",
+      "n": 3,
+      "w": 0,
+      "sum": -8.83709619828128
+    },
+    {
+      "symbol": "GBIME",
+      "period": "early",
+      "rule": "anti_chase",
+      "n": 0,
+      "w": 0,
+      "sum": 0
+    },
+    {
+      "symbol": "GBIME",
+      "period": "early",
+      "rule": "combined",
+      "n": 0,
+      "w": 0,
+      "sum": 0
+    },
+    {
+      "symbol": "GBIME",
+      "period": "late",
+      "rule": "baseline",
+      "n": 13,
+      "w": 5,
+      "sum": -12.218642276890572
+    },
+    {
+      "symbol": "GBIME",
+      "period": "late",
+      "rule": "trend",
+      "n": 10,
+      "w": 3,
+      "sum": -14.384645003471212
+    },
+    {
+      "symbol": "GBIME",
+      "period": "late",
+      "rule": "anti_chase",
+      "n": 7,
+      "w": 2,
+      "sum": -11.70995609945641
+    },
+    {
+      "symbol": "GBIME",
+      "period": "late",
+      "rule": "combined",
+      "n": 6,
+      "w": 2,
+      "sum": -7.744781970103176
+    },
+    {
+      "symbol": "NMB",
+      "period": "early",
+      "rule": "baseline",
+      "n": 3,
+      "w": 1,
+      "sum": -1.2819098326675271
+    },
+    {
+      "symbol": "NMB",
+      "period": "early",
+      "rule": "trend",
+      "n": 1,
+      "w": 0,
+      "sum": -0.9576504040762268
+    },
+    {
+      "symbol": "NMB",
+      "period": "early",
+      "rule": "anti_chase",
+      "n": 1,
+      "w": 1,
+      "sum": 1.0590202514399127
+    },
+    {
+      "symbol": "NMB",
+      "period": "early",
+      "rule": "combined",
+      "n": 0,
+      "w": 0,
+      "sum": 0
+    },
+    {
+      "symbol": "NMB",
+      "period": "late",
+      "rule": "baseline",
+      "n": 9,
+      "w": 5,
+      "sum": 3.9495135513252455
+    },
+    {
+      "symbol": "NMB",
+      "period": "late",
+      "rule": "trend",
+      "n": 4,
+      "w": 2,
+      "sum": -0.019900497512392867
+    },
+    {
+      "symbol": "NMB",
+      "period": "late",
+      "rule": "anti_chase",
+      "n": 4,
+      "w": 2,
+      "sum": -2.684180722404217
+    },
+    {
+      "symbol": "NMB",
+      "period": "late",
+      "rule": "combined",
+      "n": 2,
+      "w": 1,
+      "sum": -0.009950248756207536
+    }
+  ]
+}

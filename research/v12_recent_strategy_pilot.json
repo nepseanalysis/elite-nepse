@@ -1,0 +1,417 @@
+{
+  "period": [
+    "2025-12-01",
+    "2026-11-30"
+  ],
+  "assumptions": "Recent fixed window, third-party unadjusted OHLCV, close above SMA20 and previous close, volume >=1.5 times prior 20 sessions; next open entry, 3% stop, 5 session maximum, stop first on ambiguous intraday bars, 0.5% each side, no tax/slippage, independent nonoverlapping trades per symbol/target",
+  "results": [
+    {
+      "symbol": "NABIL",
+      "rows": 228,
+      "trades": [
+        {
+          "target": 2,
+          "n": 10,
+          "w": 2,
+          "sum": -17.248669245402958,
+          "stops": 2,
+          "targets": 2
+        },
+        {
+          "target": 3,
+          "n": 10,
+          "w": 2,
+          "sum": -16.8038642846992,
+          "stops": 2,
+          "targets": 1
+        },
+        {
+          "target": 5,
+          "n": 10,
+          "w": 2,
+          "sum": -14.823764782211658,
+          "stops": 2,
+          "targets": 1
+        },
+        {
+          "target": 7,
+          "n": 10,
+          "w": 2,
+          "sum": -18.520786005210567,
+          "stops": 2,
+          "targets": 0
+        },
+        {
+          "target": 10,
+          "n": 10,
+          "w": 2,
+          "sum": -18.520786005210567,
+          "stops": 2,
+          "targets": 0
+        }
+      ]
+    },
+    {
+      "symbol": "AHPC",
+      "rows": 228,
+      "trades": [
+        {
+          "target": 2,
+          "n": 16,
+          "w": 8,
+          "sum": -22.751900721833497,
+          "stops": 7,
+          "targets": 8
+        },
+        {
+          "target": 3,
+          "n": 16,
+          "w": 7,
+          "sum": -17.432230416643037,
+          "stops": 7,
+          "targets": 7
+        },
+        {
+          "target": 5,
+          "n": 13,
+          "w": 2,
+          "sum": -24.54826070505096,
+          "stops": 7,
+          "targets": 2
+        },
+        {
+          "target": 7,
+          "n": 13,
+          "w": 2,
+          "sum": -26.016584198435865,
+          "stops": 7,
+          "targets": 1
+        },
+        {
+          "target": 10,
+          "n": 11,
+          "w": 1,
+          "sum": -26.81347164731249,
+          "stops": 5,
+          "targets": 0
+        }
+      ]
+    },
+    {
+      "symbol": "API",
+      "rejected": true
+    },
+    {
+      "symbol": "SHIVM",
+      "rows": 228,
+      "trades": [
+        {
+          "target": 2,
+          "n": 15,
+          "w": 8,
+          "sum": -22.292820774227184,
+          "stops": 7,
+          "targets": 8
+        },
+        {
+          "target": 3,
+          "n": 12,
+          "w": 6,
+          "sum": -10.661505211279486,
+          "stops": 5,
+          "targets": 6
+        },
+        {
+          "target": 5,
+          "n": 11,
+          "w": 3,
+          "sum": -12.740018243445316,
+          "stops": 4,
+          "targets": 3
+        },
+        {
+          "target": 7,
+          "n": 11,
+          "w": 2,
+          "sum": -14.304842886557743,
+          "stops": 4,
+          "targets": 2
+        },
+        {
+          "target": 10,
+          "n": 11,
+          "w": 2,
+          "sum": -9.778901166586184,
+          "stops": 5,
+          "targets": 2
+        }
+      ]
+    },
+    {
+      "symbol": "NICA",
+      "rows": 228,
+      "trades": [
+        {
+          "target": 2,
+          "n": 17,
+          "w": 9,
+          "sum": -24.681881433921998,
+          "stops": 8,
+          "targets": 9
+        },
+        {
+          "target": 3,
+          "n": 15,
+          "w": 6,
+          "sum": -22.840750927015023,
+          "stops": 8,
+          "targets": 6
+        },
+        {
+          "target": 5,
+          "n": 13,
+          "w": 4,
+          "sum": -18.870601673283723,
+          "stops": 8,
+          "targets": 4
+        },
+        {
+          "target": 7,
+          "n": 11,
+          "w": 3,
+          "sum": -12.92035291706484,
+          "stops": 7,
+          "targets": 3
+        },
+        {
+          "target": 10,
+          "n": 10,
+          "w": 3,
+          "sum": -5.375768148599469,
+          "stops": 6,
+          "targets": 2
+        }
+      ]
+    },
+    {
+      "symbol": "HBL",
+      "rows": 228,
+      "trades": [
+        {
+          "target": 2,
+          "n": 15,
+          "w": 8,
+          "sum": -24.462284174485493,
+          "stops": 7,
+          "targets": 8
+        },
+        {
+          "target": 3,
+          "n": 13,
+          "w": 5,
+          "sum": -27.85149883904998,
+          "stops": 8,
+          "targets": 5
+        },
+        {
+          "target": 5,
+          "n": 12,
+          "w": 3,
+          "sum": -28.311140333135675,
+          "stops": 7,
+          "targets": 2
+        },
+        {
+          "target": 7,
+          "n": 10,
+          "w": 3,
+          "sum": -18.41290307773529,
+          "stops": 5,
+          "targets": 1
+        },
+        {
+          "target": 10,
+          "n": 10,
+          "w": 3,
+          "sum": -15.44275382400391,
+          "stops": 5,
+          "targets": 1
+        }
+      ]
+    },
+    {
+      "symbol": "EBL",
+      "rejected": true
+    },
+    {
+      "symbol": "SANIMA",
+      "rows": 228,
+      "trades": [
+        {
+          "target": 2,
+          "n": 19,
+          "w": 12,
+          "sum": -14.35188528201309,
+          "stops": 6,
+          "targets": 12
+        },
+        {
+          "target": 3,
+          "n": 16,
+          "w": 8,
+          "sum": -12.767368839833761,
+          "stops": 6,
+          "targets": 8
+        },
+        {
+          "target": 5,
+          "n": 14,
+          "w": 5,
+          "sum": -12.785218726714668,
+          "stops": 7,
+          "targets": 4
+        },
+        {
+          "target": 7,
+          "n": 13,
+          "w": 5,
+          "sum": -13.150999151610188,
+          "stops": 6,
+          "targets": 1
+        },
+        {
+          "target": 10,
+          "n": 12,
+          "w": 5,
+          "sum": -13.508852845948061,
+          "stops": 5,
+          "targets": 0
+        }
+      ]
+    },
+    {
+      "symbol": "GBIME",
+      "rows": 228,
+      "trades": [
+        {
+          "target": 2,
+          "n": 25,
+          "w": 14,
+          "sum": -26.464520803843072,
+          "stops": 9,
+          "targets": 14
+        },
+        {
+          "target": 3,
+          "n": 19,
+          "w": 7,
+          "sum": -28.625283291277064,
+          "stops": 9,
+          "targets": 6
+        },
+        {
+          "target": 5,
+          "n": 18,
+          "w": 5,
+          "sum": -23.685431353268008,
+          "stops": 8,
+          "targets": 3
+        },
+        {
+          "target": 7,
+          "n": 16,
+          "w": 5,
+          "sum": -22.504893224624674,
+          "stops": 7,
+          "targets": 1
+        },
+        {
+          "target": 10,
+          "n": 16,
+          "w": 4,
+          "sum": -29.03922158283363,
+          "stops": 7,
+          "targets": 0
+        }
+      ]
+    },
+    {
+      "symbol": "NMB",
+      "rows": 228,
+      "trades": [
+        {
+          "target": 2,
+          "n": 17,
+          "w": 10,
+          "sum": -16.05566454302271,
+          "stops": 5,
+          "targets": 10
+        },
+        {
+          "target": 3,
+          "n": 14,
+          "w": 8,
+          "sum": -1.3991925087518342,
+          "stops": 2,
+          "targets": 7
+        },
+        {
+          "target": 5,
+          "n": 13,
+          "w": 6,
+          "sum": 0.6346234586673605,
+          "stops": 3,
+          "targets": 5
+        },
+        {
+          "target": 7,
+          "n": 12,
+          "w": 6,
+          "sum": 0.6992903247552862,
+          "stops": 3,
+          "targets": 1
+        },
+        {
+          "target": 10,
+          "n": 12,
+          "w": 6,
+          "sum": 3.6694395784866005,
+          "stops": 3,
+          "targets": 1
+        }
+      ]
+    }
+  ],
+  "aggregate": [
+    {
+      "target": 2,
+      "n": 134,
+      "w": 71,
+      "mean": -1.2560419923787314
+    },
+    {
+      "target": 3,
+      "n": 115,
+      "w": 49,
+      "mean": -1.2033190810308643
+    },
+    {
+      "target": 5,
+      "n": 104,
+      "w": 30,
+      "mean": -1.2993251188311794
+    },
+    {
+      "target": 7,
+      "n": 96,
+      "w": 28,
+      "mean": -1.3034590743383738
+    },
+    {
+      "target": 10,
+      "n": 92,
+      "w": 26,
+      "mean": -1.2479382135000838
+    }
+  ]
+}

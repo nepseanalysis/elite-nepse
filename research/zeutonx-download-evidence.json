@@ -1,0 +1,48 @@
+{
+  "scope": "research-only",
+  "officially_verified": false,
+  "workflow": 47065917096,
+  "sessions": [
+    {
+      "date": "2026-11-27",
+      "revision": "7a1a94cdf3e1325b9376d8f48daa065239880b4b",
+      "bytes": 544484,
+      "sha256": "879f4d7f42db5f22f90daddba6aea2599aea83f6a931ddc02de612a63cb54990",
+      "yonepse_sha256": "9a9fb1c7eeb529c9243bdabf2bc3227b0d7467375e5531ef0c516077624095a4",
+      "target_2827_count": 0,
+      "matches": {},
+      "invalid_symbol_count": 0
+    },
+    {
+      "date": "2026-11-30",
+      "revision": "805e7a50fb78e242becb716f086564193aa71142",
+      "bytes": 535811,
+      "sha256": "16a4304f8ed393b36371d4567999968a48a46298cfb91ade9bf41006598710cd",
+      "yonepse_sha256": "2e13876c0e7d4e482b3b6ec5127ef2856254bab981a74301b3241d9d92240977",
+      "target_2827_count": 0,
+      "matches": {
+        "579": {
+          "symbol": "JBBLPO",
+          "count": 1
+        }
+      },
+      "invalid_symbol_count": 0
+    },
+    {
+      "date": "2026-12-02",
+      "revision": "eb7ea458070fab7dea6c17276e029ce40a5b1856",
+      "bytes": 603760,
+      "sha256": "4610613905373a36b90bbe88f09b9e55dee3e45385a00e80edac5951471f2c2f",
+      "yonepse_sha256": "2081f4c1ee8b596c0aa3d0fde60004f8654deca987e9c4b4a7b2b86d9a5e4ee0",
+      "target_2827_count": 0,
+      "matches": {},
+      "invalid_symbol_count": 0
+    }
+  ],
+  "normalization": "successful in workflow 269",
+  "mappings": {
+    "579": "JBBLPO"
+  },
+  "promotion_eligible": false,
+  "promotion_note": "Same trading date corroboration; independent origin and multi-date gate not established."
+}

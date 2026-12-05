@@ -1,0 +1,38 @@
+{
+  "scope": "research-only",
+  "officially_verified": false,
+  "base_evidence_commit": "cf94bc784eda410e95cbeb183c0ee30498d54de0",
+  "workflow_run": 47060263367,
+  "job": 144093706349,
+  "provider": "AnkitSanjyal/nepse-market-data",
+  "revision": "d482aaa6bcd2c593ce7147d2189fcf5e1e86fb26",
+  "sessions": [
+    {
+      "date": "2026-11-20",
+      "path": "floorsheet/business_date=2026-11-20/part-0.parquet",
+      "sha256": "7f52d0004418a7aa82a5930e84438968022a14e3acf94ac9e3e51c431ccbc480",
+      "yonepse_sha256": "75ebcf8d73fea3f3712ab8b91b484092ca30b6236817615bb4b89e23fa2ebb70",
+      "matches": {
+        "609": {
+          "symbol": "MDBPO",
+          "count": 1
+        }
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "path": "floorsheet/business_date=2026-11-30/part-0.parquet",
+      "sha256": "ada38e6d49b90f62d778682b63d36c056a5530f2cc2c08051bc60f7454a3a583",
+      "yonepse_sha256": "2e13876c0e7d4e482b3b6ec5127ef2856254bab981a74301b3241d9d92240977",
+      "matches": {
+        "579": {
+          "symbol": "JBBLPO",
+          "count": 1
+        }
+      }
+    }
+  ],
+  "unresolved": [
+    2827
+  ]
+}
