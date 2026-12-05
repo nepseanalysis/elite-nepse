@@ -1,8 +1,8 @@
 {
-  "checked_at": "2026-12-05T05:13:23.219514+00:00",
+  "checked_at": "2026-12-05T06:33:46.210239+00:00",
   "languages": {
     "en": {
-      "count": 1416,
+      "count": 1420,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
@@ -14,7 +14,7 @@
         },
         "Nepse Alpha": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 1
         },
         "Nepal Stock Exchange": {
           "status": "reachable",
@@ -30,7 +30,7 @@
         },
         "Share Hub": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Bizmandu": {
           "status": "reachable",
@@ -90,7 +90,7 @@
         },
         "Onlinekhabar": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 1
         },
         "Kantipur": {
           "status": "reachable",
@@ -102,11 +102,11 @@
         },
         "Nepal Rastra Bank": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 1
         },
         "SEBON": {
           "status": "reachable",
-          "new_unique": 2
+          "new_unique": 0
         }
       }
     },
