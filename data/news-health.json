@@ -1,20 +1,20 @@
 {
-  "checked_at": "2026-12-05T01:29:56.996227+00:00",
+  "checked_at": "2026-12-05T02:44:05.095263+00:00",
   "languages": {
     "en": {
       "count": 1411,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
-          "new_unique": 88
+          "new_unique": 0
         },
         "Mero Lagani": {
           "status": "reachable",
-          "new_unique": 9
+          "new_unique": 0
         },
         "Nepse Alpha": {
           "status": "reachable",
-          "new_unique": 3
+          "new_unique": 0
         },
         "Nepal Stock Exchange": {
           "status": "reachable",
@@ -22,7 +22,7 @@
         },
         "Chukul": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Bizshala": {
           "status": "reachable",
@@ -30,7 +30,7 @@
         },
         "Share Hub": {
           "status": "reachable",
-          "new_unique": 8
+          "new_unique": 0
         },
         "Bizmandu": {
           "status": "reachable",
@@ -46,11 +46,11 @@
         },
         "Clickmandu": {
           "status": "reachable",
-          "new_unique": 3
+          "new_unique": 0
         },
         "Financial Notices": {
           "status": "reachable",
-          "new_unique": 2
+          "new_unique": 0
         },
         "Bizpati": {
           "status": "reachable",
@@ -86,7 +86,7 @@
         },
         "Insurance Khabar": {
           "status": "reachable",
-          "new_unique": 5
+          "new_unique": 0
         },
         "Onlinekhabar": {
           "status": "reachable",
@@ -94,19 +94,19 @@
         },
         "Kantipur": {
           "status": "reachable",
-          "new_unique": 3
+          "new_unique": 0
         },
         "Kathmandu Post": {
           "status": "reachable",
-          "new_unique": 5
+          "new_unique": 0
         },
         "Nepal Rastra Bank": {
           "status": "reachable",
-          "new_unique": 2
+          "new_unique": 0
         },
         "SEBON": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         }
       }
     },
