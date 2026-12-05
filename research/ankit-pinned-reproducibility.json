@@ -1,0 +1,61 @@
+{
+  "scope": "research-only",
+  "officially_verified": false,
+  "promotion_eligible": false,
+  "workflow": 288,
+  "run_id": 47070202565,
+  "baseline_commit": "19346963104553a4f87dcde01dd0ee848be01518",
+  "probe_commit": "37adca4a1ab4e69ec352a7bfc7264a6b780a0a45",
+  "sessions": [
+    {
+      "date": "2026-08-19",
+      "hashes_and_identities_reproduced": true
+    },
+    {
+      "date": "2026-08-20",
+      "hashes_and_identities_reproduced": true
+    },
+    {
+      "date": "2026-08-21",
+      "hashes_and_identities_reproduced": true
+    },
+    {
+      "date": "2026-08-24",
+      "hashes_and_identities_reproduced": true
+    },
+    {
+      "date": "2026-08-25",
+      "hashes_and_identities_reproduced": true
+    },
+    {
+      "date": "2026-11-19",
+      "hashes_and_identities_reproduced": true
+    },
+    {
+      "date": "2026-11-20",
+      "hashes_and_identities_reproduced": true
+    },
+    {
+      "date": "2026-11-24",
+      "hashes_and_identities_reproduced": true
+    },
+    {
+      "date": "2026-11-30",
+      "hashes_and_identities_reproduced": true
+    }
+  ],
+  "matches": [
+    {
+      "date": "2026-11-20",
+      "sid": 609,
+      "symbol": "MDBPO",
+      "count": 1
+    },
+    {
+      "date": "2026-11-30",
+      "sid": 579,
+      "symbol": "JBBLPO",
+      "count": 1
+    }
+  ]
+}

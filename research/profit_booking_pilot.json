@@ -1,0 +1,215 @@
+{
+  "source": "samirwagle/Nepse-All-Scraper",
+  "start": "2025-12-01",
+  "end": "2026-11-30",
+  "method": "Nonoverlapping within symbol and threshold; close gain within five sessions, subsequent five-session close return; unadjusted third-party data; exploratory, not executable backtest",
+  "summary": [
+    {
+      "target": 2,
+      "events": 63,
+      "negative": 32,
+      "mean": 0.6197344264011475
+    },
+    {
+      "target": 3,
+      "events": 47,
+      "negative": 21,
+      "mean": 0.7682810247846883
+    },
+    {
+      "target": 5,
+      "events": 34,
+      "negative": 21,
+      "mean": -0.4717686518726834
+    },
+    {
+      "target": 7,
+      "events": 20,
+      "negative": 16,
+      "mean": -1.5946389994468342
+    },
+    {
+      "target": 10,
+      "events": 8,
+      "negative": 8,
+      "mean": -3.8593779928160643
+    }
+  ],
+  "results": [
+    {
+      "symbol": "NABIL",
+      "target": 2,
+      "events": 8,
+      "negative": 3,
+      "sum": -2.7177967099854765
+    },
+    {
+      "symbol": "NABIL",
+      "target": 3,
+      "events": 6,
+      "negative": 3,
+      "sum": -3.1948033558052984
+    },
+    {
+      "symbol": "NABIL",
+      "target": 5,
+      "events": 1,
+      "negative": 1,
+      "sum": -4.036697247706423
+    },
+    {
+      "symbol": "NABIL",
+      "target": 7,
+      "events": 1,
+      "negative": 1,
+      "sum": -4.036697247706423
+    },
+    {
+      "symbol": "NABIL",
+      "target": 10,
+      "events": 0,
+      "negative": 0,
+      "sum": 0
+    },
+    {
+      "symbol": "AHPC",
+      "target": 2,
+      "events": 12,
+      "negative": 5,
+      "sum": 14.780922595851175
+    },
+    {
+      "symbol": "AHPC",
+      "target": 3,
+      "events": 10,
+      "negative": 3,
+      "sum": 15.087136479820094
+    },
+    {
+      "symbol": "AHPC",
+      "target": 5,
+      "events": 9,
+      "negative": 5,
+      "sum": -4.108855198838479
+    },
+    {
+      "symbol": "AHPC",
+      "target": 7,
+      "events": 5,
+      "negative": 4,
+      "sum": -13.085153653223648
+    },
+    {
+      "symbol": "AHPC",
+      "target": 10,
+      "events": 2,
+      "negative": 2,
+      "sum": -10.609507640067928
+    },
+    {
+      "symbol": "API",
+      "target": 2,
+      "events": 13,
+      "negative": 5,
+      "sum": 22.494695544950115
+    },
+    {
+      "symbol": "API",
+      "target": 3,
+      "events": 9,
+      "negative": 4,
+      "sum": 8.838317680421847
+    },
+    {
+      "symbol": "API",
+      "target": 5,
+      "events": 7,
+      "negative": 3,
+      "sum": 6.084776185762099
+    },
+    {
+      "symbol": "API",
+      "target": 7,
+      "events": 4,
+      "negative": 2,
+      "sum": 5.174804548609302
+    },
+    {
+      "symbol": "API",
+      "target": 10,
+      "events": 1,
+      "negative": 1,
+      "sum": -2.0588235294117685
+    },
+    {
+      "symbol": "SHIVM",
+      "target": 2,
+      "events": 14,
+      "negative": 9,
+      "sum": 4.012911479665094
+    },
+    {
+      "symbol": "SHIVM",
+      "target": 3,
+      "events": 10,
+      "negative": 5,
+      "sum": 6.360723329027339
+    },
+    {
+      "symbol": "SHIVM",
+      "target": 5,
+      "events": 7,
+      "negative": 5,
+      "sum": -5.48559855826507
+    },
+    {
+      "symbol": "SHIVM",
+      "target": 7,
+      "events": 4,
+      "negative": 4,
+      "sum": -8.042022562838325
+    },
+    {
+      "symbol": "SHIVM",
+      "target": 10,
+      "events": 2,
+      "negative": 2,
+      "sum": -9.518518518518515
+    },
+    {
+      "symbol": "NICA",
+      "target": 2,
+      "events": 16,
+      "negative": 10,
+      "sum": 0.4725359527913886
+    },
+    {
+      "symbol": "NICA",
+      "target": 3,
+      "events": 12,
+      "negative": 6,
+      "sum": 9.01783403141637
+    },
+    {
+      "symbol": "NICA",
+      "target": 5,
+      "events": 10,
+      "negative": 7,
+      "sum": -8.493759344623363
+    },
+    {
+      "symbol": "NICA",
+      "target": 7,
+      "events": 6,
+      "negative": 5,
+      "sum": -11.90371107377759
+    },
+    {
+      "symbol": "NICA",
+      "target": 10,
+      "events": 3,
+      "negative": 3,
+      "sum": -8.688174254530301
+    }
+  ]
+}

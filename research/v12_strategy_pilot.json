@@ -1,0 +1,88 @@
+{
+  "source": "Third-party Nepse-All-Scraper daily OHLCV; unverified, unadjusted",
+  "assumptions": "Close above SMA20, rising close, volume >=1.5 times prior 19-session mean; next open entry; 3% stop; five-session maximum; stop first on ambiguous bar; 0.5% fee each side; no tax or slippage; independent trades per stock and target",
+  "results": [
+    {
+      "symbol": "NABIL",
+      "rejected": true
+    },
+    {
+      "symbol": "AHPC",
+      "rejected": true
+    },
+    {
+      "symbol": "API",
+      "rejected": true
+    },
+    {
+      "symbol": "SHIVM",
+      "rejected": true
+    },
+    {
+      "symbol": "NICA",
+      "rejected": true
+    },
+    {
+      "symbol": "HBL",
+      "rejected": true
+    },
+    {
+      "symbol": "EBL",
+      "rejected": true
+    },
+    {
+      "symbol": "SANIMA",
+      "rejected": true
+    },
+    {
+      "symbol": "GBIME",
+      "rejected": true
+    },
+    {
+      "symbol": "NMB",
+      "rejected": true
+    }
+  ],
+  "aggregate": [
+    {
+      "target": 2,
+      "n": 0,
+      "w": 0,
+      "mean": null,
+      "stops": 0,
+      "targets": 0
+    },
+    {
+      "target": 3,
+      "n": 0,
+      "w": 0,
+      "mean": null,
+      "stops": 0,
+      "targets": 0
+    },
+    {
+      "target": 5,
+      "n": 0,
+      "w": 0,
+      "mean": null,
+      "stops": 0,
+      "targets": 0
+    },
+    {
+      "target": 7,
+      "n": 0,
+      "w": 0,
+      "mean": null,
+      "stops": 0,
+      "targets": 0
+    },
+    {
+      "target": 10,
+      "n": 0,
+      "w": 0,
+      "mean": null,
+      "stops": 0,
+      "targets": 0
+    }
+  ]
+}

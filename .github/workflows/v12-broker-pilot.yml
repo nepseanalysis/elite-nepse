@@ -1,0 +1,51 @@
+name: V12 broker archive pilot
+on:
+  push:
+    branches: [v12-pro-development]
+    paths:
+      - 'scripts/v12_fetch_broker_summary.py'
+      - 'scripts/v12_broker_flow.py'
+      - '.github/workflows/v12-broker-pilot.yml'
+  workflow_dispatch:
+  schedule:
+    # Nepal time: 15:45, 16:45, 17:45, 18:45, 19:45 Sunday–Thursday.
+    - cron: '0 10-14 * * 0-4'
+permissions:
+  contents: write
+concurrency:
+  group: v12-broker-publish
+  cancel-in-progress: false
+jobs:
+  summarize:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v12-pro-development
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s scripts -p test_broker_aggregation.py
+      - run: python scripts/v12_fetch_broker_summary.py
+        env:
+          V12_SESSIONS: '250'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v12-broker-summary-unverified
+          path: research/generated/broker_summary.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Publish successful summary to development branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/generated/broker_summary.json research/generated/broker_audit.json research/generated/daily research/generated/stocks
+          git diff --cached --quiet || git commit -m "Update unverified broker summary"
+          for attempt in 1 2 3; do
+            git fetch origin v12-pro-development
+            git rebase origin/v12-pro-development || { git rebase --abort; exit 1; }
+            git push origin HEAD:v12-pro-development && exit 0
+            sleep 5
+          done
+          exit 1

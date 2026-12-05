@@ -1,0 +1,25 @@
+{
+  "scope": "research-only",
+  "officially_verified": false,
+  "promotion_eligible": false,
+  "target": 2827,
+  "source": "shreeja007/nepse_analyser",
+  "ref": "master",
+  "documentation_blob": "60552c306a7adc044d33ff5416ef6207a1918af1",
+  "stockmap_blob": "dfb67aa069eac959f1464a195760633b1f3fb188",
+  "documented_snapshot_date": "2026-02-22",
+  "documented_security_count": 753,
+  "documented_sample_ids": [
+    131,
+    132,
+    133,
+    134,
+    135
+  ],
+  "target_in_documentation": false,
+  "target_in_stockmap_text": false,
+  "sql_code_search_hits": 0,
+  "full_database_retrieved": false,
+  "authorization_for_production": false,
+  "limitations": "Documentation reports local database verification; sample rows are not exhaustive. Stockmap is symbol keyed. No authorized database export established."
+}

@@ -26,8 +26,8 @@ jobs:
           scripts.forEach((s,i)=>new vm.Script(s,{filename:'inline-'+i+'.js'}));
           const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
           for(const id of ['v11Canvas','v11Range','v64Signal','v66Integrated','coSignal','coRows']) assert.equal(ids.filter(x=>x===id).length,1,id);
-          const chart = scripts.find(s=>s.includes('function technical(i)'));
-          const start=chart.indexOf('function sma('), end=chart.indexOf('function technical(');
+          const chart = scripts.find(s=>s.includes('function calc(a)'));
+          const start=chart.indexOf('function sma('), end=chart.indexOf('let pointerY=null;');
           assert(start>=0 && end>start);
           const ctx=vm.createContext({valid:Number.isFinite});
           vm.runInContext(chart.slice(start,end),ctx);
@@ -39,6 +39,17 @@ jobs:
           assert(Math.abs(a.mac[219]-7)<1e-8);
           assert.equal(a.vol[219],1000);
           assert(a.upper[219]>a.SMA20[219] && a.lower[219]<a.SMA20[219]);
+          const techStart=chart.indexOf('function technical(i)'), techEnd=chart.indexOf('function show()',techStart);
+          assert(techStart>=0 && techEnd>techStart);
+          ctx.rows=rows.map(r=>({...r,h:r.c+2,l:r.c-2}));
+          ctx.ind=a;
+          vm.runInContext(chart.slice(techStart,techEnd),ctx);
+          assert.equal(ctx.technical(219).support,297);
+          assert.equal(ctx.technical(219).resistance,320);
+          assert.equal(ctx.technical(219).trend,'Bullish');
+          assert.equal(ctx.technical(19),null);
+          ctx.rows[218].h=NaN;
+          assert.equal(ctx.technical(219),null);
           const main=scripts.find(s=>s.includes('function coScore('));
           const co=main.slice(main.indexOf('function coScore('),main.indexOf('function coRender('));
           vm.runInContext(co,ctx);
@@ -48,6 +59,8 @@ jobs:
           assert.equal(b.signal,'BUY');
           assert.equal(b.net,6000);
           assert.equal(b.netValue,600000);
+          assert(html.includes('Unverified — signal disabled'));
+          assert(html.includes('Combined broker and technical signals unavailable pending verified coverage.'));
           assert.equal(ctx.coScore(sessions,false)[0].signal,'INSUFFICIENT');
           console.log('Dashboard syntax, required IDs, indicators and broker fixtures passed');
           NODE

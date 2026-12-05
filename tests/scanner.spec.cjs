@@ -1,0 +1,42 @@
+const {test,expect}=require('@playwright/test');
+const bundle=require('../research/scanner-dashboard.json');
+for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
+ test.describe(viewport.width+'px',()=>{
+ test.use({viewport});
+ test('navigation, real data, filters, broker evidence',async({page})=>{
+  await page.goto('http://127.0.0.1:8765/index.html');
+  await page.getByRole('link',{name:'Professional Market Scanner'}).click();
+  await expect(page).toHaveURL(/scanner\.html$/);
+  await expect(page.locator('#summary')).toContainText(bundle.market.as_of);
+  await expect(page.locator('#rows tr')).toHaveCount(bundle.market.universe);
+  await expect(page.locator('#status')).toContainText('publication disabled');
+  await page.locator('#trend').selectOption('bullish research');
+  await expect(page.locator('#rows tr')).toHaveCount(bundle.market.research.filter(r=>r.research_bias==='bullish research').length);
+  await page.locator('#min').selectOption('85');
+  await expect(page.locator('#rows tr')).toHaveCount(bundle.market.research.filter(r=>r.research_bias==='bullish research'&&r.score>=85).length);
+  await page.locator('#trend').selectOption('');
+  await page.locator('#min').selectOption('0');
+  await page.locator('#sort').selectOption('volume');
+  const expected=[...bundle.market.research].sort((a,b)=>(b.technical?.relative_volume??-1)-(a.technical?.relative_volume??-1))[0];
+  await expect(page.locator('#rows tr').first().locator('button')).toHaveText(expected.symbol);
+  const stock=bundle.market.research.find(r=>r.technical&&bundle.brokers.some(b=>b.symbol===r.symbol&&Number(b.net_amount)>0));
+  await page.locator('#search').fill(stock.symbol);
+  await page.locator('#rows').getByRole('button',{name:stock.symbol,exact:true}).click();
+  await expect(page.locator('#detail h2')).toHaveText(stock.symbol);
+  const buyer=bundle.brokers.filter(b=>b.symbol===stock.symbol&&Number(b.net_amount)>0).sort((a,b)=>Number(b.net_amount)-Number(a.net_amount))[0];
+  await expect(page.locator('#detail table').first().locator('tr').nth(1).locator('td').first()).toHaveText(String(buyer.broker));
+  await expect(page.locator('#detail')).not.toContainText('undefined');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+  await page.locator('#search').fill('NO_SUCH_SYMBOL_123');
+  await expect(page.locator('#rows tr')).toHaveCount(0);
+  await page.getByRole('link',{name:'Elite NEPSE dashboard'}).click();
+  await expect(page).toHaveURL(/index\.html$/);
+ });
+ for(const mode of ['404','malformed','unsafe'])test('fails closed '+mode,async({page})=>{
+  await page.route('**/research/scanner-dashboard.json',route=>route.fulfill(mode==='404'?{status:404,body:''}:mode==='malformed'?{status:200,body:'not json'}:{json:{market:{...bundle.market,officially_verified:true},brokers:[]}}));
+  await page.goto('http://127.0.0.1:8765/scanner.html');
+  await expect(page.locator('#summary')).toContainText('Scanner unavailable');
+  await expect(page.locator('#rows tr')).toHaveCount(0);
+ });
+ });
+}
