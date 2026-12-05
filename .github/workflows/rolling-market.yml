@@ -25,7 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: v12-pro-development
+          ref: ${{ github.event_name == 'schedule' && 'v12-pro-development' || github.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -39,6 +39,10 @@ jobs:
       - run: python research/rolling_market.py
       - run: python research/full_market.py
       - run: python research/build_scanner_dashboard.py
+      - name: Stage the newly generated dashboard for diagnostics
+        run: |
+          mkdir -p rolling-artifacts
+          cp research/scanner-dashboard.json rolling-artifacts/
       - name: Publish only validated development research
         run: |
           git fetch origin v12-pro-development
@@ -69,4 +73,4 @@ jobs:
             floorsheet-audit.json
             broker-flow-report.json
             full-market-report.json
-            research/scanner-dashboard.json
+            rolling-artifacts/scanner-dashboard.json
