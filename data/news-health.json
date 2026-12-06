@@ -1,16 +1,16 @@
 {
-  "checked_at": "2026-12-06T17:52:10.347454+00:00",
+  "checked_at": "2026-12-06T18:57:37.633593+00:00",
   "languages": {
     "en": {
-      "count": 1743,
+      "count": 1764,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 6
         },
         "Mero Lagani": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 5
         },
         "Nepse Alpha": {
           "status": "reachable",
@@ -30,7 +30,7 @@
         },
         "Share Hub": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 1
         },
         "Bizmandu": {
           "status": "reachable",
@@ -38,7 +38,7 @@
         },
         "Artha Sarokar": {
           "status": "reachable",
-          "new_unique": 2
+          "new_unique": 0
         },
         "Arthapath": {
           "status": "reachable",
@@ -86,7 +86,7 @@
         },
         "Insurance Khabar": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 1
         },
         "Onlinekhabar": {
           "status": "reachable",
@@ -106,7 +106,7 @@
         },
         "SEBON": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 8
         }
       }
     },
