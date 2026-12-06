@@ -1,8 +1,8 @@
 {
-  "checked_at": "2026-12-06T08:32:19.810096+00:00",
+  "checked_at": "2026-12-06T09:31:59.949348+00:00",
   "languages": {
     "en": {
-      "count": 1649,
+      "count": 1659,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
@@ -10,7 +10,7 @@
         },
         "Mero Lagani": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 1
         },
         "Nepse Alpha": {
           "status": "reachable",
@@ -30,7 +30,7 @@
         },
         "Share Hub": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 1
         },
         "Bizmandu": {
           "status": "reachable",
@@ -50,7 +50,7 @@
         },
         "Financial Notices": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 1
         },
         "Bizpati": {
           "status": "reachable",
@@ -106,7 +106,7 @@
         },
         "SEBON": {
           "status": "reachable",
-          "new_unique": 4
+          "new_unique": 6
         }
       }
     },
