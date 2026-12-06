@@ -52,6 +52,13 @@ class RollingTests(unittest.TestCase):
         self.assertEqual(select_sessions(rows,datetime(2026,11,27,15)),["2026-11-24","2026-11-25","2026-11-26"])
         self.assertEqual(select_sessions(rows,datetime(2026,11,27,16)),["2026-11-25","2026-11-26","2026-11-27"])
         with self.assertRaises(ValueError): select_sessions(rows,datetime(2026,12,5,16))
+    def test_weekends_and_unpublished_weekdays_are_skipped(self):
+        rows = [dict(published_date=f"2026-12-{day:02}", close="100")
+                for day in (2, 3, 4, 5, 6, 8)]
+        self.assertEqual(select_sessions(rows, datetime(2026, 12, 7, 16)),
+                         ["2026-12-02", "2026-12-03", "2026-12-04"])
+        self.assertEqual(select_sessions(rows, datetime(2026, 12, 8, 16)),
+                         ["2026-12-03", "2026-12-04", "2026-12-08"])
     def test_wrong_contract(self):
         raw=b"date,contract_no,quantity,amount\n2026-11-27,20261126001,1,100\n"
         with self.assertRaises(ValueError): audit(raw,"2026-11-27",len(raw),set())

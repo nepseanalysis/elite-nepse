@@ -13,11 +13,18 @@ from recover_floorsheet import recover
 from benchmark_provenance import verify_evidence
 
 def select_sessions(rows, now):
-    today=now.date().isoformat()
-    days=sorted({r["published_date"] for r in rows if r["published_date"]<today or (r["published_date"]==today and now.hour>=16) if float(r["close"])>0})
-    if len(days)<3 or (now.date()-datetime.fromisoformat(days[-1]).date()).days>4:
+    today = now.date()
+    sessions = set()
+    for row in rows:
+        day = datetime.fromisoformat(row["published_date"]).date()
+        if day.weekday() >= 5 or day > today or (day == today and now.hour < 16):
+            continue
+        if float(row["close"]) > 0:
+            sessions.add(day)
+    days = sorted(sessions)
+    if len(days) < 3 or (today - days[-1]).days > 4:
         raise ValueError("Missing or stale benchmark")
-    return days[-3:]
+    return [day.isoformat() for day in days[-3:]]
 
 def read(url):
     with urlopen(url,timeout=120) as f: return f.read()
