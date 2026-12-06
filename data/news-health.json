@@ -1,8 +1,8 @@
 {
-  "checked_at": "2026-12-06T14:56:21.017836+00:00",
+  "checked_at": "2026-12-06T15:53:06.475099+00:00",
   "languages": {
     "en": {
-      "count": 1729,
+      "count": 1732,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
@@ -106,12 +106,12 @@
         },
         "SEBON": {
           "status": "reachable",
-          "new_unique": 11
+          "new_unique": 3
         }
       }
     },
     "ne": {
-      "count": 13,
+      "count": 14,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
@@ -123,7 +123,7 @@
         },
         "Nepse Alpha": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 1
         },
         "Nepal Stock Exchange": {
           "status": "reachable",
