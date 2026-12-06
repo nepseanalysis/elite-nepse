@@ -59,6 +59,15 @@ class RollingTests(unittest.TestCase):
                          ["2026-12-02", "2026-12-03", "2026-12-04"])
         self.assertEqual(select_sessions(rows, datetime(2026, 12, 8, 16)),
                          ["2026-12-03", "2026-12-04", "2026-12-08"])
+    def test_excluded_sessions_cannot_make_a_stale_window_current(self):
+        rows = [dict(published_date=day, close="100") for day in
+                ("2026-11-26", "2026-11-27", "2026-12-01", "2026-12-02",
+                 "2026-12-03", "2026-12-04", "2026-12-07")]
+        excluded = ("2026-12-02", "2026-12-03", "2026-12-04")
+        with self.assertRaisesRegex(ValueError, "Missing or stale benchmark"):
+            select_sessions(rows, datetime(2026, 12, 6, 16), excluded)
+        self.assertEqual(select_sessions(rows, datetime(2026, 12, 7, 16), excluded),
+                         ["2026-11-27", "2026-12-01", "2026-12-07"])
     def test_wrong_contract(self):
         raw=b"date,contract_no,quantity,amount\n2026-11-27,20261126001,1,100\n"
         with self.assertRaises(ValueError): audit(raw,"2026-11-27",len(raw),set())

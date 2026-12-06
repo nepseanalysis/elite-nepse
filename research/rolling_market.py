@@ -1,4 +1,4 @@
-import csv, io, json, hashlib
+import csv, io, json, hashlib, os
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 from pathlib import Path
@@ -12,10 +12,12 @@ from broker_intelligence import aggregate, rank_flows
 from recover_floorsheet import recover
 from benchmark_provenance import verify_evidence
 
-def select_sessions(rows, now):
+def select_sessions(rows, now, excluded_dates=()):
     today = now.date()
     sessions = set()
     for row in rows:
+        if row["published_date"] in excluded_dates:
+            continue
         day = datetime.fromisoformat(row["published_date"]).date()
         if day.weekday() >= 5 or day > today or (day == today and now.hour < 16):
             continue
@@ -85,16 +87,18 @@ def benchmark_count(day, expected, evidence):
 def main():
     now=datetime.now(ZoneInfo("Asia/Kathmandu"))
     days=[]
+    excluded_dates = os.environ.get("V12_EXCLUDED_SESSION_DATES", "").split()
     status_path=Path("rolling-status.json")
     try:
         rows=list(csv.DictReader(io.StringIO(read(PRICE+"NEPSE_INDEX.csv").decode("utf-8-sig"))))
-        days=select_sessions(rows,now)
+        days=select_sessions(rows,now,excluded_dates)
         manifest={r["date"]:r for r in json.loads(read(BASE+"docs/api/floorsheet/index.json"))}
         evidence_path=Path('research/verified-session-totals.json')
         evidence=json.loads(evidence_path.read_text()) if evidence_path.exists() else {}
     except Exception as exc:
         status_path.write_text(json.dumps(dict(
-            checked_at=now.isoformat(), sessions=days, reason=str(exc) or type(exc).__name__,
+            checked_at=now.isoformat(), sessions=days, excluded_sessions=excluded_dates,
+            reason=str(exc) or type(exc).__name__,
             officially_verified=False, status="blocked", signals=[],
             fallback="Preserve previously published dashboard; no new signals",
         ),indent=2))
