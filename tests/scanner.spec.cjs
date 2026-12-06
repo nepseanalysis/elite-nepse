@@ -30,7 +30,7 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
   await page.locator('#search').fill('NO_SUCH_SYMBOL_123');
   await expect(page.locator('#rows tr')).toHaveCount(0);
-  await page.getByRole('link',{name:'Elite NEPSE dashboard'}).click();
+  await page.getByRole('link',{name:'NEPSE Intelligence Analysis dashboard'}).click();
   await expect(page).toHaveURL(/index\.html$/);
  });
  for (const mode of ['validated', 'incomplete', 'wrong session', 'duplicate rank']) {
