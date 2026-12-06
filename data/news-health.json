@@ -1,28 +1,28 @@
 {
-  "checked_at": "2026-12-06T00:24:23.248819+00:00",
+  "checked_at": "2026-12-06T01:56:32.337226+00:00",
   "languages": {
     "en": {
-      "count": 1570,
+      "count": 1577,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
-          "new_unique": 38
+          "new_unique": 2
         },
         "Mero Lagani": {
           "status": "reachable",
-          "new_unique": 25
+          "new_unique": 2
         },
         "Nepse Alpha": {
           "status": "reachable",
-          "new_unique": 4
+          "new_unique": 0
         },
         "Nepal Stock Exchange": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Chukul": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Bizshala": {
           "status": "reachable",
@@ -30,7 +30,7 @@
         },
         "Share Hub": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Bizmandu": {
           "status": "reachable",
@@ -38,7 +38,7 @@
         },
         "Artha Sarokar": {
           "status": "reachable",
-          "new_unique": 9
+          "new_unique": 0
         },
         "Arthapath": {
           "status": "reachable",
@@ -46,11 +46,11 @@
         },
         "Clickmandu": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Financial Notices": {
           "status": "reachable",
-          "new_unique": 13
+          "new_unique": 0
         },
         "Bizpati": {
           "status": "reachable",
@@ -70,7 +70,7 @@
         },
         "Banking Khabar": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Aarthik News": {
           "status": "reachable",
@@ -86,27 +86,27 @@
         },
         "Insurance Khabar": {
           "status": "reachable",
-          "new_unique": 4
+          "new_unique": 0
         },
         "Onlinekhabar": {
           "status": "reachable",
-          "new_unique": 2
+          "new_unique": 0
         },
         "Kantipur": {
           "status": "reachable",
-          "new_unique": 5
+          "new_unique": 0
         },
         "Kathmandu Post": {
           "status": "reachable",
-          "new_unique": 2
+          "new_unique": 0
         },
         "Nepal Rastra Bank": {
           "status": "reachable",
-          "new_unique": 2
+          "new_unique": 0
         },
         "SEBON": {
           "status": "reachable",
-          "new_unique": 4
+          "new_unique": 3
         }
       }
     },
