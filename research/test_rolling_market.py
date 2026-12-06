@@ -9,6 +9,21 @@ from unittest.mock import patch
 import rolling_market
 from rolling_market import select_sessions,audit
 class RollingTests(unittest.TestCase):
+    def test_feed_failure_replaces_old_status_and_preserves_report(self):
+        with TemporaryDirectory() as directory, chdir(directory):
+            published = Path("broker-flow-report.json")
+            published.write_text("previous report")
+            status_path = Path("rolling-status.json")
+            status_path.write_text('{"status": "reconciled"}')
+            with patch.object(rolling_market, "read", side_effect=OSError("Feed unavailable")):
+                with self.assertRaisesRegex(OSError, "Feed unavailable"):
+                    rolling_market.main()
+            status = json.loads(status_path.read_text())
+            self.assertEqual(status["status"], "blocked")
+            self.assertEqual(status["reason"], "Feed unavailable")
+            self.assertEqual(status["signals"], [])
+            self.assertEqual(published.read_text(), "previous report")
+
     def test_reports_every_blocked_session_without_publishing(self):
         days = ["2026-12-02", "2026-12-03", "2026-12-04"]
         benchmark = ("published_date,close,traded_amount\n"

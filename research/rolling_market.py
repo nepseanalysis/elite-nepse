@@ -77,13 +77,23 @@ def benchmark_count(day, expected, evidence):
 
 def main():
     now=datetime.now(ZoneInfo("Asia/Kathmandu"))
-    rows=list(csv.DictReader(io.StringIO(read(PRICE+"NEPSE_INDEX.csv").decode("utf-8-sig"))))
-    days=select_sessions(rows,now)
-    manifest={r["date"]:r for r in json.loads(read(BASE+"docs/api/floorsheet/index.json"))}
+    days=[]
+    status_path=Path("rolling-status.json")
+    try:
+        rows=list(csv.DictReader(io.StringIO(read(PRICE+"NEPSE_INDEX.csv").decode("utf-8-sig"))))
+        days=select_sessions(rows,now)
+        manifest={r["date"]:r for r in json.loads(read(BASE+"docs/api/floorsheet/index.json"))}
+        evidence_path=Path('research/verified-session-totals.json')
+        evidence=json.loads(evidence_path.read_text()) if evidence_path.exists() else {}
+    except Exception as exc:
+        status_path.write_text(json.dumps(dict(
+            checked_at=now.isoformat(), sessions=days, reason=str(exc) or type(exc).__name__,
+            officially_verified=False, status="blocked", signals=[],
+            fallback="Preserve previously published dashboard; no new signals",
+        ),indent=2))
+        raise
     missing=[day for day in days if day not in manifest]
-    Path("rolling-status.json").write_text(json.dumps(dict(checked_at=now.isoformat(),sessions=days,missing_collection_labels=missing,officially_verified=False,status="checking"),indent=2))
-    evidence_path=Path('research/verified-session-totals.json')
-    evidence=json.loads(evidence_path.read_text()) if evidence_path.exists() else {}
+    status_path.write_text(json.dumps(dict(checked_at=now.isoformat(),sessions=days,missing_collection_labels=missing,officially_verified=False,status="checking"),indent=2))
     files={}; reports=[]; failures={}
     for day in days:
         try:
