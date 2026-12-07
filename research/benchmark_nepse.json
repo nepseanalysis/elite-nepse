@@ -4,7 +4,7 @@
     "https://github.com/binayabaral/nepal-market-data/blob/main/data/nepse/NEPSE_INDEX.csv",
     "https://github.com/SauravBhattarai19/trial_nepse/blob/main/data/nepse-index.csv"
   ],
-  "matched_rows": 433,
+  "matched_rows": 434,
   "excluded_unmatched": 0,
   "rows": [
     {
@@ -3037,6 +3037,13 @@
       "high": 2628.86,
       "low": 2601.91,
       "ltp": 2608.78
+    },
+    {
+      "date": "2026-12-07",
+      "open": 2607.72,
+      "high": 2610.85,
+      "low": 2591.76,
+      "ltp": 2596.16
     }
   ]
 }
