@@ -38,8 +38,6 @@ jobs:
       - run: python research/parquet_probe.py
       - run: python research/provider_coverage.py
       - run: python research/rolling_market.py
-        env:
-          V12_EXCLUDED_SESSION_DATES: '2026-12-02 2026-12-03 2026-12-04'
       - run: python research/full_market.py
       - run: python research/build_scanner_dashboard.py
       - name: Stage the newly generated dashboard for diagnostics

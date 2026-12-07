@@ -25,7 +25,7 @@ class RollingTests(unittest.TestCase):
             self.assertEqual(published.read_text(), "previous report")
 
     def test_reports_every_blocked_session_without_publishing(self):
-        days = ["2026-12-02", "2026-12-03", "2026-12-04"]
+        days = ["2026-11-30", "2026-12-01", "2026-12-07"]
         benchmark = ("published_date,close,traded_amount\n"
                      + "".join(f"{day},100,1000\n" for day in days)).encode()
         manifest = json.dumps([{"date": day} for day in days]).encode()
@@ -43,6 +43,7 @@ class RollingTests(unittest.TestCase):
                 day: f"Independent contract count unavailable for {day}" for day in days
             })
             self.assertEqual(status["failed_session"], days[0])
+            self.assertEqual(status["excluded_sessions"], ["2026-12-02", "2026-12-03", "2026-12-04"])
             self.assertEqual(status["completed_sessions"], [])
             self.assertEqual(status["signals"], [])
             self.assertEqual(published.read_text(), "previous report")

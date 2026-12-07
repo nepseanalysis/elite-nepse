@@ -12,6 +12,9 @@ from broker_intelligence import aggregate, rank_flows
 from recover_floorsheet import recover
 from benchmark_provenance import verify_evidence
 
+# Scheduled runs use the development checkout even when the workflow runs from main.
+EXCLUDED_SESSION_DATES = frozenset(("2026-12-02", "2026-12-03", "2026-12-04"))
+
 def select_sessions(rows, now, excluded_dates=()):
     today = now.date()
     sessions = set()
@@ -87,7 +90,9 @@ def benchmark_count(day, expected, evidence):
 def main():
     now=datetime.now(ZoneInfo("Asia/Kathmandu"))
     days=[]
-    excluded_dates = os.environ.get("V12_EXCLUDED_SESSION_DATES", "").split()
+    excluded_dates = sorted(EXCLUDED_SESSION_DATES.union(
+        os.environ.get("V12_EXCLUDED_SESSION_DATES", "").split()
+    ))
     status_path=Path("rolling-status.json")
     try:
         rows=list(csv.DictReader(io.StringIO(read(PRICE+"NEPSE_INDEX.csv").decode("utf-8-sig"))))
@@ -125,6 +130,7 @@ def main():
         first_failed=next(iter(failures))
         Path("rolling-status.json").write_text(json.dumps(dict(
             checked_at=now.isoformat(), sessions=days, missing_collection_labels=missing,
+            excluded_sessions=excluded_dates,
             failed_session=first_failed, reason=failures[first_failed], session_failures=failures,
             completed_sessions=list(files), officially_verified=False, status="blocked", signals=[],
             fallback="Preserve previously published dashboard; no new signals",
@@ -138,5 +144,5 @@ def main():
     ranking_status="available" if rankings else "withheld: incomplete identity coverage or no net activity"
     Path("floorsheet-audit.json").write_text(json.dumps(reports))
     Path("broker-flow-report.json").write_text(json.dumps(dict(sessions=days,source="two reconciled third-party archives; not officially verified",independently_verified=False,signals=[],coverage=coverage,flows=flows,rankings=rankings,ranking_status=ranking_status,ranking_sessions=days)))
-    Path("rolling-status.json").write_text(json.dumps(dict(checked_at=now.isoformat(),sessions=days,missing_collection_labels=missing,officially_verified=False,status="reconciled",coverage=coverage,signals=[]),indent=2))
+    status_path.write_text(json.dumps(dict(checked_at=now.isoformat(),sessions=days,excluded_sessions=excluded_dates,missing_collection_labels=missing,officially_verified=False,status="reconciled",coverage=coverage,signals=[]),indent=2))
 if __name__=="__main__": main()
