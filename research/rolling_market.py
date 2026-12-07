@@ -137,10 +137,21 @@ def main():
         ),indent=2))
         raise ValueError(f"Rolling market blocked on {len(failures)} of {len(days)} sessions. See rolling-status.json.")
     coverage={}
-    flows=aggregate(files,days,confirmed_complete=True,coverage=coverage)
-    if coverage["total_quantity"] != sum(r["quantity"] for r in reports) or sum(r["buy_quantity"] for r in flows)+coverage["excluded_quantity"] != coverage["total_quantity"] or sum(r["sell_quantity"] for r in flows)+coverage["excluded_quantity"] != coverage["total_quantity"]: raise ValueError("Quarantine-aware quantity mismatch")
-    if coverage["total_contracts"] != sum(r["unique_contracts"] for r in reports) or Decimal(coverage["total_turnover"]) != sum(Decimal(r["turnover"]) for r in reports): raise ValueError("Coverage totals mismatch")
-    rankings=rank_flows(flows)
+    try:
+        flows=aggregate(files,days,confirmed_complete=True,coverage=coverage)
+        if coverage["total_quantity"] != sum(r["quantity"] for r in reports) or sum(r["buy_quantity"] for r in flows)+coverage["excluded_quantity"] != coverage["total_quantity"] or sum(r["sell_quantity"] for r in flows)+coverage["excluded_quantity"] != coverage["total_quantity"]:
+            raise ValueError("Quarantine-aware quantity mismatch")
+        if coverage["total_contracts"] != sum(r["unique_contracts"] for r in reports) or Decimal(coverage["total_turnover"]) != sum(Decimal(r["turnover"]) for r in reports):
+            raise ValueError("Coverage totals mismatch")
+        rankings=rank_flows(flows)
+    except Exception as exc:
+        status_path.write_text(json.dumps(dict(
+            checked_at=now.isoformat(), sessions=days, excluded_sessions=excluded_dates,
+            missing_collection_labels=missing, reason=str(exc) or type(exc).__name__,
+            officially_verified=False, status="blocked", signals=[],
+            fallback="Preserve previously published dashboard; no new signals",
+        ),indent=2))
+        raise
     ranking_status="available" if rankings else "withheld: incomplete identity coverage or no net activity"
     Path("floorsheet-audit.json").write_text(json.dumps(reports))
     Path("broker-flow-report.json").write_text(json.dumps(dict(sessions=days,source="two reconciled third-party archives; not officially verified",independently_verified=False,signals=[],coverage=coverage,flows=flows,rankings=rankings,ranking_status=ranking_status,ranking_sessions=days)))

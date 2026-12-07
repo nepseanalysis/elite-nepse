@@ -9,6 +9,31 @@ from unittest.mock import patch
 import rolling_market
 from rolling_market import select_sessions,audit
 class RollingTests(unittest.TestCase):
+    def test_aggregation_failure_records_blocked_status(self):
+        days = ["2026-11-30", "2026-12-01", "2026-12-07"]
+        index = ("published_date,close,traded_amount\n"
+                 + "".join(f"{day},100,1000\n" for day in days)).encode()
+        with TemporaryDirectory() as directory, chdir(directory):
+            research = Path("research")
+            research.mkdir()
+            (research / "verified-session-totals.json").write_text(
+                json.dumps({day: {"sources": []} for day in days}))
+            (research / "approved-benchmark-providers.json").write_text("{}")
+            published = Path("broker-flow-report.json")
+            published.write_text("previous report")
+            with patch.object(rolling_market, "select_sessions", return_value=days), \
+                 patch.object(rolling_market, "read", side_effect=[index, b"[]"]), \
+                 patch.object(rolling_market, "market_benchmark", return_value=(1, 1000)), \
+                 patch.object(rolling_market, "recover", side_effect=lambda *a, **k: (None, {})), \
+                 patch.object(rolling_market, "aggregate", side_effect=ValueError("Invalid broker data")):
+                with self.assertRaisesRegex(ValueError, "Invalid broker data"):
+                    rolling_market.main()
+            status = json.loads(Path("rolling-status.json").read_text())
+            self.assertEqual(status["status"], "blocked")
+            self.assertEqual(status["reason"], "Invalid broker data")
+            self.assertEqual(status["signals"], [])
+            self.assertEqual(published.read_text(), "previous report")
+
     def test_feed_failure_replaces_old_status_and_preserves_report(self):
         with TemporaryDirectory() as directory, chdir(directory):
             published = Path("broker-flow-report.json")
