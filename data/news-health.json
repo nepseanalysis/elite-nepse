@@ -1,20 +1,20 @@
 {
-  "checked_at": "2026-12-08T12:45:06.658182+00:00",
+  "checked_at": "2026-12-08T14:27:03.288855+00:00",
   "languages": {
     "en": {
-      "count": 2220,
+      "count": 2226,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
-          "new_unique": 8
+          "new_unique": 3
         },
         "Mero Lagani": {
           "status": "reachable",
           "new_unique": 0
         },
         "Nepse Alpha": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 2
         },
         "Nepal Stock Exchange": {
           "status": "reachable",
@@ -30,15 +30,15 @@
         },
         "Share Hub": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 1
         },
         "Bizmandu": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
-        },
-        "Artha Sarokar": {
           "status": "reachable",
           "new_unique": 0
+        },
+        "Artha Sarokar": {
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
         },
         "Arthapath": {
           "status": "reachable",
@@ -166,12 +166,12 @@
           "new_unique": 0
         },
         "Bikash News": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Arthasansar": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Aarthik Abhiyan": {
           "status": "reachable",
@@ -202,8 +202,8 @@
           "new_unique": 0
         },
         "Kantipur": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Kathmandu Post": {
           "status": "reachable",
