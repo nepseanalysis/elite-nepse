@@ -1,20 +1,20 @@
 {
-  "checked_at": "2026-12-08T10:38:57.100808+00:00",
+  "checked_at": "2026-12-08T11:38:50.584970+00:00",
   "languages": {
     "en": {
-      "count": 2210,
+      "count": 2212,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
-          "new_unique": 2
+          "new_unique": 1
         },
         "Mero Lagani": {
           "status": "reachable",
-          "new_unique": 2
+          "new_unique": 0
         },
         "Nepse Alpha": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Nepal Stock Exchange": {
           "status": "reachable",
@@ -53,8 +53,8 @@
           "new_unique": 0
         },
         "Bizpati": {
-          "status": "reachable",
-          "new_unique": 0
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
         },
         "Bikash News": {
           "status": "reachable",
@@ -77,8 +77,8 @@
           "message": "HTTP Error 429: Too Many Requests"
         },
         "Corporate Nepal": {
-          "status": "reachable",
-          "new_unique": 0
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
         },
         "Corporate Khabar": {
           "status": "reachable",
@@ -94,11 +94,11 @@
         },
         "Kantipur": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 1
         },
         "Kathmandu Post": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Nepal Rastra Bank": {
           "status": "reachable",
@@ -114,8 +114,8 @@
       "count": 20,
       "publishers": {
         "ShareSansar": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Mero Lagani": {
           "status": "reachable",
@@ -159,7 +159,7 @@
         },
         "Financial Notices": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Bizpati": {
           "status": "reachable",
