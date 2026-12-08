@@ -1,36 +1,36 @@
 {
-  "checked_at": "2026-12-08T21:03:46.739592+00:00",
+  "checked_at": "2026-12-08T22:02:07.317636+00:00",
   "languages": {
     "en": {
-      "count": 2253,
+      "count": 2254,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Mero Lagani": {
-          "status": "reachable",
-          "new_unique": 0
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
         },
         "Nepse Alpha": {
           "status": "reachable",
-          "new_unique": 0
-        },
-        "Nepal Stock Exchange": {
-          "status": "reachable",
-          "new_unique": 0
-        },
-        "Chukul": {
-          "status": "reachable",
           "new_unique": 1
         },
+        "Nepal Stock Exchange": {
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
+        },
+        "Chukul": {
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
+        },
         "Bizshala": {
-          "status": "reachable",
-          "new_unique": 0
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
         },
         "Share Hub": {
-          "status": "reachable",
-          "new_unique": 0
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
         },
         "Bizmandu": {
           "status": "reachable",
@@ -45,8 +45,8 @@
           "new_unique": 0
         },
         "Clickmandu": {
-          "status": "reachable",
-          "new_unique": 0
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
         },
         "Financial Notices": {
           "status": "reachable",
@@ -102,7 +102,7 @@
         },
         "Nepal Rastra Bank": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "SEBON": {
           "status": "reachable",
