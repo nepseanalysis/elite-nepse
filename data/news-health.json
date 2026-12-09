@@ -1,24 +1,24 @@
 {
-  "checked_at": "2026-12-09T01:26:55.697651+00:00",
+  "checked_at": "2026-12-09T02:50:22.497272+00:00",
   "languages": {
     "en": {
-      "count": 2337,
+      "count": 2340,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 2
         },
         "Mero Lagani": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Nepse Alpha": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 1
         },
         "Nepal Stock Exchange": {
-          "status": "reachable",
-          "new_unique": 0
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
         },
         "Chukul": {
           "status": "reachable",
@@ -37,16 +37,16 @@
           "new_unique": 0
         },
         "Artha Sarokar": {
-          "status": "reachable",
-          "new_unique": 0
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
         },
         "Arthapath": {
           "status": "reachable",
           "new_unique": 0
         },
         "Clickmandu": {
-          "status": "reachable",
-          "new_unique": 0
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
         },
         "Financial Notices": {
           "status": "reachable",
@@ -85,8 +85,8 @@
           "new_unique": 0
         },
         "Insurance Khabar": {
-          "status": "reachable",
-          "new_unique": 0
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
         },
         "Onlinekhabar": {
           "status": "reachable",
@@ -98,7 +98,7 @@
         },
         "Kathmandu Post": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Nepal Rastra Bank": {
           "status": "reachable",
@@ -138,8 +138,8 @@
           "new_unique": 0
         },
         "Share Hub": {
-          "status": "reachable",
-          "new_unique": 0
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
         },
         "Bizmandu": {
           "status": "reachable",
