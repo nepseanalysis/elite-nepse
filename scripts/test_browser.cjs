@@ -34,7 +34,9 @@ const {readFile}=require('node:fs/promises');
  await page.waitForFunction(()=>document.querySelector('#overviewBreadth').textContent.includes(' down'));
  assert.match(await page.locator('#overviewBreadthDate').textContent(),/unchanged/);
  for(const [module,tabs] of Object.entries(groups))for(const tab of tabs)await openTab(module,tab);
- await openTab('brokers');
+ await openTab('market');
+ await page.getByRole('button',{name:'Upload Floorsheet CSV'}).click();
+ assert.equal(await page.locator('#manualFloorsheetFiles').evaluate(input=>document.activeElement===input),true);
  async function downloadText(name,filename){
   const [download]=await Promise.all([
    page.waitForEvent('download'),

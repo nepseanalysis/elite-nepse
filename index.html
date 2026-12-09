@@ -107,6 +107,7 @@ main button{min-height:40px}
         <h2>Market Overview</h2>
         <p>Market intelligence and trading research</p>
         <a href="scanner.html">Open the professional market scanner</a>
+        <button type="button" id="openFloorsheetUpload" class="ml-2 p-2">Upload Floorsheet CSV</button>
       </div>
       <dl class="market-summary" aria-label="Archived market summary">
         <div class="card p-4"><dt>NEPSE Index</dt><dd id="overviewIndex">—</dd><small id="overviewIndexDate">Awaiting archived benchmark</small></div>
@@ -1161,6 +1162,10 @@ $('chartIndicators').onclick=()=>{$('v11Toggles').hidden=!$('v11Toggles').hidden
   for (const module of modules) {
     module.addEventListener('click', () => tabs.find(tab => tab.dataset.tab === module.dataset.module).click());
   }
+  document.getElementById('openFloorsheetUpload').addEventListener('click', () => {
+    tabs.find(tab => tab.dataset.tab === 'brokers').click();
+    document.getElementById('manualFloorsheetFiles').focus();
+  });
   for (const tab of tabs) tab.addEventListener('click', sync);
   sync();
 })();
