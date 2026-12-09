@@ -1,0 +1,6497 @@
+[
+  {
+    "date": "2026-11-30",
+    "contracts": 42776,
+    "quantity": 10116988,
+    "turnover": "3997080405.93",
+    "source_git_blob_sha": "0881d7ffe8bd9ea4714fd1fbd0b3b05f3cb7443f",
+    "officially_verified": false,
+    "mapped_contracts": 0,
+    "mapped_quantity": 0,
+    "mapped_turnover": "0",
+    "quarantined": [
+      {
+        "security_id": 131,
+        "contracts": 381,
+        "quantity": 80849,
+        "turnover": "45208922.50"
+      },
+      {
+        "security_id": 132,
+        "contracts": 280,
+        "quantity": 111327,
+        "turnover": "23045955.70"
+      },
+      {
+        "security_id": 133,
+        "contracts": 160,
+        "quantity": 15386,
+        "turnover": "9984885.50"
+      },
+      {
+        "security_id": 134,
+        "contracts": 480,
+        "quantity": 85815,
+        "turnover": "17394756.80"
+      },
+      {
+        "security_id": 135,
+        "contracts": 216,
+        "quantity": 174707,
+        "turnover": "76082943.30"
+      },
+      {
+        "security_id": 137,
+        "contracts": 92,
+        "quantity": 11742,
+        "turnover": "8441060.50"
+      },
+      {
+        "security_id": 139,
+        "contracts": 725,
+        "quantity": 151839,
+        "turnover": "39275628.70"
+      },
+      {
+        "security_id": 140,
+        "contracts": 105,
+        "quantity": 40714,
+        "turnover": "11084987.00"
+      },
+      {
+        "security_id": 141,
+        "contracts": 492,
+        "quantity": 371470,
+        "turnover": "102091529.00"
+      },
+      {
+        "security_id": 142,
+        "contracts": 378,
+        "quantity": 217639,
+        "turnover": "50698121.30"
+      },
+      {
+        "security_id": 145,
+        "contracts": 123,
+        "quantity": 37862,
+        "turnover": "16508189.80"
+      },
+      {
+        "security_id": 147,
+        "contracts": 298,
+        "quantity": 105780,
+        "turnover": "59193112.30"
+      },
+      {
+        "security_id": 148,
+        "contracts": 16,
+        "quantity": 1707,
+        "turnover": "1446182.00"
+      },
+      {
+        "security_id": 149,
+        "contracts": 14,
+        "quantity": 572,
+        "turnover": "355264.90"
+      },
+      {
+        "security_id": 152,
+        "contracts": 244,
+        "quantity": 81241,
+        "turnover": "20410393.30"
+      },
+      {
+        "security_id": 153,
+        "contracts": 166,
+        "quantity": 28785,
+        "turnover": "19380279.20"
+      },
+      {
+        "security_id": 154,
+        "contracts": 88,
+        "quantity": 10399,
+        "turnover": "3426071.80"
+      },
+      {
+        "security_id": 155,
+        "contracts": 31,
+        "quantity": 818,
+        "turnover": "4741238.00"
+      },
+      {
+        "security_id": 156,
+        "contracts": 11,
+        "quantity": 188,
+        "turnover": "712357.00"
+      },
+      {
+        "security_id": 163,
+        "contracts": 26,
+        "quantity": 2285,
+        "turnover": "1353941.50"
+      },
+      {
+        "security_id": 164,
+        "contracts": 229,
+        "quantity": 20440,
+        "turnover": "20229629.30"
+      },
+      {
+        "security_id": 166,
+        "contracts": 177,
+        "quantity": 15880,
+        "turnover": "13753669.20"
+      },
+      {
+        "security_id": 171,
+        "contracts": 205,
+        "quantity": 130296,
+        "turnover": "53075729.90"
+      },
+      {
+        "security_id": 172,
+        "contracts": 25,
+        "quantity": 2259,
+        "turnover": "1367321.50"
+      },
+      {
+        "security_id": 176,
+        "contracts": 41,
+        "quantity": 6722,
+        "turnover": "2808694.80"
+      },
+      {
+        "security_id": 177,
+        "contracts": 16,
+        "quantity": 320,
+        "turnover": "4508689.00"
+      },
+      {
+        "security_id": 178,
+        "contracts": 53,
+        "quantity": 24535,
+        "turnover": "13809571.00"
+      },
+      {
+        "security_id": 179,
+        "contracts": 92,
+        "quantity": 16463,
+        "turnover": "6559350.10"
+      },
+      {
+        "security_id": 180,
+        "contracts": 102,
+        "quantity": 7015,
+        "turnover": "2459715.50"
+      },
+      {
+        "security_id": 182,
+        "contracts": 46,
+        "quantity": 2044,
+        "turnover": "1179803.40"
+      },
+      {
+        "security_id": 183,
+        "contracts": 48,
+        "quantity": 4754,
+        "turnover": "2491603.30"
+      },
+      {
+        "security_id": 184,
+        "contracts": 101,
+        "quantity": 40525,
+        "turnover": "24390192.10"
+      },
+      {
+        "security_id": 185,
+        "contracts": 47,
+        "quantity": 6145,
+        "turnover": "2951184.20"
+      },
+      {
+        "security_id": 186,
+        "contracts": 52,
+        "quantity": 9919,
+        "turnover": "3664228.10"
+      },
+      {
+        "security_id": 187,
+        "contracts": 160,
+        "quantity": 13429,
+        "turnover": "9642617.20"
+      },
+      {
+        "security_id": 188,
+        "contracts": 15,
+        "quantity": 1461,
+        "turnover": "1142202.00"
+      },
+      {
+        "security_id": 192,
+        "contracts": 54,
+        "quantity": 9455,
+        "turnover": "4988131.10"
+      },
+      {
+        "security_id": 194,
+        "contracts": 61,
+        "quantity": 4426,
+        "turnover": "2010333.30"
+      },
+      {
+        "security_id": 195,
+        "contracts": 1,
+        "quantity": 10,
+        "turnover": "141641.00"
+      },
+      {
+        "security_id": 204,
+        "contracts": 49,
+        "quantity": 6375,
+        "turnover": "3103507.30"
+      },
+      {
+        "security_id": 210,
+        "contracts": 52,
+        "quantity": 1997,
+        "turnover": "3436994.00"
+      },
+      {
+        "security_id": 213,
+        "contracts": 30,
+        "quantity": 555,
+        "turnover": "6807683.00"
+      },
+      {
+        "security_id": 227,
+        "contracts": 292,
+        "quantity": 78452,
+        "turnover": "38320975.70"
+      },
+      {
+        "security_id": 232,
+        "contracts": 28,
+        "quantity": 2984,
+        "turnover": "1630469.00"
+      },
+      {
+        "security_id": 235,
+        "contracts": 479,
+        "quantity": 73887,
+        "turnover": "99382064.40"
+      },
+      {
+        "security_id": 236,
+        "contracts": 67,
+        "quantity": 8344,
+        "turnover": "2474664.20"
+      },
+      {
+        "security_id": 238,
+        "contracts": 301,
+        "quantity": 162063,
+        "turnover": "44754928.40"
+      },
+      {
+        "security_id": 244,
+        "contracts": 29,
+        "quantity": 4112,
+        "turnover": "1873487.90"
+      },
+      {
+        "security_id": 245,
+        "contracts": 607,
+        "quantity": 337093,
+        "turnover": "189319631.10"
+      },
+      {
+        "security_id": 250,
+        "contracts": 60,
+        "quantity": 9330,
+        "turnover": "2489197.70"
+      },
+      {
+        "security_id": 255,
+        "contracts": 262,
+        "quantity": 94167,
+        "turnover": "17593000.20"
+      },
+      {
+        "security_id": 263,
+        "contracts": 40,
+        "quantity": 11778,
+        "turnover": "4595940.00"
+      },
+      {
+        "security_id": 268,
+        "contracts": 62,
+        "quantity": 6779,
+        "turnover": "4602554.10"
+      },
+      {
+        "security_id": 273,
+        "contracts": 48,
+        "quantity": 10847,
+        "turnover": "6514413.00"
+      },
+      {
+        "security_id": 274,
+        "contracts": 21,
+        "quantity": 5703,
+        "turnover": "3159364.50"
+      },
+      {
+        "security_id": 307,
+        "contracts": 258,
+        "quantity": 44528,
+        "turnover": "42592684.00"
+      },
+      {
+        "security_id": 338,
+        "contracts": 29,
+        "quantity": 4884,
+        "turnover": "1728290.90"
+      },
+      {
+        "security_id": 341,
+        "contracts": 535,
+        "quantity": 224676,
+        "turnover": "62595121.60"
+      },
+      {
+        "security_id": 348,
+        "contracts": 183,
+        "quantity": 165827,
+        "turnover": "36889618.40"
+      },
+      {
+        "security_id": 357,
+        "contracts": 258,
+        "quantity": 166020,
+        "turnover": "46495353.70"
+      },
+      {
+        "security_id": 358,
+        "contracts": 569,
+        "quantity": 230296,
+        "turnover": "126301883.30"
+      },
+      {
+        "security_id": 360,
+        "contracts": 193,
+        "quantity": 70753,
+        "turnover": "17835391.90"
+      },
+      {
+        "security_id": 371,
+        "contracts": 63,
+        "quantity": 8896,
+        "turnover": "5038409.20"
+      },
+      {
+        "security_id": 385,
+        "contracts": 77,
+        "quantity": 19849,
+        "turnover": "8360225.70"
+      },
+      {
+        "security_id": 393,
+        "contracts": 248,
+        "quantity": 30247,
+        "turnover": "8830434.80"
+      },
+      {
+        "security_id": 396,
+        "contracts": 33,
+        "quantity": 1425,
+        "turnover": "651401.90"
+      },
+      {
+        "security_id": 397,
+        "contracts": 249,
+        "quantity": 208022,
+        "turnover": "70954976.90"
+      },
+      {
+        "security_id": 401,
+        "contracts": 67,
+        "quantity": 11997,
+        "turnover": "4405888.20"
+      },
+      {
+        "security_id": 403,
+        "contracts": 92,
+        "quantity": 20703,
+        "turnover": "8749982.50"
+      },
+      {
+        "security_id": 417,
+        "contracts": 102,
+        "quantity": 34369,
+        "turnover": "14358280.30"
+      },
+      {
+        "security_id": 418,
+        "contracts": 94,
+        "quantity": 52794,
+        "turnover": "18641404.10"
+      },
+      {
+        "security_id": 450,
+        "contracts": 95,
+        "quantity": 7730,
+        "turnover": "5162004.20"
+      },
+      {
+        "security_id": 459,
+        "contracts": 54,
+        "quantity": 12477,
+        "turnover": "5941979.40"
+      },
+      {
+        "security_id": 469,
+        "contracts": 4,
+        "quantity": 1040,
+        "turnover": "161380.00"
+      },
+      {
+        "security_id": 471,
+        "contracts": 27,
+        "quantity": 3234,
+        "turnover": "1764243.00"
+      },
+      {
+        "security_id": 472,
+        "contracts": 93,
+        "quantity": 34568,
+        "turnover": "13105556.70"
+      },
+      {
+        "security_id": 473,
+        "contracts": 54,
+        "quantity": 9949,
+        "turnover": "4093437.60"
+      },
+      {
+        "security_id": 474,
+        "contracts": 182,
+        "quantity": 31192,
+        "turnover": "10492744.60"
+      },
+      {
+        "security_id": 490,
+        "contracts": 149,
+        "quantity": 19567,
+        "turnover": "13145605.90"
+      },
+      {
+        "security_id": 493,
+        "contracts": 1,
+        "quantity": 30000,
+        "turnover": "3690000.00"
+      },
+      {
+        "security_id": 516,
+        "contracts": 125,
+        "quantity": 20976,
+        "turnover": "14040764.30"
+      },
+      {
+        "security_id": 517,
+        "contracts": 278,
+        "quantity": 72472,
+        "turnover": "22630358.90"
+      },
+      {
+        "security_id": 545,
+        "contracts": 54,
+        "quantity": 12381,
+        "turnover": "10178573.70"
+      },
+      {
+        "security_id": 559,
+        "contracts": 24,
+        "quantity": 4930,
+        "turnover": "2400869.20"
+      },
+      {
+        "security_id": 561,
+        "contracts": 46,
+        "quantity": 3263,
+        "turnover": "1265455.10"
+      },
+      {
+        "security_id": 574,
+        "contracts": 92,
+        "quantity": 9450,
+        "turnover": "7032747.00"
+      },
+      {
+        "security_id": 579,
+        "contracts": 1,
+        "quantity": 20000,
+        "turnover": "3580000.00"
+      },
+      {
+        "security_id": 583,
+        "contracts": 35,
+        "quantity": 3300,
+        "turnover": "2021654.70"
+      },
+      {
+        "security_id": 587,
+        "contracts": 64,
+        "quantity": 11984,
+        "turnover": "4670828.00"
+      },
+      {
+        "security_id": 591,
+        "contracts": 243,
+        "quantity": 76037,
+        "turnover": "43565710.00"
+      },
+      {
+        "security_id": 593,
+        "contracts": 85,
+        "quantity": 9925,
+        "turnover": "7342002.00"
+      },
+      {
+        "security_id": 601,
+        "contracts": 33,
+        "quantity": 1496,
+        "turnover": "1367111.00"
+      },
+      {
+        "security_id": 610,
+        "contracts": 256,
+        "quantity": 83727,
+        "turnover": "27465777.60"
+      },
+      {
+        "security_id": 618,
+        "contracts": 8,
+        "quantity": 124,
+        "turnover": "95960.00"
+      },
+      {
+        "security_id": 686,
+        "contracts": 60,
+        "quantity": 7697,
+        "turnover": "2494711.70"
+      },
+      {
+        "security_id": 687,
+        "contracts": 83,
+        "quantity": 6202,
+        "turnover": "3743701.00"
+      },
+      {
+        "security_id": 693,
+        "contracts": 13,
+        "quantity": 1272,
+        "turnover": "1061386.00"
+      },
+      {
+        "security_id": 694,
+        "contracts": 20,
+        "quantity": 736,
+        "turnover": "506132.30"
+      },
+      {
+        "security_id": 695,
+        "contracts": 30,
+        "quantity": 1381,
+        "turnover": "1125471.80"
+      },
+      {
+        "security_id": 697,
+        "contracts": 399,
+        "quantity": 130501,
+        "turnover": "41534140.80"
+      },
+      {
+        "security_id": 700,
+        "contracts": 3,
+        "quantity": 1383,
+        "turnover": "415752.40"
+      },
+      {
+        "security_id": 704,
+        "contracts": 6,
+        "quantity": 515,
+        "turnover": "299235.00"
+      },
+      {
+        "security_id": 705,
+        "contracts": 17,
+        "quantity": 624,
+        "turnover": "629865.70"
+      },
+      {
+        "security_id": 706,
+        "contracts": 20,
+        "quantity": 1111,
+        "turnover": "653103.60"
+      },
+      {
+        "security_id": 708,
+        "contracts": 1,
+        "quantity": 7510,
+        "turnover": "1614650.00"
+      },
+      {
+        "security_id": 722,
+        "contracts": 1,
+        "quantity": 25000,
+        "turnover": "9500000.00"
+      },
+      {
+        "security_id": 1741,
+        "contracts": 13,
+        "quantity": 1712,
+        "turnover": "999498.40"
+      },
+      {
+        "security_id": 2742,
+        "contracts": 147,
+        "quantity": 32814,
+        "turnover": "8106990.20"
+      },
+      {
+        "security_id": 2743,
+        "contracts": 219,
+        "quantity": 75454,
+        "turnover": "29900027.50"
+      },
+      {
+        "security_id": 2744,
+        "contracts": 64,
+        "quantity": 4207,
+        "turnover": "3691201.70"
+      },
+      {
+        "security_id": 2746,
+        "contracts": 32,
+        "quantity": 4285,
+        "turnover": "5108936.30"
+      },
+      {
+        "security_id": 2748,
+        "contracts": 33,
+        "quantity": 3065,
+        "turnover": "1822833.10"
+      },
+      {
+        "security_id": 2751,
+        "contracts": 147,
+        "quantity": 33486,
+        "turnover": "8573888.40"
+      },
+      {
+        "security_id": 2754,
+        "contracts": 14,
+        "quantity": 1200,
+        "turnover": "316735.00"
+      },
+      {
+        "security_id": 2757,
+        "contracts": 161,
+        "quantity": 41342,
+        "turnover": "10380025.40"
+      },
+      {
+        "security_id": 2758,
+        "contracts": 88,
+        "quantity": 6596,
+        "turnover": "5259321.60"
+      },
+      {
+        "security_id": 2759,
+        "contracts": 89,
+        "quantity": 59671,
+        "turnover": "21787022.10"
+      },
+      {
+        "security_id": 2760,
+        "contracts": 97,
+        "quantity": 17813,
+        "turnover": "9587414.70"
+      },
+      {
+        "security_id": 2761,
+        "contracts": 50,
+        "quantity": 2139,
+        "turnover": "1256460.80"
+      },
+      {
+        "security_id": 2766,
+        "contracts": 90,
+        "quantity": 35969,
+        "turnover": "9037171.70"
+      },
+      {
+        "security_id": 2767,
+        "contracts": 268,
+        "quantity": 88258,
+        "turnover": "36863918.00"
+      },
+      {
+        "security_id": 2768,
+        "contracts": 15,
+        "quantity": 675,
+        "turnover": "780655.00"
+      },
+      {
+        "security_id": 2769,
+        "contracts": 29,
+        "quantity": 2231,
+        "turnover": "1431953.60"
+      },
+      {
+        "security_id": 2770,
+        "contracts": 8,
+        "quantity": 21900,
+        "turnover": "220358.00"
+      },
+      {
+        "security_id": 2771,
+        "contracts": 14,
+        "quantity": 651,
+        "turnover": "1117487.00"
+      },
+      {
+        "security_id": 2774,
+        "contracts": 30,
+        "quantity": 1316,
+        "turnover": "1094292.40"
+      },
+      {
+        "security_id": 2776,
+        "contracts": 132,
+        "quantity": 27851,
+        "turnover": "18787330.60"
+      },
+      {
+        "security_id": 2784,
+        "contracts": 23,
+        "quantity": 1066,
+        "turnover": "623156.60"
+      },
+      {
+        "security_id": 2786,
+        "contracts": 44,
+        "quantity": 14193,
+        "turnover": "4340154.50"
+      },
+      {
+        "security_id": 2787,
+        "contracts": 65,
+        "quantity": 10704,
+        "turnover": "5029979.20"
+      },
+      {
+        "security_id": 2788,
+        "contracts": 351,
+        "quantity": 137930,
+        "turnover": "44608964.30"
+      },
+      {
+        "security_id": 2789,
+        "contracts": 42,
+        "quantity": 5287,
+        "turnover": "1336489.50"
+      },
+      {
+        "security_id": 2790,
+        "contracts": 75,
+        "quantity": 7411,
+        "turnover": "5251401.40"
+      },
+      {
+        "security_id": 2792,
+        "contracts": 334,
+        "quantity": 74993,
+        "turnover": "14222112.20"
+      },
+      {
+        "security_id": 2804,
+        "contracts": 11,
+        "quantity": 224,
+        "turnover": "169140.00"
+      },
+      {
+        "security_id": 2806,
+        "contracts": 533,
+        "quantity": 328116,
+        "turnover": "103047798.30"
+      },
+      {
+        "security_id": 2807,
+        "contracts": 33,
+        "quantity": 1520,
+        "turnover": "1669998.00"
+      },
+      {
+        "security_id": 2809,
+        "contracts": 315,
+        "quantity": 68525,
+        "turnover": "45399457.20"
+      },
+      {
+        "security_id": 2810,
+        "contracts": 155,
+        "quantity": 64940,
+        "turnover": "21906448.40"
+      },
+      {
+        "security_id": 2811,
+        "contracts": 124,
+        "quantity": 48958,
+        "turnover": "13698715.80"
+      },
+      {
+        "security_id": 2813,
+        "contracts": 76,
+        "quantity": 18010,
+        "turnover": "6418699.20"
+      },
+      {
+        "security_id": 2815,
+        "contracts": 7,
+        "quantity": 216,
+        "turnover": "201398.60"
+      },
+      {
+        "security_id": 2824,
+        "contracts": 620,
+        "quantity": 219521,
+        "turnover": "61502113.10"
+      },
+      {
+        "security_id": 2826,
+        "contracts": 27,
+        "quantity": 1380,
+        "turnover": "1786105.40"
+      },
+      {
+        "security_id": 2829,
+        "contracts": 12,
+        "quantity": 138,
+        "turnover": "189522.80"
+      },
+      {
+        "security_id": 2831,
+        "contracts": 69,
+        "quantity": 11398,
+        "turnover": "4069633.90"
+      },
+      {
+        "security_id": 2832,
+        "contracts": 11,
+        "quantity": 236,
+        "turnover": "212986.80"
+      },
+      {
+        "security_id": 2835,
+        "contracts": 9,
+        "quantity": 40500,
+        "turnover": "366224.70"
+      },
+      {
+        "security_id": 2841,
+        "contracts": 193,
+        "quantity": 20967,
+        "turnover": "3422639.10"
+      },
+      {
+        "security_id": 2842,
+        "contracts": 82,
+        "quantity": 9587,
+        "turnover": "2298900.00"
+      },
+      {
+        "security_id": 2850,
+        "contracts": 7,
+        "quantity": 168,
+        "turnover": "184254.40"
+      },
+      {
+        "security_id": 2859,
+        "contracts": 1,
+        "quantity": 100,
+        "turnover": "946.00"
+      },
+      {
+        "security_id": 2860,
+        "contracts": 99,
+        "quantity": 9913,
+        "turnover": "5546812.10"
+      },
+      {
+        "security_id": 2863,
+        "contracts": 3,
+        "quantity": 9900,
+        "turnover": "91428.00"
+      },
+      {
+        "security_id": 2878,
+        "contracts": 1,
+        "quantity": 100,
+        "turnover": "103000.00"
+      },
+      {
+        "security_id": 2880,
+        "contracts": 326,
+        "quantity": 109950,
+        "turnover": "22834348.50"
+      },
+      {
+        "security_id": 2881,
+        "contracts": 131,
+        "quantity": 8342,
+        "turnover": "6803375.80"
+      },
+      {
+        "security_id": 2887,
+        "contracts": 75,
+        "quantity": 4218,
+        "turnover": "2040009.10"
+      },
+      {
+        "security_id": 2892,
+        "contracts": 1,
+        "quantity": 26,
+        "turnover": "27300.00"
+      },
+      {
+        "security_id": 2896,
+        "contracts": 27,
+        "quantity": 1161,
+        "turnover": "795544.90"
+      },
+      {
+        "security_id": 2898,
+        "contracts": 246,
+        "quantity": 41776,
+        "turnover": "57021283.40"
+      },
+      {
+        "security_id": 2902,
+        "contracts": 2,
+        "quantity": 4500,
+        "turnover": "43200.00"
+      },
+      {
+        "security_id": 2903,
+        "contracts": 345,
+        "quantity": 103306,
+        "turnover": "23515990.50"
+      },
+      {
+        "security_id": 2907,
+        "contracts": 174,
+        "quantity": 45542,
+        "turnover": "9209659.60"
+      },
+      {
+        "security_id": 2908,
+        "contracts": 73,
+        "quantity": 4970,
+        "turnover": "1864034.10"
+      },
+      {
+        "security_id": 2913,
+        "contracts": 270,
+        "quantity": 72344,
+        "turnover": "42046653.90"
+      },
+      {
+        "security_id": 2914,
+        "contracts": 42,
+        "quantity": 3669,
+        "turnover": "1883263.40"
+      },
+      {
+        "security_id": 2915,
+        "contracts": 215,
+        "quantity": 41519,
+        "turnover": "14970665.50"
+      },
+      {
+        "security_id": 2917,
+        "contracts": 111,
+        "quantity": 39833,
+        "turnover": "27934009.40"
+      },
+      {
+        "security_id": 2919,
+        "contracts": 289,
+        "quantity": 41790,
+        "turnover": "10186326.50"
+      },
+      {
+        "security_id": 2923,
+        "contracts": 5,
+        "quantity": 20400,
+        "turnover": "188540.00"
+      },
+      {
+        "security_id": 2924,
+        "contracts": 175,
+        "quantity": 48076,
+        "turnover": "12346602.50"
+      },
+      {
+        "security_id": 2925,
+        "contracts": 35,
+        "quantity": 836,
+        "turnover": "825799.60"
+      },
+      {
+        "security_id": 2933,
+        "contracts": 11,
+        "quantity": 15000,
+        "turnover": "143066.00"
+      },
+      {
+        "security_id": 2934,
+        "contracts": 308,
+        "quantity": 87507,
+        "turnover": "27474837.90"
+      },
+      {
+        "security_id": 2935,
+        "contracts": 58,
+        "quantity": 10704,
+        "turnover": "6229872.40"
+      },
+      {
+        "security_id": 2937,
+        "contracts": 12,
+        "quantity": 7534,
+        "turnover": "68016.36"
+      },
+      {
+        "security_id": 3946,
+        "contracts": 121,
+        "quantity": 7068,
+        "turnover": "15500798.90"
+      },
+      {
+        "security_id": 4947,
+        "contracts": 24,
+        "quantity": 65600,
+        "turnover": "778005.00"
+      },
+      {
+        "security_id": 4949,
+        "contracts": 7,
+        "quantity": 2250,
+        "turnover": "20137.50"
+      },
+      {
+        "security_id": 4951,
+        "contracts": 85,
+        "quantity": 3080,
+        "turnover": "3886753.00"
+      },
+      {
+        "security_id": 4967,
+        "contracts": 7,
+        "quantity": 22041,
+        "turnover": "198131.19"
+      },
+      {
+        "security_id": 4968,
+        "contracts": 5,
+        "quantity": 3535,
+        "turnover": "32349.92"
+      },
+      {
+        "security_id": 4969,
+        "contracts": 4,
+        "quantity": 125,
+        "turnover": "132832.10"
+      },
+      {
+        "security_id": 5982,
+        "contracts": 157,
+        "quantity": 27781,
+        "turnover": "10303829.40"
+      },
+      {
+        "security_id": 7986,
+        "contracts": 3,
+        "quantity": 175,
+        "turnover": "200970.00"
+      },
+      {
+        "security_id": 8003,
+        "contracts": 1,
+        "quantity": 27,
+        "turnover": "27810.00"
+      },
+      {
+        "security_id": 8005,
+        "contracts": 39,
+        "quantity": 7054,
+        "turnover": "1963357.40"
+      },
+      {
+        "security_id": 8018,
+        "contracts": 16,
+        "quantity": 444,
+        "turnover": "396260.90"
+      },
+      {
+        "security_id": 8021,
+        "contracts": 427,
+        "quantity": 79457,
+        "turnover": "59714446.50"
+      },
+      {
+        "security_id": 8022,
+        "contracts": 83,
+        "quantity": 17624,
+        "turnover": "6698577.40"
+      },
+      {
+        "security_id": 8023,
+        "contracts": 24,
+        "quantity": 16000,
+        "turnover": "138757.00"
+      },
+      {
+        "security_id": 8024,
+        "contracts": 15,
+        "quantity": 7820,
+        "turnover": "70399.70"
+      },
+      {
+        "security_id": 8025,
+        "contracts": 61,
+        "quantity": 8159,
+        "turnover": "3453797.30"
+      },
+      {
+        "security_id": 8026,
+        "contracts": 39,
+        "quantity": 7872,
+        "turnover": "2600189.00"
+      },
+      {
+        "security_id": 8031,
+        "contracts": 304,
+        "quantity": 45946,
+        "turnover": "15222537.10"
+      },
+      {
+        "security_id": 8032,
+        "contracts": 61,
+        "quantity": 12616,
+        "turnover": "3280852.40"
+      },
+      {
+        "security_id": 8033,
+        "contracts": 2,
+        "quantity": 50,
+        "turnover": "54105.00"
+      },
+      {
+        "security_id": 8034,
+        "contracts": 81,
+        "quantity": 10885,
+        "turnover": "5104305.40"
+      },
+      {
+        "security_id": 8041,
+        "contracts": 21,
+        "quantity": 2130,
+        "turnover": "2537080.60"
+      },
+      {
+        "security_id": 8043,
+        "contracts": 4,
+        "quantity": 100,
+        "turnover": "119975.00"
+      },
+      {
+        "security_id": 8045,
+        "contracts": 260,
+        "quantity": 91717,
+        "turnover": "49347978.50"
+      },
+      {
+        "security_id": 8055,
+        "contracts": 376,
+        "quantity": 134585,
+        "turnover": "29622257.10"
+      },
+      {
+        "security_id": 8063,
+        "contracts": 7,
+        "quantity": 89,
+        "turnover": "216015.00"
+      },
+      {
+        "security_id": 8065,
+        "contracts": 67,
+        "quantity": 2352,
+        "turnover": "2617591.60"
+      },
+      {
+        "security_id": 8066,
+        "contracts": 248,
+        "quantity": 51253,
+        "turnover": "19619126.70"
+      },
+      {
+        "security_id": 8070,
+        "contracts": 162,
+        "quantity": 29411,
+        "turnover": "8214121.60"
+      },
+      {
+        "security_id": 8073,
+        "contracts": 19,
+        "quantity": 3400,
+        "turnover": "30423.00"
+      },
+      {
+        "security_id": 8074,
+        "contracts": 22,
+        "quantity": 17200,
+        "turnover": "175383.80"
+      },
+      {
+        "security_id": 8075,
+        "contracts": 53,
+        "quantity": 8821,
+        "turnover": "3815284.40"
+      },
+      {
+        "security_id": 8076,
+        "contracts": 64,
+        "quantity": 9236,
+        "turnover": "3176102.30"
+      },
+      {
+        "security_id": 8097,
+        "contracts": 3,
+        "quantity": 72,
+        "turnover": "88965.50"
+      },
+      {
+        "security_id": 8098,
+        "contracts": 1,
+        "quantity": 50,
+        "turnover": "67500.00"
+      },
+      {
+        "security_id": 8099,
+        "contracts": 52,
+        "quantity": 3879,
+        "turnover": "2309833.00"
+      },
+      {
+        "security_id": 8100,
+        "contracts": 357,
+        "quantity": 84533,
+        "turnover": "30807467.50"
+      },
+      {
+        "security_id": 8102,
+        "contracts": 123,
+        "quantity": 31210,
+        "turnover": "16380341.10"
+      },
+      {
+        "security_id": 8104,
+        "contracts": 77,
+        "quantity": 5721,
+        "turnover": "3065100.30"
+      },
+      {
+        "security_id": 8106,
+        "contracts": 6,
+        "quantity": 600,
+        "turnover": "5982.00"
+      },
+      {
+        "security_id": 8108,
+        "contracts": 89,
+        "quantity": 13380,
+        "turnover": "3439053.60"
+      },
+      {
+        "security_id": 8110,
+        "contracts": 5,
+        "quantity": 175,
+        "turnover": "181475.00"
+      },
+      {
+        "security_id": 8111,
+        "contracts": 216,
+        "quantity": 133269,
+        "turnover": "24624310.70"
+      },
+      {
+        "security_id": 8117,
+        "contracts": 45,
+        "quantity": 2082,
+        "turnover": "1979624.00"
+      },
+      {
+        "security_id": 8119,
+        "contracts": 1,
+        "quantity": 40,
+        "turnover": "45000.00"
+      },
+      {
+        "security_id": 8121,
+        "contracts": 23,
+        "quantity": 1660,
+        "turnover": "775807.00"
+      },
+      {
+        "security_id": 8122,
+        "contracts": 116,
+        "quantity": 12219,
+        "turnover": "3869232.20"
+      },
+      {
+        "security_id": 8123,
+        "contracts": 14,
+        "quantity": 447,
+        "turnover": "435187.00"
+      },
+      {
+        "security_id": 8125,
+        "contracts": 17,
+        "quantity": 43700,
+        "turnover": "442410.10"
+      },
+      {
+        "security_id": 8126,
+        "contracts": 72,
+        "quantity": 8276,
+        "turnover": "4945565.50"
+      },
+      {
+        "security_id": 8131,
+        "contracts": 30,
+        "quantity": 4054,
+        "turnover": "1295243.50"
+      },
+      {
+        "security_id": 8132,
+        "contracts": 10,
+        "quantity": 320,
+        "turnover": "383935.00"
+      },
+      {
+        "security_id": 8133,
+        "contracts": 523,
+        "quantity": 259177,
+        "turnover": "97987300.00"
+      },
+      {
+        "security_id": 9135,
+        "contracts": 61,
+        "quantity": 8037,
+        "turnover": "3335201.70"
+      },
+      {
+        "security_id": 9138,
+        "contracts": 3,
+        "quantity": 1300,
+        "turnover": "11636.00"
+      },
+      {
+        "security_id": 9139,
+        "contracts": 4,
+        "quantity": 800,
+        "turnover": "7311.00"
+      },
+      {
+        "security_id": 9140,
+        "contracts": 25,
+        "quantity": 1166,
+        "turnover": "1351345.00"
+      },
+      {
+        "security_id": 9146,
+        "contracts": 182,
+        "quantity": 52591,
+        "turnover": "25974949.30"
+      },
+      {
+        "security_id": 9147,
+        "contracts": 21,
+        "quantity": 2033,
+        "turnover": "1078480.00"
+      },
+      {
+        "security_id": 9148,
+        "contracts": 91,
+        "quantity": 11175,
+        "turnover": "6494864.60"
+      },
+      {
+        "security_id": 9149,
+        "contracts": 54,
+        "quantity": 4834,
+        "turnover": "1288238.00"
+      },
+      {
+        "security_id": 9150,
+        "contracts": 52,
+        "quantity": 6460,
+        "turnover": "2551587.00"
+      },
+      {
+        "security_id": 9151,
+        "contracts": 132,
+        "quantity": 20602,
+        "turnover": "9370832.60"
+      },
+      {
+        "security_id": 9152,
+        "contracts": 3,
+        "quantity": 75,
+        "turnover": "87622.50"
+      },
+      {
+        "security_id": 9154,
+        "contracts": 4,
+        "quantity": 540,
+        "turnover": "4852.00"
+      },
+      {
+        "security_id": 9156,
+        "contracts": 264,
+        "quantity": 75779,
+        "turnover": "45068246.40"
+      },
+      {
+        "security_id": 9158,
+        "contracts": 97,
+        "quantity": 12373,
+        "turnover": "3677196.10"
+      },
+      {
+        "security_id": 9159,
+        "contracts": 118,
+        "quantity": 14263,
+        "turnover": "6027537.00"
+      },
+      {
+        "security_id": 9161,
+        "contracts": 26,
+        "quantity": 552,
+        "turnover": "2505528.00"
+      },
+      {
+        "security_id": 9166,
+        "contracts": 178,
+        "quantity": 26322,
+        "turnover": "12000952.70"
+      },
+      {
+        "security_id": 9167,
+        "contracts": 57,
+        "quantity": 5213,
+        "turnover": "2497022.10"
+      },
+      {
+        "security_id": 9170,
+        "contracts": 137,
+        "quantity": 24332,
+        "turnover": "7827786.10"
+      },
+      {
+        "security_id": 9171,
+        "contracts": 77,
+        "quantity": 9223,
+        "turnover": "2768745.60"
+      },
+      {
+        "security_id": 9173,
+        "contracts": 1155,
+        "quantity": 381159,
+        "turnover": "118469264.60"
+      },
+      {
+        "security_id": 9174,
+        "contracts": 10,
+        "quantity": 22950,
+        "turnover": "297585.50"
+      },
+      {
+        "security_id": 9175,
+        "contracts": 25,
+        "quantity": 966,
+        "turnover": "248703.00"
+      },
+      {
+        "security_id": 9176,
+        "contracts": 45,
+        "quantity": 4656,
+        "turnover": "1441110.10"
+      },
+      {
+        "security_id": 9178,
+        "contracts": 2,
+        "quantity": 200,
+        "turnover": "1840.00"
+      },
+      {
+        "security_id": 9179,
+        "contracts": 105,
+        "quantity": 8778,
+        "turnover": "1840890.00"
+      },
+      {
+        "security_id": 9181,
+        "contracts": 111,
+        "quantity": 16248,
+        "turnover": "6823039.80"
+      },
+      {
+        "security_id": 9182,
+        "contracts": 6,
+        "quantity": 5500,
+        "turnover": "59129.00"
+      },
+      {
+        "security_id": 9183,
+        "contracts": 80,
+        "quantity": 5398,
+        "turnover": "1516422.20"
+      },
+      {
+        "security_id": 9184,
+        "contracts": 181,
+        "quantity": 7924,
+        "turnover": "3348466.50"
+      },
+      {
+        "security_id": 9191,
+        "contracts": 2,
+        "quantity": 200,
+        "turnover": "1815.00"
+      },
+      {
+        "security_id": 9192,
+        "contracts": 25,
+        "quantity": 1760,
+        "turnover": "877312.90"
+      },
+      {
+        "security_id": 9193,
+        "contracts": 250,
+        "quantity": 48154,
+        "turnover": "16197345.50"
+      },
+      {
+        "security_id": 9194,
+        "contracts": 32,
+        "quantity": 6407,
+        "turnover": "2137266.80"
+      },
+      {
+        "security_id": 9196,
+        "contracts": 70,
+        "quantity": 4972,
+        "turnover": "4374330.40"
+      },
+      {
+        "security_id": 9197,
+        "contracts": 3,
+        "quantity": 150,
+        "turnover": "198592.50"
+      },
+      {
+        "security_id": 9198,
+        "contracts": 4,
+        "quantity": 1700,
+        "turnover": "15330.00"
+      },
+      {
+        "security_id": 9199,
+        "contracts": 194,
+        "quantity": 14364,
+        "turnover": "6347261.30"
+      },
+      {
+        "security_id": 9201,
+        "contracts": 225,
+        "quantity": 27393,
+        "turnover": "11276120.20"
+      },
+      {
+        "security_id": 9203,
+        "contracts": 109,
+        "quantity": 20119,
+        "turnover": "4985447.50"
+      },
+      {
+        "security_id": 9208,
+        "contracts": 51,
+        "quantity": 5750,
+        "turnover": "1901237.10"
+      },
+      {
+        "security_id": 9209,
+        "contracts": 189,
+        "quantity": 8172,
+        "turnover": "3493577.80"
+      },
+      {
+        "security_id": 9211,
+        "contracts": 2,
+        "quantity": 50,
+        "turnover": "60097.50"
+      },
+      {
+        "security_id": 9212,
+        "contracts": 61,
+        "quantity": 7882,
+        "turnover": "6652096.80"
+      },
+      {
+        "security_id": 9213,
+        "contracts": 400,
+        "quantity": 78318,
+        "turnover": "32677878.10"
+      },
+      {
+        "security_id": 9214,
+        "contracts": 200,
+        "quantity": 33177,
+        "turnover": "17327229.10"
+      },
+      {
+        "security_id": 9215,
+        "contracts": 95,
+        "quantity": 23161,
+        "turnover": "12498757.90"
+      },
+      {
+        "security_id": 9216,
+        "contracts": 225,
+        "quantity": 35634,
+        "turnover": "15347523.60"
+      },
+      {
+        "security_id": 9217,
+        "contracts": 168,
+        "quantity": 26789,
+        "turnover": "10759864.70"
+      },
+      {
+        "security_id": 9218,
+        "contracts": 34,
+        "quantity": 4673,
+        "turnover": "1230313.00"
+      },
+      {
+        "security_id": 9221,
+        "contracts": 7,
+        "quantity": 1250,
+        "turnover": "14244.50"
+      },
+      {
+        "security_id": 9225,
+        "contracts": 210,
+        "quantity": 61223,
+        "turnover": "19409881.80"
+      },
+      {
+        "security_id": 9230,
+        "contracts": 42,
+        "quantity": 2315,
+        "turnover": "1454257.00"
+      },
+      {
+        "security_id": 9231,
+        "contracts": 1,
+        "quantity": 25,
+        "turnover": "31800.00"
+      },
+      {
+        "security_id": 9232,
+        "contracts": 117,
+        "quantity": 19948,
+        "turnover": "7901170.50"
+      },
+      {
+        "security_id": 9233,
+        "contracts": 22,
+        "quantity": 904,
+        "turnover": "394529.50"
+      },
+      {
+        "security_id": 9234,
+        "contracts": 745,
+        "quantity": 87196,
+        "turnover": "40755757.10"
+      },
+      {
+        "security_id": 9236,
+        "contracts": 2,
+        "quantity": 200,
+        "turnover": "1761.00"
+      },
+      {
+        "security_id": 9241,
+        "contracts": 5,
+        "quantity": 500,
+        "turnover": "4389.00"
+      },
+      {
+        "security_id": 9242,
+        "contracts": 86,
+        "quantity": 8487,
+        "turnover": "6796718.30"
+      },
+      {
+        "security_id": 9243,
+        "contracts": 2,
+        "quantity": 45,
+        "turnover": "57892.50"
+      },
+      {
+        "security_id": 9244,
+        "contracts": 3,
+        "quantity": 300,
+        "turnover": "2604.00"
+      },
+      {
+        "security_id": 9245,
+        "contracts": 9,
+        "quantity": 19994,
+        "turnover": "179347.36"
+      },
+      {
+        "security_id": 9246,
+        "contracts": 45,
+        "quantity": 1201,
+        "turnover": "986330.00"
+      },
+      {
+        "security_id": 9248,
+        "contracts": 13,
+        "quantity": 3200,
+        "turnover": "29073.00"
+      },
+      {
+        "security_id": 9249,
+        "contracts": 6,
+        "quantity": 70,
+        "turnover": "81996.00"
+      },
+      {
+        "security_id": 9250,
+        "contracts": 106,
+        "quantity": 3444,
+        "turnover": "2327279.30"
+      },
+      {
+        "security_id": 9252,
+        "contracts": 175,
+        "quantity": 8483,
+        "turnover": "8159086.90"
+      },
+      {
+        "security_id": 9254,
+        "contracts": 15,
+        "quantity": 21140,
+        "turnover": "192225.00"
+      },
+      {
+        "security_id": 9255,
+        "contracts": 7,
+        "quantity": 200,
+        "turnover": "241875.00"
+      },
+      {
+        "security_id": 9256,
+        "contracts": 99,
+        "quantity": 4858,
+        "turnover": "3140157.10"
+      },
+      {
+        "security_id": 9257,
+        "contracts": 7,
+        "quantity": 2600,
+        "turnover": "24726.00"
+      },
+      {
+        "security_id": 9258,
+        "contracts": 86,
+        "quantity": 6908,
+        "turnover": "4660880.90"
+      },
+      {
+        "security_id": 9259,
+        "contracts": 8,
+        "quantity": 1100,
+        "turnover": "10201.00"
+      },
+      {
+        "security_id": 9261,
+        "contracts": 3,
+        "quantity": 75,
+        "turnover": "80102.50"
+      },
+      {
+        "security_id": 9262,
+        "contracts": 233,
+        "quantity": 13615,
+        "turnover": "7174772.80"
+      },
+      {
+        "security_id": 9263,
+        "contracts": 78,
+        "quantity": 2661,
+        "turnover": "1303816.00"
+      },
+      {
+        "security_id": 9264,
+        "contracts": 1,
+        "quantity": 25,
+        "turnover": "27400.00"
+      },
+      {
+        "security_id": 9266,
+        "contracts": 3,
+        "quantity": 250,
+        "turnover": "282500.00"
+      },
+      {
+        "security_id": 9267,
+        "contracts": 164,
+        "quantity": 13641,
+        "turnover": "7389578.10"
+      },
+      {
+        "security_id": 9269,
+        "contracts": 5,
+        "quantity": 1100,
+        "turnover": "10026.00"
+      },
+      {
+        "security_id": 9270,
+        "contracts": 40,
+        "quantity": 2727,
+        "turnover": "1648633.00"
+      },
+      {
+        "security_id": 9271,
+        "contracts": 1,
+        "quantity": 25,
+        "turnover": "28375.00"
+      },
+      {
+        "security_id": 9287,
+        "contracts": 133,
+        "quantity": 6766,
+        "turnover": "3184026.20"
+      },
+      {
+        "security_id": 9290,
+        "contracts": 4,
+        "quantity": 400,
+        "turnover": "3366.00"
+      },
+      {
+        "security_id": 9293,
+        "contracts": 123,
+        "quantity": 6699,
+        "turnover": "3240602.90"
+      },
+      {
+        "security_id": 9294,
+        "contracts": 60,
+        "quantity": 3292,
+        "turnover": "4752215.80"
+      },
+      {
+        "security_id": 9295,
+        "contracts": 30,
+        "quantity": 1426,
+        "turnover": "1889129.20"
+      },
+      {
+        "security_id": 9296,
+        "contracts": 90,
+        "quantity": 4709,
+        "turnover": "2190794.40"
+      },
+      {
+        "security_id": 9297,
+        "contracts": 220,
+        "quantity": 14276,
+        "turnover": "7060250.30"
+      },
+      {
+        "security_id": 9300,
+        "contracts": 97,
+        "quantity": 7221,
+        "turnover": "5567938.20"
+      },
+      {
+        "security_id": 9301,
+        "contracts": 161,
+        "quantity": 7127,
+        "turnover": "6095434.50"
+      },
+      {
+        "security_id": 9302,
+        "contracts": 4,
+        "quantity": 1300,
+        "turnover": "11885.00"
+      },
+      {
+        "security_id": 9303,
+        "contracts": 457,
+        "quantity": 29507,
+        "turnover": "34689227.70"
+      },
+      {
+        "security_id": 9304,
+        "contracts": 12,
+        "quantity": 1310,
+        "turnover": "11399.00"
+      },
+      {
+        "security_id": 9305,
+        "contracts": 104,
+        "quantity": 3474,
+        "turnover": "2708194.40"
+      },
+      {
+        "security_id": 9306,
+        "contracts": 375,
+        "quantity": 29296,
+        "turnover": "80749366.70"
+      },
+      {
+        "security_id": 9308,
+        "contracts": 326,
+        "quantity": 18993,
+        "turnover": "8660903.70"
+      },
+      {
+        "security_id": 9311,
+        "contracts": 604,
+        "quantity": 52671,
+        "turnover": "32468184.80"
+      },
+      {
+        "security_id": 9312,
+        "contracts": 17,
+        "quantity": 3900,
+        "turnover": "34966.30"
+      },
+      {
+        "security_id": 9322,
+        "contracts": 95,
+        "quantity": 5163,
+        "turnover": "2504425.70"
+      },
+      {
+        "security_id": 9323,
+        "contracts": 135,
+        "quantity": 13218,
+        "turnover": "7841104.10"
+      },
+      {
+        "security_id": 9324,
+        "contracts": 138,
+        "quantity": 10161,
+        "turnover": "5717469.50"
+      },
+      {
+        "security_id": 9325,
+        "contracts": 51,
+        "quantity": 1989,
+        "turnover": "1365058.10"
+      },
+      {
+        "security_id": 9327,
+        "contracts": 6,
+        "quantity": 150,
+        "turnover": "171577.50"
+      },
+      {
+        "security_id": 9329,
+        "contracts": 150,
+        "quantity": 5385,
+        "turnover": "2472121.40"
+      },
+      {
+        "security_id": 9330,
+        "contracts": 539,
+        "quantity": 53875,
+        "turnover": "27162876.00"
+      },
+      {
+        "security_id": 9334,
+        "contracts": 91,
+        "quantity": 3842,
+        "turnover": "2085301.80"
+      },
+      {
+        "security_id": 9336,
+        "contracts": 433,
+        "quantity": 24099,
+        "turnover": "13121685.10"
+      },
+      {
+        "security_id": 9337,
+        "contracts": 114,
+        "quantity": 8329,
+        "turnover": "4652174.80"
+      },
+      {
+        "security_id": 9342,
+        "contracts": 233,
+        "quantity": 9029,
+        "turnover": "3797562.00"
+      },
+      {
+        "security_id": 9343,
+        "contracts": 338,
+        "quantity": 19035,
+        "turnover": "7872478.60"
+      },
+      {
+        "security_id": 9344,
+        "contracts": 145,
+        "quantity": 6561,
+        "turnover": "4471624.30"
+      },
+      {
+        "security_id": 9345,
+        "contracts": 634,
+        "quantity": 25729,
+        "turnover": "11922652.50"
+      },
+      {
+        "security_id": 9346,
+        "contracts": 442,
+        "quantity": 25466,
+        "turnover": "10485732.30"
+      },
+      {
+        "security_id": 9347,
+        "contracts": 263,
+        "quantity": 16253,
+        "turnover": "15534699.00"
+      },
+      {
+        "security_id": 9348,
+        "contracts": 42,
+        "quantity": 26900,
+        "turnover": "267001.00"
+      },
+      {
+        "security_id": 9349,
+        "contracts": 19,
+        "quantity": 2000,
+        "turnover": "18247.00"
+      },
+      {
+        "security_id": 9350,
+        "contracts": 12,
+        "quantity": 1300,
+        "turnover": "11864.00"
+      },
+      {
+        "security_id": 9351,
+        "contracts": 25,
+        "quantity": 3050,
+        "turnover": "27406.00"
+      },
+      {
+        "security_id": 9352,
+        "contracts": 221,
+        "quantity": 10205,
+        "turnover": "5720734.30"
+      },
+      {
+        "security_id": 9353,
+        "contracts": 328,
+        "quantity": 25671,
+        "turnover": "22343213.80"
+      },
+      {
+        "security_id": 9354,
+        "contracts": 18,
+        "quantity": 1235,
+        "turnover": "1370883.50"
+      },
+      {
+        "security_id": 9355,
+        "contracts": 15,
+        "quantity": 4077,
+        "turnover": "4782115.50"
+      },
+      {
+        "security_id": 9356,
+        "contracts": 735,
+        "quantity": 35563,
+        "turnover": "26818836.30"
+      },
+      {
+        "security_id": 9357,
+        "contracts": 5,
+        "quantity": 600,
+        "turnover": "5939.00"
+      },
+      {
+        "security_id": 9358,
+        "contracts": 115,
+        "quantity": 12617,
+        "turnover": "113033.20"
+      }
+    ],
+    "quarantined_contracts": 42776,
+    "contract_coverage": 0,
+    "signal_eligible": false,
+    "signals": []
+  },
+  {
+    "date": "2026-12-01",
+    "contracts": 44840,
+    "quantity": 12381955,
+    "turnover": "5118594037.01",
+    "source_git_blob_sha": "c92f34533eba6cd45b592fd224be3c6f9d78f6af",
+    "officially_verified": false,
+    "mapped_contracts": 0,
+    "mapped_quantity": 0,
+    "mapped_turnover": "0",
+    "quarantined": [
+      {
+        "security_id": 131,
+        "contracts": 303,
+        "quantity": 29098,
+        "turnover": "16226189.20"
+      },
+      {
+        "security_id": 132,
+        "contracts": 402,
+        "quantity": 153907,
+        "turnover": "32170913.60"
+      },
+      {
+        "security_id": 133,
+        "contracts": 117,
+        "quantity": 18005,
+        "turnover": "11716849.80"
+      },
+      {
+        "security_id": 134,
+        "contracts": 752,
+        "quantity": 178914,
+        "turnover": "36969293.30"
+      },
+      {
+        "security_id": 135,
+        "contracts": 224,
+        "quantity": 130827,
+        "turnover": "57296025.90"
+      },
+      {
+        "security_id": 137,
+        "contracts": 119,
+        "quantity": 9907,
+        "turnover": "7116446.40"
+      },
+      {
+        "security_id": 139,
+        "contracts": 340,
+        "quantity": 75773,
+        "turnover": "19428613.90"
+      },
+      {
+        "security_id": 140,
+        "contracts": 189,
+        "quantity": 86816,
+        "turnover": "23877243.70"
+      },
+      {
+        "security_id": 141,
+        "contracts": 589,
+        "quantity": 426703,
+        "turnover": "119394466.60"
+      },
+      {
+        "security_id": 142,
+        "contracts": 537,
+        "quantity": 337060,
+        "turnover": "79342346.30"
+      },
+      {
+        "security_id": 145,
+        "contracts": 156,
+        "quantity": 54817,
+        "turnover": "24038079.50"
+      },
+      {
+        "security_id": 147,
+        "contracts": 165,
+        "quantity": 52874,
+        "turnover": "29541665.00"
+      },
+      {
+        "security_id": 148,
+        "contracts": 7,
+        "quantity": 478,
+        "turnover": "402690.00"
+      },
+      {
+        "security_id": 149,
+        "contracts": 9,
+        "quantity": 825,
+        "turnover": "513245.90"
+      },
+      {
+        "security_id": 152,
+        "contracts": 194,
+        "quantity": 51683,
+        "turnover": "13008824.50"
+      },
+      {
+        "security_id": 153,
+        "contracts": 119,
+        "quantity": 40427,
+        "turnover": "27329273.20"
+      },
+      {
+        "security_id": 154,
+        "contracts": 122,
+        "quantity": 22980,
+        "turnover": "7547510.10"
+      },
+      {
+        "security_id": 155,
+        "contracts": 28,
+        "quantity": 1565,
+        "turnover": "9032291.00"
+      },
+      {
+        "security_id": 156,
+        "contracts": 23,
+        "quantity": 465,
+        "turnover": "1750390.50"
+      },
+      {
+        "security_id": 163,
+        "contracts": 20,
+        "quantity": 1560,
+        "turnover": "927920.00"
+      },
+      {
+        "security_id": 164,
+        "contracts": 189,
+        "quantity": 20230,
+        "turnover": "20030142.90"
+      },
+      {
+        "security_id": 166,
+        "contracts": 66,
+        "quantity": 9934,
+        "turnover": "8606224.10"
+      },
+      {
+        "security_id": 171,
+        "contracts": 387,
+        "quantity": 370322,
+        "turnover": "150944333.30"
+      },
+      {
+        "security_id": 172,
+        "contracts": 40,
+        "quantity": 1976,
+        "turnover": "1186694.00"
+      },
+      {
+        "security_id": 176,
+        "contracts": 38,
+        "quantity": 2606,
+        "turnover": "1082852.20"
+      },
+      {
+        "security_id": 177,
+        "contracts": 3,
+        "quantity": 31,
+        "turnover": "434855.00"
+      },
+      {
+        "security_id": 178,
+        "contracts": 49,
+        "quantity": 7727,
+        "turnover": "4359859.90"
+      },
+      {
+        "security_id": 179,
+        "contracts": 125,
+        "quantity": 10135,
+        "turnover": "4079655.50"
+      },
+      {
+        "security_id": 180,
+        "contracts": 128,
+        "quantity": 11773,
+        "turnover": "4083455.50"
+      },
+      {
+        "security_id": 182,
+        "contracts": 33,
+        "quantity": 2273,
+        "turnover": "1326525.90"
+      },
+      {
+        "security_id": 183,
+        "contracts": 56,
+        "quantity": 9269,
+        "turnover": "4883307.20"
+      },
+      {
+        "security_id": 184,
+        "contracts": 94,
+        "quantity": 15068,
+        "turnover": "9073090.50"
+      },
+      {
+        "security_id": 185,
+        "contracts": 35,
+        "quantity": 23843,
+        "turnover": "11977370.70"
+      },
+      {
+        "security_id": 186,
+        "contracts": 64,
+        "quantity": 13470,
+        "turnover": "4949626.90"
+      },
+      {
+        "security_id": 187,
+        "contracts": 137,
+        "quantity": 8546,
+        "turnover": "6146574.00"
+      },
+      {
+        "security_id": 188,
+        "contracts": 17,
+        "quantity": 3909,
+        "turnover": "3090056.70"
+      },
+      {
+        "security_id": 192,
+        "contracts": 31,
+        "quantity": 3714,
+        "turnover": "1958060.20"
+      },
+      {
+        "security_id": 194,
+        "contracts": 58,
+        "quantity": 5108,
+        "turnover": "2276486.70"
+      },
+      {
+        "security_id": 204,
+        "contracts": 46,
+        "quantity": 8140,
+        "turnover": "4049989.90"
+      },
+      {
+        "security_id": 210,
+        "contracts": 51,
+        "quantity": 1547,
+        "turnover": "2664834.80"
+      },
+      {
+        "security_id": 213,
+        "contracts": 2,
+        "quantity": 20,
+        "turnover": "244509.00"
+      },
+      {
+        "security_id": 227,
+        "contracts": 454,
+        "quantity": 226843,
+        "turnover": "113166167.20"
+      },
+      {
+        "security_id": 232,
+        "contracts": 33,
+        "quantity": 3902,
+        "turnover": "2132881.20"
+      },
+      {
+        "security_id": 235,
+        "contracts": 480,
+        "quantity": 64355,
+        "turnover": "86991288.30"
+      },
+      {
+        "security_id": 236,
+        "contracts": 63,
+        "quantity": 8727,
+        "turnover": "2598600.30"
+      },
+      {
+        "security_id": 238,
+        "contracts": 363,
+        "quantity": 138128,
+        "turnover": "38411488.80"
+      },
+      {
+        "security_id": 244,
+        "contracts": 48,
+        "quantity": 6318,
+        "turnover": "2882098.70"
+      },
+      {
+        "security_id": 245,
+        "contracts": 267,
+        "quantity": 88311,
+        "turnover": "48674667.90"
+      },
+      {
+        "security_id": 250,
+        "contracts": 33,
+        "quantity": 4146,
+        "turnover": "1112643.20"
+      },
+      {
+        "security_id": 255,
+        "contracts": 380,
+        "quantity": 203445,
+        "turnover": "38585352.70"
+      },
+      {
+        "security_id": 263,
+        "contracts": 38,
+        "quantity": 8369,
+        "turnover": "3254154.20"
+      },
+      {
+        "security_id": 268,
+        "contracts": 38,
+        "quantity": 10564,
+        "turnover": "7127392.60"
+      },
+      {
+        "security_id": 273,
+        "contracts": 41,
+        "quantity": 7031,
+        "turnover": "4269936.80"
+      },
+      {
+        "security_id": 274,
+        "contracts": 38,
+        "quantity": 9246,
+        "turnover": "5133736.80"
+      },
+      {
+        "security_id": 307,
+        "contracts": 150,
+        "quantity": 19159,
+        "turnover": "18267326.70"
+      },
+      {
+        "security_id": 338,
+        "contracts": 32,
+        "quantity": 5100,
+        "turnover": "1799793.30"
+      },
+      {
+        "security_id": 341,
+        "contracts": 851,
+        "quantity": 394610,
+        "turnover": "111095593.30"
+      },
+      {
+        "security_id": 348,
+        "contracts": 276,
+        "quantity": 157968,
+        "turnover": "35577507.00"
+      },
+      {
+        "security_id": 357,
+        "contracts": 425,
+        "quantity": 214011,
+        "turnover": "60359918.00"
+      },
+      {
+        "security_id": 358,
+        "contracts": 491,
+        "quantity": 173322,
+        "turnover": "96393881.90"
+      },
+      {
+        "security_id": 360,
+        "contracts": 237,
+        "quantity": 66811,
+        "turnover": "16837067.20"
+      },
+      {
+        "security_id": 371,
+        "contracts": 142,
+        "quantity": 21271,
+        "turnover": "12170222.30"
+      },
+      {
+        "security_id": 385,
+        "contracts": 70,
+        "quantity": 20945,
+        "turnover": "8827170.80"
+      },
+      {
+        "security_id": 393,
+        "contracts": 239,
+        "quantity": 44168,
+        "turnover": "12911407.60"
+      },
+      {
+        "security_id": 396,
+        "contracts": 46,
+        "quantity": 3493,
+        "turnover": "1595523.60"
+      },
+      {
+        "security_id": 397,
+        "contracts": 914,
+        "quantity": 460858,
+        "turnover": "161480648.00"
+      },
+      {
+        "security_id": 401,
+        "contracts": 125,
+        "quantity": 40338,
+        "turnover": "14842196.70"
+      },
+      {
+        "security_id": 403,
+        "contracts": 108,
+        "quantity": 31830,
+        "turnover": "13454930.70"
+      },
+      {
+        "security_id": 417,
+        "contracts": 72,
+        "quantity": 26638,
+        "turnover": "11114672.90"
+      },
+      {
+        "security_id": 418,
+        "contracts": 72,
+        "quantity": 21714,
+        "turnover": "7733080.30"
+      },
+      {
+        "security_id": 450,
+        "contracts": 128,
+        "quantity": 8354,
+        "turnover": "5528500.30"
+      },
+      {
+        "security_id": 459,
+        "contracts": 64,
+        "quantity": 18696,
+        "turnover": "8958322.20"
+      },
+      {
+        "security_id": 469,
+        "contracts": 25,
+        "quantity": 36430,
+        "turnover": "5798537.80"
+      },
+      {
+        "security_id": 471,
+        "contracts": 41,
+        "quantity": 5353,
+        "turnover": "2911294.50"
+      },
+      {
+        "security_id": 472,
+        "contracts": 99,
+        "quantity": 34397,
+        "turnover": "13060375.40"
+      },
+      {
+        "security_id": 473,
+        "contracts": 55,
+        "quantity": 10745,
+        "turnover": "4421038.50"
+      },
+      {
+        "security_id": 474,
+        "contracts": 165,
+        "quantity": 27908,
+        "turnover": "9358372.10"
+      },
+      {
+        "security_id": 490,
+        "contracts": 72,
+        "quantity": 10218,
+        "turnover": "6848562.10"
+      },
+      {
+        "security_id": 516,
+        "contracts": 97,
+        "quantity": 14124,
+        "turnover": "9375074.80"
+      },
+      {
+        "security_id": 517,
+        "contracts": 585,
+        "quantity": 383215,
+        "turnover": "121484057.40"
+      },
+      {
+        "security_id": 545,
+        "contracts": 34,
+        "quantity": 2341,
+        "turnover": "1918509.60"
+      },
+      {
+        "security_id": 559,
+        "contracts": 32,
+        "quantity": 3996,
+        "turnover": "1972209.30"
+      },
+      {
+        "security_id": 561,
+        "contracts": 279,
+        "quantity": 34170,
+        "turnover": "13574166.60"
+      },
+      {
+        "security_id": 574,
+        "contracts": 100,
+        "quantity": 10778,
+        "turnover": "7998301.10"
+      },
+      {
+        "security_id": 579,
+        "contracts": 1,
+        "quantity": 7455,
+        "turnover": "1334445.00"
+      },
+      {
+        "security_id": 583,
+        "contracts": 29,
+        "quantity": 808,
+        "turnover": "494828.10"
+      },
+      {
+        "security_id": 587,
+        "contracts": 36,
+        "quantity": 6496,
+        "turnover": "2530165.00"
+      },
+      {
+        "security_id": 591,
+        "contracts": 248,
+        "quantity": 120105,
+        "turnover": "68526524.50"
+      },
+      {
+        "security_id": 593,
+        "contracts": 52,
+        "quantity": 3222,
+        "turnover": "2369039.60"
+      },
+      {
+        "security_id": 601,
+        "contracts": 20,
+        "quantity": 770,
+        "turnover": "694749.70"
+      },
+      {
+        "security_id": 609,
+        "contracts": 2,
+        "quantity": 400,
+        "turnover": "127200.00"
+      },
+      {
+        "security_id": 610,
+        "contracts": 223,
+        "quantity": 96506,
+        "turnover": "31461910.30"
+      },
+      {
+        "security_id": 618,
+        "contracts": 7,
+        "quantity": 255,
+        "turnover": "198345.30"
+      },
+      {
+        "security_id": 686,
+        "contracts": 58,
+        "quantity": 9227,
+        "turnover": "3003321.80"
+      },
+      {
+        "security_id": 687,
+        "contracts": 46,
+        "quantity": 1029,
+        "turnover": "618623.80"
+      },
+      {
+        "security_id": 693,
+        "contracts": 23,
+        "quantity": 1321,
+        "turnover": "1108039.40"
+      },
+      {
+        "security_id": 694,
+        "contracts": 13,
+        "quantity": 1313,
+        "turnover": "893147.00"
+      },
+      {
+        "security_id": 695,
+        "contracts": 1,
+        "quantity": 199,
+        "turnover": "163180.00"
+      },
+      {
+        "security_id": 697,
+        "contracts": 487,
+        "quantity": 173063,
+        "turnover": "55531238.50"
+      },
+      {
+        "security_id": 704,
+        "contracts": 14,
+        "quantity": 1825,
+        "turnover": "1063766.30"
+      },
+      {
+        "security_id": 705,
+        "contracts": 25,
+        "quantity": 1955,
+        "turnover": "1970265.60"
+      },
+      {
+        "security_id": 706,
+        "contracts": 17,
+        "quantity": 1866,
+        "turnover": "1093707.20"
+      },
+      {
+        "security_id": 1741,
+        "contracts": 41,
+        "quantity": 4741,
+        "turnover": "2768143.00"
+      },
+      {
+        "security_id": 2742,
+        "contracts": 177,
+        "quantity": 55375,
+        "turnover": "13667544.60"
+      },
+      {
+        "security_id": 2743,
+        "contracts": 173,
+        "quantity": 55301,
+        "turnover": "21976693.40"
+      },
+      {
+        "security_id": 2744,
+        "contracts": 76,
+        "quantity": 4644,
+        "turnover": "4075606.20"
+      },
+      {
+        "security_id": 2746,
+        "contracts": 23,
+        "quantity": 1663,
+        "turnover": "1987752.10"
+      },
+      {
+        "security_id": 2748,
+        "contracts": 31,
+        "quantity": 2091,
+        "turnover": "1235917.40"
+      },
+      {
+        "security_id": 2751,
+        "contracts": 155,
+        "quantity": 57776,
+        "turnover": "14813504.50"
+      },
+      {
+        "security_id": 2754,
+        "contracts": 14,
+        "quantity": 876,
+        "turnover": "232088.50"
+      },
+      {
+        "security_id": 2757,
+        "contracts": 130,
+        "quantity": 39706,
+        "turnover": "9960406.30"
+      },
+      {
+        "security_id": 2758,
+        "contracts": 67,
+        "quantity": 4714,
+        "turnover": "3709496.60"
+      },
+      {
+        "security_id": 2759,
+        "contracts": 178,
+        "quantity": 76401,
+        "turnover": "27743574.10"
+      },
+      {
+        "security_id": 2760,
+        "contracts": 127,
+        "quantity": 28124,
+        "turnover": "14877176.50"
+      },
+      {
+        "security_id": 2761,
+        "contracts": 44,
+        "quantity": 3421,
+        "turnover": "1999879.10"
+      },
+      {
+        "security_id": 2766,
+        "contracts": 43,
+        "quantity": 9008,
+        "turnover": "2273959.80"
+      },
+      {
+        "security_id": 2767,
+        "contracts": 292,
+        "quantity": 139091,
+        "turnover": "58694022.00"
+      },
+      {
+        "security_id": 2768,
+        "contracts": 25,
+        "quantity": 539,
+        "turnover": "614002.50"
+      },
+      {
+        "security_id": 2769,
+        "contracts": 23,
+        "quantity": 3051,
+        "turnover": "1950338.10"
+      },
+      {
+        "security_id": 2770,
+        "contracts": 6,
+        "quantity": 2300,
+        "turnover": "23084.00"
+      },
+      {
+        "security_id": 2771,
+        "contracts": 14,
+        "quantity": 968,
+        "turnover": "1675377.00"
+      },
+      {
+        "security_id": 2774,
+        "contracts": 17,
+        "quantity": 2166,
+        "turnover": "1822310.00"
+      },
+      {
+        "security_id": 2776,
+        "contracts": 165,
+        "quantity": 77990,
+        "turnover": "52669068.20"
+      },
+      {
+        "security_id": 2784,
+        "contracts": 16,
+        "quantity": 627,
+        "turnover": "371201.00"
+      },
+      {
+        "security_id": 2786,
+        "contracts": 40,
+        "quantity": 6500,
+        "turnover": "1981658.50"
+      },
+      {
+        "security_id": 2787,
+        "contracts": 41,
+        "quantity": 3306,
+        "turnover": "1555845.70"
+      },
+      {
+        "security_id": 2788,
+        "contracts": 275,
+        "quantity": 90423,
+        "turnover": "29301532.70"
+      },
+      {
+        "security_id": 2789,
+        "contracts": 64,
+        "quantity": 13338,
+        "turnover": "3369441.80"
+      },
+      {
+        "security_id": 2790,
+        "contracts": 44,
+        "quantity": 1125,
+        "turnover": "807513.00"
+      },
+      {
+        "security_id": 2792,
+        "contracts": 259,
+        "quantity": 63709,
+        "turnover": "12090563.90"
+      },
+      {
+        "security_id": 2804,
+        "contracts": 10,
+        "quantity": 343,
+        "turnover": "256410.00"
+      },
+      {
+        "security_id": 2806,
+        "contracts": 364,
+        "quantity": 313093,
+        "turnover": "98631147.40"
+      },
+      {
+        "security_id": 2807,
+        "contracts": 41,
+        "quantity": 2139,
+        "turnover": "2328663.60"
+      },
+      {
+        "security_id": 2809,
+        "contracts": 288,
+        "quantity": 64600,
+        "turnover": "43073472.50"
+      },
+      {
+        "security_id": 2810,
+        "contracts": 123,
+        "quantity": 30818,
+        "turnover": "10323523.90"
+      },
+      {
+        "security_id": 2811,
+        "contracts": 76,
+        "quantity": 15216,
+        "turnover": "4255318.20"
+      },
+      {
+        "security_id": 2813,
+        "contracts": 69,
+        "quantity": 9825,
+        "turnover": "3502300.00"
+      },
+      {
+        "security_id": 2815,
+        "contracts": 20,
+        "quantity": 801,
+        "turnover": "734027.00"
+      },
+      {
+        "security_id": 2824,
+        "contracts": 559,
+        "quantity": 258315,
+        "turnover": "72695949.30"
+      },
+      {
+        "security_id": 2826,
+        "contracts": 45,
+        "quantity": 1679,
+        "turnover": "2279837.60"
+      },
+      {
+        "security_id": 2827,
+        "contracts": 1,
+        "quantity": 2000,
+        "turnover": "1506000.00"
+      },
+      {
+        "security_id": 2829,
+        "contracts": 13,
+        "quantity": 200,
+        "turnover": "272002.00"
+      },
+      {
+        "security_id": 2831,
+        "contracts": 83,
+        "quantity": 22608,
+        "turnover": "8141630.20"
+      },
+      {
+        "security_id": 2832,
+        "contracts": 15,
+        "quantity": 688,
+        "turnover": "618381.30"
+      },
+      {
+        "security_id": 2835,
+        "contracts": 1,
+        "quantity": 1000,
+        "turnover": "9000.00"
+      },
+      {
+        "security_id": 2841,
+        "contracts": 361,
+        "quantity": 58021,
+        "turnover": "9415316.10"
+      },
+      {
+        "security_id": 2842,
+        "contracts": 67,
+        "quantity": 10752,
+        "turnover": "2597133.50"
+      },
+      {
+        "security_id": 2859,
+        "contracts": 1,
+        "quantity": 100,
+        "turnover": "952.00"
+      },
+      {
+        "security_id": 2860,
+        "contracts": 83,
+        "quantity": 15573,
+        "turnover": "8669041.20"
+      },
+      {
+        "security_id": 2863,
+        "contracts": 2,
+        "quantity": 1500,
+        "turnover": "13845.00"
+      },
+      {
+        "security_id": 2877,
+        "contracts": 5,
+        "quantity": 17776,
+        "turnover": "175933.60"
+      },
+      {
+        "security_id": 2880,
+        "contracts": 239,
+        "quantity": 85359,
+        "turnover": "17786658.80"
+      },
+      {
+        "security_id": 2881,
+        "contracts": 84,
+        "quantity": 10020,
+        "turnover": "8179933.50"
+      },
+      {
+        "security_id": 2883,
+        "contracts": 1,
+        "quantity": 46,
+        "turnover": "49220.00"
+      },
+      {
+        "security_id": 2886,
+        "contracts": 2,
+        "quantity": 50,
+        "turnover": "52747.50"
+      },
+      {
+        "security_id": 2887,
+        "contracts": 61,
+        "quantity": 2213,
+        "turnover": "1068550.70"
+      },
+      {
+        "security_id": 2896,
+        "contracts": 58,
+        "quantity": 2660,
+        "turnover": "1800729.20"
+      },
+      {
+        "security_id": 2898,
+        "contracts": 123,
+        "quantity": 17906,
+        "turnover": "24650308.20"
+      },
+      {
+        "security_id": 2902,
+        "contracts": 4,
+        "quantity": 1500,
+        "turnover": "14460.00"
+      },
+      {
+        "security_id": 2903,
+        "contracts": 332,
+        "quantity": 152237,
+        "turnover": "34779232.60"
+      },
+      {
+        "security_id": 2907,
+        "contracts": 180,
+        "quantity": 57633,
+        "turnover": "11663501.40"
+      },
+      {
+        "security_id": 2908,
+        "contracts": 92,
+        "quantity": 9222,
+        "turnover": "3467096.00"
+      },
+      {
+        "security_id": 2913,
+        "contracts": 212,
+        "quantity": 52978,
+        "turnover": "30836479.20"
+      },
+      {
+        "security_id": 2914,
+        "contracts": 50,
+        "quantity": 4723,
+        "turnover": "2420726.60"
+      },
+      {
+        "security_id": 2915,
+        "contracts": 134,
+        "quantity": 15361,
+        "turnover": "5549551.70"
+      },
+      {
+        "security_id": 2917,
+        "contracts": 61,
+        "quantity": 5255,
+        "turnover": "3664855.70"
+      },
+      {
+        "security_id": 2919,
+        "contracts": 317,
+        "quantity": 50048,
+        "turnover": "12165039.10"
+      },
+      {
+        "security_id": 2923,
+        "contracts": 8,
+        "quantity": 1300,
+        "turnover": "11927.00"
+      },
+      {
+        "security_id": 2924,
+        "contracts": 133,
+        "quantity": 29745,
+        "turnover": "7654807.20"
+      },
+      {
+        "security_id": 2925,
+        "contracts": 24,
+        "quantity": 942,
+        "turnover": "932737.90"
+      },
+      {
+        "security_id": 2933,
+        "contracts": 8,
+        "quantity": 7600,
+        "turnover": "74040.00"
+      },
+      {
+        "security_id": 2934,
+        "contracts": 269,
+        "quantity": 87719,
+        "turnover": "27611806.20"
+      },
+      {
+        "security_id": 2935,
+        "contracts": 74,
+        "quantity": 11207,
+        "turnover": "6529058.10"
+      },
+      {
+        "security_id": 2937,
+        "contracts": 2,
+        "quantity": 300,
+        "turnover": "2679.00"
+      },
+      {
+        "security_id": 3946,
+        "contracts": 130,
+        "quantity": 7372,
+        "turnover": "16162392.20"
+      },
+      {
+        "security_id": 4947,
+        "contracts": 4,
+        "quantity": 800,
+        "turnover": "9384.00"
+      },
+      {
+        "security_id": 4949,
+        "contracts": 6,
+        "quantity": 6250,
+        "turnover": "55686.50"
+      },
+      {
+        "security_id": 4951,
+        "contracts": 85,
+        "quantity": 3916,
+        "turnover": "4936906.10"
+      },
+      {
+        "security_id": 4959,
+        "contracts": 1,
+        "quantity": 25,
+        "turnover": "28000.00"
+      },
+      {
+        "security_id": 4967,
+        "contracts": 11,
+        "quantity": 100500,
+        "turnover": "908615.50"
+      },
+      {
+        "security_id": 4968,
+        "contracts": 10,
+        "quantity": 15700,
+        "turnover": "143498.00"
+      },
+      {
+        "security_id": 5982,
+        "contracts": 145,
+        "quantity": 7920,
+        "turnover": "2941729.90"
+      },
+      {
+        "security_id": 6985,
+        "contracts": 1,
+        "quantity": 25,
+        "turnover": "27500.00"
+      },
+      {
+        "security_id": 8005,
+        "contracts": 28,
+        "quantity": 3531,
+        "turnover": "988729.00"
+      },
+      {
+        "security_id": 8018,
+        "contracts": 11,
+        "quantity": 202,
+        "turnover": "179599.60"
+      },
+      {
+        "security_id": 8020,
+        "contracts": 1,
+        "quantity": 25,
+        "turnover": "28625.00"
+      },
+      {
+        "security_id": 8021,
+        "contracts": 362,
+        "quantity": 43670,
+        "turnover": "32959953.10"
+      },
+      {
+        "security_id": 8022,
+        "contracts": 56,
+        "quantity": 12741,
+        "turnover": "4870341.60"
+      },
+      {
+        "security_id": 8023,
+        "contracts": 22,
+        "quantity": 13810,
+        "turnover": "123487.40"
+      },
+      {
+        "security_id": 8024,
+        "contracts": 11,
+        "quantity": 2800,
+        "turnover": "25277.00"
+      },
+      {
+        "security_id": 8025,
+        "contracts": 45,
+        "quantity": 5879,
+        "turnover": "2483939.00"
+      },
+      {
+        "security_id": 8026,
+        "contracts": 63,
+        "quantity": 5001,
+        "turnover": "1644911.50"
+      },
+      {
+        "security_id": 8031,
+        "contracts": 320,
+        "quantity": 68436,
+        "turnover": "22782209.10"
+      },
+      {
+        "security_id": 8032,
+        "contracts": 52,
+        "quantity": 9230,
+        "turnover": "2401625.60"
+      },
+      {
+        "security_id": 8033,
+        "contracts": 1,
+        "quantity": 30,
+        "turnover": "32565.00"
+      },
+      {
+        "security_id": 8034,
+        "contracts": 95,
+        "quantity": 11453,
+        "turnover": "5355009.20"
+      },
+      {
+        "security_id": 8041,
+        "contracts": 8,
+        "quantity": 255,
+        "turnover": "303551.90"
+      },
+      {
+        "security_id": 8045,
+        "contracts": 721,
+        "quantity": 1263156,
+        "turnover": "670877358.60"
+      },
+      {
+        "security_id": 8055,
+        "contracts": 453,
+        "quantity": 218511,
+        "turnover": "47955932.50"
+      },
+      {
+        "security_id": 8063,
+        "contracts": 12,
+        "quantity": 294,
+        "turnover": "708542.10"
+      },
+      {
+        "security_id": 8065,
+        "contracts": 114,
+        "quantity": 5695,
+        "turnover": "6149211.30"
+      },
+      {
+        "security_id": 8066,
+        "contracts": 259,
+        "quantity": 75479,
+        "turnover": "28947103.30"
+      },
+      {
+        "security_id": 8068,
+        "contracts": 1,
+        "quantity": 20,
+        "turnover": "25020.00"
+      },
+      {
+        "security_id": 8070,
+        "contracts": 222,
+        "quantity": 74194,
+        "turnover": "20863471.50"
+      },
+      {
+        "security_id": 8073,
+        "contracts": 11,
+        "quantity": 5900,
+        "turnover": "52746.00"
+      },
+      {
+        "security_id": 8074,
+        "contracts": 14,
+        "quantity": 1480,
+        "turnover": "15116.80"
+      },
+      {
+        "security_id": 8075,
+        "contracts": 55,
+        "quantity": 5004,
+        "turnover": "2167708.80"
+      },
+      {
+        "security_id": 8076,
+        "contracts": 76,
+        "quantity": 19913,
+        "turnover": "6846071.00"
+      },
+      {
+        "security_id": 8099,
+        "contracts": 81,
+        "quantity": 10908,
+        "turnover": "6525854.60"
+      },
+      {
+        "security_id": 8100,
+        "contracts": 298,
+        "quantity": 94644,
+        "turnover": "34681572.70"
+      },
+      {
+        "security_id": 8102,
+        "contracts": 224,
+        "quantity": 66705,
+        "turnover": "35316355.00"
+      },
+      {
+        "security_id": 8104,
+        "contracts": 103,
+        "quantity": 36449,
+        "turnover": "19684200.10"
+      },
+      {
+        "security_id": 8105,
+        "contracts": 1,
+        "quantity": 99,
+        "turnover": "95129.10"
+      },
+      {
+        "security_id": 8106,
+        "contracts": 9,
+        "quantity": 2550,
+        "turnover": "25838.00"
+      },
+      {
+        "security_id": 8108,
+        "contracts": 121,
+        "quantity": 25242,
+        "turnover": "6437299.20"
+      },
+      {
+        "security_id": 8109,
+        "contracts": 2,
+        "quantity": 25,
+        "turnover": "31338.50"
+      },
+      {
+        "security_id": 8111,
+        "contracts": 121,
+        "quantity": 68027,
+        "turnover": "12655077.40"
+      },
+      {
+        "security_id": 8117,
+        "contracts": 29,
+        "quantity": 1056,
+        "turnover": "992306.00"
+      },
+      {
+        "security_id": 8119,
+        "contracts": 3,
+        "quantity": 59,
+        "turnover": "66130.00"
+      },
+      {
+        "security_id": 8121,
+        "contracts": 19,
+        "quantity": 701,
+        "turnover": "327538.00"
+      },
+      {
+        "security_id": 8122,
+        "contracts": 86,
+        "quantity": 19784,
+        "turnover": "6272781.90"
+      },
+      {
+        "security_id": 8123,
+        "contracts": 10,
+        "quantity": 290,
+        "turnover": "282275.00"
+      },
+      {
+        "security_id": 8125,
+        "contracts": 8,
+        "quantity": 10900,
+        "turnover": "110081.00"
+      },
+      {
+        "security_id": 8126,
+        "contracts": 78,
+        "quantity": 6367,
+        "turnover": "3804199.80"
+      },
+      {
+        "security_id": 8131,
+        "contracts": 42,
+        "quantity": 3466,
+        "turnover": "1101542.40"
+      },
+      {
+        "security_id": 8132,
+        "contracts": 15,
+        "quantity": 347,
+        "turnover": "418841.00"
+      },
+      {
+        "security_id": 8133,
+        "contracts": 819,
+        "quantity": 351617,
+        "turnover": "135149868.30"
+      },
+      {
+        "security_id": 9135,
+        "contracts": 43,
+        "quantity": 3719,
+        "turnover": "1550752.10"
+      },
+      {
+        "security_id": 9138,
+        "contracts": 5,
+        "quantity": 41010,
+        "turnover": "382120.50"
+      },
+      {
+        "security_id": 9139,
+        "contracts": 3,
+        "quantity": 300,
+        "turnover": "2751.00"
+      },
+      {
+        "security_id": 9140,
+        "contracts": 1,
+        "quantity": 10,
+        "turnover": "12372.00"
+      },
+      {
+        "security_id": 9146,
+        "contracts": 155,
+        "quantity": 33643,
+        "turnover": "16708947.50"
+      },
+      {
+        "security_id": 9147,
+        "contracts": 18,
+        "quantity": 370,
+        "turnover": "195195.60"
+      },
+      {
+        "security_id": 9148,
+        "contracts": 136,
+        "quantity": 36036,
+        "turnover": "21179812.30"
+      },
+      {
+        "security_id": 9149,
+        "contracts": 62,
+        "quantity": 7047,
+        "turnover": "1877936.00"
+      },
+      {
+        "security_id": 9150,
+        "contracts": 39,
+        "quantity": 4011,
+        "turnover": "1582935.00"
+      },
+      {
+        "security_id": 9151,
+        "contracts": 171,
+        "quantity": 28390,
+        "turnover": "12852672.50"
+      },
+      {
+        "security_id": 9156,
+        "contracts": 193,
+        "quantity": 44306,
+        "turnover": "26322646.20"
+      },
+      {
+        "security_id": 9158,
+        "contracts": 86,
+        "quantity": 11127,
+        "turnover": "3315496.00"
+      },
+      {
+        "security_id": 9159,
+        "contracts": 76,
+        "quantity": 8003,
+        "turnover": "3385030.00"
+      },
+      {
+        "security_id": 9161,
+        "contracts": 15,
+        "quantity": 467,
+        "turnover": "2128734.10"
+      },
+      {
+        "security_id": 9166,
+        "contracts": 125,
+        "quantity": 14411,
+        "turnover": "6608658.10"
+      },
+      {
+        "security_id": 9167,
+        "contracts": 49,
+        "quantity": 3420,
+        "turnover": "1646611.30"
+      },
+      {
+        "security_id": 9168,
+        "contracts": 1,
+        "quantity": 8,
+        "turnover": "8760.00"
+      },
+      {
+        "security_id": 9170,
+        "contracts": 337,
+        "quantity": 52507,
+        "turnover": "17273143.00"
+      },
+      {
+        "security_id": 9171,
+        "contracts": 89,
+        "quantity": 10277,
+        "turnover": "3097556.60"
+      },
+      {
+        "security_id": 9173,
+        "contracts": 430,
+        "quantity": 84922,
+        "turnover": "27192939.20"
+      },
+      {
+        "security_id": 9174,
+        "contracts": 3,
+        "quantity": 13770,
+        "turnover": "178956.00"
+      },
+      {
+        "security_id": 9175,
+        "contracts": 34,
+        "quantity": 3159,
+        "turnover": "815407.70"
+      },
+      {
+        "security_id": 9176,
+        "contracts": 57,
+        "quantity": 7833,
+        "turnover": "2408082.60"
+      },
+      {
+        "security_id": 9177,
+        "contracts": 2,
+        "quantity": 20,
+        "turnover": "22300.00"
+      },
+      {
+        "security_id": 9178,
+        "contracts": 2,
+        "quantity": 200,
+        "turnover": "1867.00"
+      },
+      {
+        "security_id": 9179,
+        "contracts": 107,
+        "quantity": 13836,
+        "turnover": "2913589.80"
+      },
+      {
+        "security_id": 9181,
+        "contracts": 94,
+        "quantity": 12423,
+        "turnover": "5232911.50"
+      },
+      {
+        "security_id": 9182,
+        "contracts": 3,
+        "quantity": 3351,
+        "turnover": "36512.90"
+      },
+      {
+        "security_id": 9183,
+        "contracts": 79,
+        "quantity": 7815,
+        "turnover": "2239537.10"
+      },
+      {
+        "security_id": 9184,
+        "contracts": 199,
+        "quantity": 8915,
+        "turnover": "3770665.70"
+      },
+      {
+        "security_id": 9191,
+        "contracts": 2,
+        "quantity": 2282,
+        "turnover": "21450.80"
+      },
+      {
+        "security_id": 9192,
+        "contracts": 42,
+        "quantity": 928,
+        "turnover": "462419.80"
+      },
+      {
+        "security_id": 9193,
+        "contracts": 290,
+        "quantity": 51218,
+        "turnover": "17447709.10"
+      },
+      {
+        "security_id": 9194,
+        "contracts": 34,
+        "quantity": 3059,
+        "turnover": "1018081.80"
+      },
+      {
+        "security_id": 9195,
+        "contracts": 1,
+        "quantity": 25,
+        "turnover": "31750.00"
+      },
+      {
+        "security_id": 9196,
+        "contracts": 94,
+        "quantity": 10343,
+        "turnover": "9148355.70"
+      },
+      {
+        "security_id": 9198,
+        "contracts": 3,
+        "quantity": 500,
+        "turnover": "4536.00"
+      },
+      {
+        "security_id": 9199,
+        "contracts": 191,
+        "quantity": 12848,
+        "turnover": "5692850.30"
+      },
+      {
+        "security_id": 9201,
+        "contracts": 192,
+        "quantity": 14612,
+        "turnover": "6008626.80"
+      },
+      {
+        "security_id": 9203,
+        "contracts": 119,
+        "quantity": 21210,
+        "turnover": "5240616.70"
+      },
+      {
+        "security_id": 9208,
+        "contracts": 38,
+        "quantity": 960,
+        "turnover": "317948.20"
+      },
+      {
+        "security_id": 9209,
+        "contracts": 150,
+        "quantity": 5677,
+        "turnover": "2426256.10"
+      },
+      {
+        "security_id": 9211,
+        "contracts": 1,
+        "quantity": 25,
+        "turnover": "29275.00"
+      },
+      {
+        "security_id": 9212,
+        "contracts": 58,
+        "quantity": 5728,
+        "turnover": "4830486.10"
+      },
+      {
+        "security_id": 9213,
+        "contracts": 295,
+        "quantity": 50555,
+        "turnover": "21088042.10"
+      },
+      {
+        "security_id": 9214,
+        "contracts": 168,
+        "quantity": 29247,
+        "turnover": "15633698.10"
+      },
+      {
+        "security_id": 9215,
+        "contracts": 102,
+        "quantity": 28348,
+        "turnover": "15316785.00"
+      },
+      {
+        "security_id": 9216,
+        "contracts": 227,
+        "quantity": 41715,
+        "turnover": "17935200.50"
+      },
+      {
+        "security_id": 9217,
+        "contracts": 166,
+        "quantity": 30458,
+        "turnover": "12467494.80"
+      },
+      {
+        "security_id": 9218,
+        "contracts": 52,
+        "quantity": 13584,
+        "turnover": "3493954.00"
+      },
+      {
+        "security_id": 9221,
+        "contracts": 11,
+        "quantity": 19500,
+        "turnover": "221926.00"
+      },
+      {
+        "security_id": 9225,
+        "contracts": 280,
+        "quantity": 57426,
+        "turnover": "18069973.80"
+      },
+      {
+        "security_id": 9230,
+        "contracts": 66,
+        "quantity": 2763,
+        "turnover": "1721167.50"
+      },
+      {
+        "security_id": 9232,
+        "contracts": 96,
+        "quantity": 21276,
+        "turnover": "8487948.40"
+      },
+      {
+        "security_id": 9233,
+        "contracts": 40,
+        "quantity": 1281,
+        "turnover": "552163.90"
+      },
+      {
+        "security_id": 9234,
+        "contracts": 732,
+        "quantity": 90959,
+        "turnover": "42275041.30"
+      },
+      {
+        "security_id": 9236,
+        "contracts": 6,
+        "quantity": 5600,
+        "turnover": "49467.00"
+      },
+      {
+        "security_id": 9241,
+        "contracts": 3,
+        "quantity": 500,
+        "turnover": "4403.00"
+      },
+      {
+        "security_id": 9242,
+        "contracts": 98,
+        "quantity": 11829,
+        "turnover": "9450684.50"
+      },
+      {
+        "security_id": 9244,
+        "contracts": 11,
+        "quantity": 12070,
+        "turnover": "102912.30"
+      },
+      {
+        "security_id": 9245,
+        "contracts": 9,
+        "quantity": 2700,
+        "turnover": "24311.00"
+      },
+      {
+        "security_id": 9246,
+        "contracts": 47,
+        "quantity": 1913,
+        "turnover": "1543905.60"
+      },
+      {
+        "security_id": 9248,
+        "contracts": 16,
+        "quantity": 7500,
+        "turnover": "68610.00"
+      },
+      {
+        "security_id": 9249,
+        "contracts": 1,
+        "quantity": 25,
+        "turnover": "28557.50"
+      },
+      {
+        "security_id": 9250,
+        "contracts": 56,
+        "quantity": 1105,
+        "turnover": "743170.50"
+      },
+      {
+        "security_id": 9252,
+        "contracts": 285,
+        "quantity": 29948,
+        "turnover": "28246689.00"
+      },
+      {
+        "security_id": 9254,
+        "contracts": 7,
+        "quantity": 1250,
+        "turnover": "11455.00"
+      },
+      {
+        "security_id": 9255,
+        "contracts": 1,
+        "quantity": 100,
+        "turnover": "122500.00"
+      },
+      {
+        "security_id": 9256,
+        "contracts": 55,
+        "quantity": 1424,
+        "turnover": "913089.50"
+      },
+      {
+        "security_id": 9257,
+        "contracts": 9,
+        "quantity": 2811,
+        "turnover": "26480.51"
+      },
+      {
+        "security_id": 9258,
+        "contracts": 64,
+        "quantity": 3326,
+        "turnover": "2267477.40"
+      },
+      {
+        "security_id": 9259,
+        "contracts": 14,
+        "quantity": 3750,
+        "turnover": "34857.00"
+      },
+      {
+        "security_id": 9262,
+        "contracts": 189,
+        "quantity": 10922,
+        "turnover": "5650896.20"
+      },
+      {
+        "security_id": 9263,
+        "contracts": 110,
+        "quantity": 3746,
+        "turnover": "1838514.00"
+      },
+      {
+        "security_id": 9264,
+        "contracts": 3,
+        "quantity": 55,
+        "turnover": "61386.70"
+      },
+      {
+        "security_id": 9267,
+        "contracts": 181,
+        "quantity": 20111,
+        "turnover": "10932344.40"
+      },
+      {
+        "security_id": 9269,
+        "contracts": 4,
+        "quantity": 620,
+        "turnover": "5669.00"
+      },
+      {
+        "security_id": 9270,
+        "contracts": 36,
+        "quantity": 1037,
+        "turnover": "622231.80"
+      },
+      {
+        "security_id": 9271,
+        "contracts": 1,
+        "quantity": 25,
+        "turnover": "28402.50"
+      },
+      {
+        "security_id": 9287,
+        "contracts": 84,
+        "quantity": 3627,
+        "turnover": "1711157.30"
+      },
+      {
+        "security_id": 9290,
+        "contracts": 6,
+        "quantity": 700,
+        "turnover": "5904.00"
+      },
+      {
+        "security_id": 9293,
+        "contracts": 165,
+        "quantity": 9519,
+        "turnover": "4525010.00"
+      },
+      {
+        "security_id": 9294,
+        "contracts": 76,
+        "quantity": 3624,
+        "turnover": "5188499.60"
+      },
+      {
+        "security_id": 9295,
+        "contracts": 20,
+        "quantity": 494,
+        "turnover": "660705.80"
+      },
+      {
+        "security_id": 9296,
+        "contracts": 151,
+        "quantity": 14779,
+        "turnover": "7042533.30"
+      },
+      {
+        "security_id": 9297,
+        "contracts": 194,
+        "quantity": 14058,
+        "turnover": "6929043.80"
+      },
+      {
+        "security_id": 9300,
+        "contracts": 45,
+        "quantity": 1234,
+        "turnover": "953845.00"
+      },
+      {
+        "security_id": 9301,
+        "contracts": 162,
+        "quantity": 10099,
+        "turnover": "8691572.70"
+      },
+      {
+        "security_id": 9302,
+        "contracts": 6,
+        "quantity": 1400,
+        "turnover": "12880.00"
+      },
+      {
+        "security_id": 9303,
+        "contracts": 710,
+        "quantity": 52924,
+        "turnover": "60303905.80"
+      },
+      {
+        "security_id": 9304,
+        "contracts": 9,
+        "quantity": 1800,
+        "turnover": "15792.00"
+      },
+      {
+        "security_id": 9305,
+        "contracts": 88,
+        "quantity": 4725,
+        "turnover": "3645547.60"
+      },
+      {
+        "security_id": 9306,
+        "contracts": 701,
+        "quantity": 124600,
+        "turnover": "344604839.50"
+      },
+      {
+        "security_id": 9308,
+        "contracts": 267,
+        "quantity": 10394,
+        "turnover": "4765112.80"
+      },
+      {
+        "security_id": 9311,
+        "contracts": 712,
+        "quantity": 57084,
+        "turnover": "35429615.70"
+      },
+      {
+        "security_id": 9312,
+        "contracts": 17,
+        "quantity": 8600,
+        "turnover": "77890.00"
+      },
+      {
+        "security_id": 9322,
+        "contracts": 119,
+        "quantity": 6602,
+        "turnover": "3202449.40"
+      },
+      {
+        "security_id": 9323,
+        "contracts": 132,
+        "quantity": 6740,
+        "turnover": "3979591.20"
+      },
+      {
+        "security_id": 9324,
+        "contracts": 136,
+        "quantity": 9755,
+        "turnover": "5579720.20"
+      },
+      {
+        "security_id": 9325,
+        "contracts": 47,
+        "quantity": 1760,
+        "turnover": "1226680.00"
+      },
+      {
+        "security_id": 9327,
+        "contracts": 1,
+        "quantity": 25,
+        "turnover": "28317.50"
+      },
+      {
+        "security_id": 9329,
+        "contracts": 488,
+        "quantity": 64761,
+        "turnover": "31736477.50"
+      },
+      {
+        "security_id": 9330,
+        "contracts": 544,
+        "quantity": 43713,
+        "turnover": "23015688.00"
+      },
+      {
+        "security_id": 9334,
+        "contracts": 111,
+        "quantity": 6316,
+        "turnover": "3494170.60"
+      },
+      {
+        "security_id": 9336,
+        "contracts": 339,
+        "quantity": 11172,
+        "turnover": "6064563.70"
+      },
+      {
+        "security_id": 9337,
+        "contracts": 116,
+        "quantity": 5003,
+        "turnover": "2803899.40"
+      },
+      {
+        "security_id": 9342,
+        "contracts": 279,
+        "quantity": 20078,
+        "turnover": "8570045.50"
+      },
+      {
+        "security_id": 9343,
+        "contracts": 436,
+        "quantity": 21995,
+        "turnover": "9097900.70"
+      },
+      {
+        "security_id": 9344,
+        "contracts": 172,
+        "quantity": 21007,
+        "turnover": "14159524.10"
+      },
+      {
+        "security_id": 9345,
+        "contracts": 628,
+        "quantity": 12728,
+        "turnover": "5953869.20"
+      },
+      {
+        "security_id": 9346,
+        "contracts": 442,
+        "quantity": 14182,
+        "turnover": "5858374.10"
+      },
+      {
+        "security_id": 9347,
+        "contracts": 159,
+        "quantity": 9887,
+        "turnover": "9512774.20"
+      },
+      {
+        "security_id": 9348,
+        "contracts": 24,
+        "quantity": 3740,
+        "turnover": "36008.40"
+      },
+      {
+        "security_id": 9349,
+        "contracts": 20,
+        "quantity": 2900,
+        "turnover": "26603.00"
+      },
+      {
+        "security_id": 9350,
+        "contracts": 11,
+        "quantity": 1900,
+        "turnover": "17346.00"
+      },
+      {
+        "security_id": 9351,
+        "contracts": 19,
+        "quantity": 2200,
+        "turnover": "19807.00"
+      },
+      {
+        "security_id": 9352,
+        "contracts": 268,
+        "quantity": 14608,
+        "turnover": "8207384.20"
+      },
+      {
+        "security_id": 9353,
+        "contracts": 248,
+        "quantity": 12006,
+        "turnover": "10196323.30"
+      },
+      {
+        "security_id": 9354,
+        "contracts": 15,
+        "quantity": 385,
+        "turnover": "426733.00"
+      },
+      {
+        "security_id": 9355,
+        "contracts": 21,
+        "quantity": 1732,
+        "turnover": "1995285.70"
+      },
+      {
+        "security_id": 9356,
+        "contracts": 822,
+        "quantity": 60265,
+        "turnover": "43941839.00"
+      },
+      {
+        "security_id": 9357,
+        "contracts": 40,
+        "quantity": 8900,
+        "turnover": "80511.00"
+      },
+      {
+        "security_id": 9358,
+        "contracts": 122,
+        "quantity": 18750,
+        "turnover": "167897.00"
+      }
+    ],
+    "quarantined_contracts": 44840,
+    "contract_coverage": 0,
+    "signal_eligible": false,
+    "signals": []
+  },
+  {
+    "date": "2026-12-02",
+    "contracts": 48001,
+    "quantity": 14367510,
+    "turnover": "5214648996.38",
+    "source_git_blob_sha": "a229f37771ebaa575612b8982a9432e76159c149",
+    "officially_verified": false,
+    "mapped_contracts": 0,
+    "mapped_quantity": 0,
+    "mapped_turnover": "0",
+    "quarantined": [
+      {
+        "security_id": 131,
+        "contracts": 347,
+        "quantity": 49988,
+        "turnover": "27848268.20"
+      },
+      {
+        "security_id": 132,
+        "contracts": 1045,
+        "quantity": 506571,
+        "turnover": "108465654.70"
+      },
+      {
+        "security_id": 133,
+        "contracts": 152,
+        "quantity": 24296,
+        "turnover": "15748186.70"
+      },
+      {
+        "security_id": 134,
+        "contracts": 1125,
+        "quantity": 360615,
+        "turnover": "75878832.40"
+      },
+      {
+        "security_id": 135,
+        "contracts": 469,
+        "quantity": 291457,
+        "turnover": "129569118.80"
+      },
+      {
+        "security_id": 137,
+        "contracts": 105,
+        "quantity": 11633,
+        "turnover": "8371599.30"
+      },
+      {
+        "security_id": 139,
+        "contracts": 346,
+        "quantity": 89878,
+        "turnover": "23421013.30"
+      },
+      {
+        "security_id": 140,
+        "contracts": 318,
+        "quantity": 119464,
+        "turnover": "33518024.80"
+      },
+      {
+        "security_id": 141,
+        "contracts": 439,
+        "quantity": 266747,
+        "turnover": "75508579.70"
+      },
+      {
+        "security_id": 142,
+        "contracts": 1516,
+        "quantity": 1040392,
+        "turnover": "250842554.90"
+      },
+      {
+        "security_id": 145,
+        "contracts": 165,
+        "quantity": 73159,
+        "turnover": "32255087.20"
+      },
+      {
+        "security_id": 147,
+        "contracts": 144,
+        "quantity": 44005,
+        "turnover": "24567096.50"
+      },
+      {
+        "security_id": 148,
+        "contracts": 16,
+        "quantity": 1263,
+        "turnover": "1073554.00"
+      },
+      {
+        "security_id": 149,
+        "contracts": 17,
+        "quantity": 3654,
+        "turnover": "2296201.50"
+      },
+      {
+        "security_id": 152,
+        "contracts": 184,
+        "quantity": 59207,
+        "turnover": "14906046.70"
+      },
+      {
+        "security_id": 153,
+        "contracts": 132,
+        "quantity": 38315,
+        "turnover": "25805269.80"
+      },
+      {
+        "security_id": 154,
+        "contracts": 186,
+        "quantity": 34231,
+        "turnover": "11247544.20"
+      },
+      {
+        "security_id": 155,
+        "contracts": 26,
+        "quantity": 2005,
+        "turnover": "11606397.40"
+      },
+      {
+        "security_id": 156,
+        "contracts": 6,
+        "quantity": 70,
+        "turnover": "266337.00"
+      },
+      {
+        "security_id": 163,
+        "contracts": 35,
+        "quantity": 5497,
+        "turnover": "3280562.70"
+      },
+      {
+        "security_id": 164,
+        "contracts": 207,
+        "quantity": 23775,
+        "turnover": "23502224.90"
+      },
+      {
+        "security_id": 166,
+        "contracts": 49,
+        "quantity": 4011,
+        "turnover": "3487715.90"
+      },
+      {
+        "security_id": 171,
+        "contracts": 316,
+        "quantity": 96774,
+        "turnover": "40000457.40"
+      },
+      {
+        "security_id": 172,
+        "contracts": 172,
+        "quantity": 73671,
+        "turnover": "45825070.30"
+      },
+      {
+        "security_id": 176,
+        "contracts": 50,
+        "quantity": 8019,
+        "turnover": "3323840.80"
+      },
+      {
+        "security_id": 177,
+        "contracts": 12,
+        "quantity": 222,
+        "turnover": "3108170.00"
+      },
+      {
+        "security_id": 178,
+        "contracts": 49,
+        "quantity": 13001,
+        "turnover": "7350836.00"
+      },
+      {
+        "security_id": 179,
+        "contracts": 96,
+        "quantity": 25841,
+        "turnover": "10514423.70"
+      },
+      {
+        "security_id": 180,
+        "contracts": 96,
+        "quantity": 6158,
+        "turnover": "2153882.30"
+      },
+      {
+        "security_id": 182,
+        "contracts": 31,
+        "quantity": 3472,
+        "turnover": "2019162.20"
+      },
+      {
+        "security_id": 183,
+        "contracts": 65,
+        "quantity": 7441,
+        "turnover": "3955451.40"
+      },
+      {
+        "security_id": 184,
+        "contracts": 57,
+        "quantity": 7611,
+        "turnover": "4548994.10"
+      },
+      {
+        "security_id": 185,
+        "contracts": 38,
+        "quantity": 9183,
+        "turnover": "4501330.00"
+      },
+      {
+        "security_id": 186,
+        "contracts": 35,
+        "quantity": 7084,
+        "turnover": "2608917.70"
+      },
+      {
+        "security_id": 187,
+        "contracts": 175,
+        "quantity": 22946,
+        "turnover": "16515021.80"
+      },
+      {
+        "security_id": 188,
+        "contracts": 53,
+        "quantity": 11694,
+        "turnover": "9181553.70"
+      },
+      {
+        "security_id": 192,
+        "contracts": 56,
+        "quantity": 7722,
+        "turnover": "4060849.00"
+      },
+      {
+        "security_id": 194,
+        "contracts": 57,
+        "quantity": 6222,
+        "turnover": "2809767.00"
+      },
+      {
+        "security_id": 204,
+        "contracts": 54,
+        "quantity": 11054,
+        "turnover": "5481424.70"
+      },
+      {
+        "security_id": 210,
+        "contracts": 94,
+        "quantity": 5101,
+        "turnover": "8755509.70"
+      },
+      {
+        "security_id": 213,
+        "contracts": 15,
+        "quantity": 260,
+        "turnover": "3220354.00"
+      },
+      {
+        "security_id": 219,
+        "contracts": 1,
+        "quantity": 10,
+        "turnover": "484900.00"
+      },
+      {
+        "security_id": 227,
+        "contracts": 332,
+        "quantity": 155154,
+        "turnover": "78924168.90"
+      },
+      {
+        "security_id": 232,
+        "contracts": 62,
+        "quantity": 6233,
+        "turnover": "3401736.50"
+      },
+      {
+        "security_id": 235,
+        "contracts": 400,
+        "quantity": 43759,
+        "turnover": "59124437.70"
+      },
+      {
+        "security_id": 236,
+        "contracts": 85,
+        "quantity": 10855,
+        "turnover": "3224855.10"
+      },
+      {
+        "security_id": 238,
+        "contracts": 434,
+        "quantity": 210161,
+        "turnover": "59335538.00"
+      },
+      {
+        "security_id": 244,
+        "contracts": 31,
+        "quantity": 5651,
+        "turnover": "2556500.70"
+      },
+      {
+        "security_id": 245,
+        "contracts": 268,
+        "quantity": 97594,
+        "turnover": "54159201.90"
+      },
+      {
+        "security_id": 250,
+        "contracts": 35,
+        "quantity": 7182,
+        "turnover": "1939830.50"
+      },
+      {
+        "security_id": 255,
+        "contracts": 898,
+        "quantity": 411643,
+        "turnover": "79533348.20"
+      },
+      {
+        "security_id": 263,
+        "contracts": 34,
+        "quantity": 6618,
+        "turnover": "2598451.00"
+      },
+      {
+        "security_id": 268,
+        "contracts": 26,
+        "quantity": 3752,
+        "turnover": "2542184.60"
+      },
+      {
+        "security_id": 273,
+        "contracts": 61,
+        "quantity": 12070,
+        "turnover": "7334625.40"
+      },
+      {
+        "security_id": 274,
+        "contracts": 22,
+        "quantity": 3379,
+        "turnover": "1866585.80"
+      },
+      {
+        "security_id": 307,
+        "contracts": 234,
+        "quantity": 13541,
+        "turnover": "12869733.50"
+      },
+      {
+        "security_id": 338,
+        "contracts": 43,
+        "quantity": 8320,
+        "turnover": "2947957.80"
+      },
+      {
+        "security_id": 341,
+        "contracts": 1045,
+        "quantity": 430775,
+        "turnover": "122670562.00"
+      },
+      {
+        "security_id": 348,
+        "contracts": 490,
+        "quantity": 315260,
+        "turnover": "72305357.20"
+      },
+      {
+        "security_id": 357,
+        "contracts": 622,
+        "quantity": 365644,
+        "turnover": "105735279.90"
+      },
+      {
+        "security_id": 358,
+        "contracts": 348,
+        "quantity": 116478,
+        "turnover": "64582251.60"
+      },
+      {
+        "security_id": 360,
+        "contracts": 189,
+        "quantity": 53142,
+        "turnover": "13402783.10"
+      },
+      {
+        "security_id": 371,
+        "contracts": 73,
+        "quantity": 7756,
+        "turnover": "4227969.00"
+      },
+      {
+        "security_id": 385,
+        "contracts": 77,
+        "quantity": 18916,
+        "turnover": "7987232.50"
+      },
+      {
+        "security_id": 393,
+        "contracts": 252,
+        "quantity": 40487,
+        "turnover": "11819154.10"
+      },
+      {
+        "security_id": 396,
+        "contracts": 75,
+        "quantity": 10042,
+        "turnover": "4552614.10"
+      },
+      {
+        "security_id": 397,
+        "contracts": 889,
+        "quantity": 547833,
+        "turnover": "197762798.30"
+      },
+      {
+        "security_id": 401,
+        "contracts": 89,
+        "quantity": 20499,
+        "turnover": "7633040.10"
+      },
+      {
+        "security_id": 403,
+        "contracts": 87,
+        "quantity": 28024,
+        "turnover": "11889942.40"
+      },
+      {
+        "security_id": 417,
+        "contracts": 79,
+        "quantity": 19543,
+        "turnover": "8167784.20"
+      },
+      {
+        "security_id": 418,
+        "contracts": 205,
+        "quantity": 105308,
+        "turnover": "37900998.80"
+      },
+      {
+        "security_id": 450,
+        "contracts": 102,
+        "quantity": 6521,
+        "turnover": "4266598.90"
+      },
+      {
+        "security_id": 459,
+        "contracts": 95,
+        "quantity": 23216,
+        "turnover": "11113722.60"
+      },
+      {
+        "security_id": 469,
+        "contracts": 41,
+        "quantity": 43872,
+        "turnover": "7255490.90"
+      },
+      {
+        "security_id": 471,
+        "contracts": 30,
+        "quantity": 3643,
+        "turnover": "1999548.00"
+      },
+      {
+        "security_id": 472,
+        "contracts": 72,
+        "quantity": 25382,
+        "turnover": "9692157.80"
+      },
+      {
+        "security_id": 473,
+        "contracts": 56,
+        "quantity": 15452,
+        "turnover": "6370513.30"
+      },
+      {
+        "security_id": 474,
+        "contracts": 130,
+        "quantity": 20081,
+        "turnover": "6762345.80"
+      },
+      {
+        "security_id": 490,
+        "contracts": 59,
+        "quantity": 6528,
+        "turnover": "4353572.00"
+      },
+      {
+        "security_id": 493,
+        "contracts": 1,
+        "quantity": 40000,
+        "turnover": "4920000.00"
+      },
+      {
+        "security_id": 516,
+        "contracts": 107,
+        "quantity": 14885,
+        "turnover": "9960545.10"
+      },
+      {
+        "security_id": 517,
+        "contracts": 669,
+        "quantity": 290669,
+        "turnover": "93924933.80"
+      },
+      {
+        "security_id": 545,
+        "contracts": 20,
+        "quantity": 1183,
+        "turnover": "963387.70"
+      },
+      {
+        "security_id": 559,
+        "contracts": 30,
+        "quantity": 6029,
+        "turnover": "2944479.80"
+      },
+      {
+        "security_id": 561,
+        "contracts": 156,
+        "quantity": 20729,
+        "turnover": "8276615.00"
+      },
+      {
+        "security_id": 574,
+        "contracts": 79,
+        "quantity": 7653,
+        "turnover": "5693561.60"
+      },
+      {
+        "security_id": 583,
+        "contracts": 29,
+        "quantity": 1316,
+        "turnover": "807637.20"
+      },
+      {
+        "security_id": 587,
+        "contracts": 40,
+        "quantity": 7030,
+        "turnover": "2751475.10"
+      },
+      {
+        "security_id": 591,
+        "contracts": 245,
+        "quantity": 149036,
+        "turnover": "84904605.00"
+      },
+      {
+        "security_id": 593,
+        "contracts": 24,
+        "quantity": 885,
+        "turnover": "655395.50"
+      },
+      {
+        "security_id": 601,
+        "contracts": 36,
+        "quantity": 1550,
+        "turnover": "1391024.00"
+      },
+      {
+        "security_id": 610,
+        "contracts": 274,
+        "quantity": 150831,
+        "turnover": "49548514.10"
+      },
+      {
+        "security_id": 618,
+        "contracts": 17,
+        "quantity": 608,
+        "turnover": "470608.80"
+      },
+      {
+        "security_id": 686,
+        "contracts": 68,
+        "quantity": 17617,
+        "turnover": "5731227.20"
+      },
+      {
+        "security_id": 687,
+        "contracts": 37,
+        "quantity": 2444,
+        "turnover": "1456109.00"
+      },
+      {
+        "security_id": 693,
+        "contracts": 9,
+        "quantity": 551,
+        "turnover": "460412.80"
+      },
+      {
+        "security_id": 694,
+        "contracts": 13,
+        "quantity": 457,
+        "turnover": "306253.80"
+      },
+      {
+        "security_id": 695,
+        "contracts": 5,
+        "quantity": 210,
+        "turnover": "172709.30"
+      },
+      {
+        "security_id": 697,
+        "contracts": 448,
+        "quantity": 172313,
+        "turnover": "55501444.00"
+      },
+      {
+        "security_id": 700,
+        "contracts": 2,
+        "quantity": 530,
+        "turnover": "159000.00"
+      },
+      {
+        "security_id": 704,
+        "contracts": 25,
+        "quantity": 2206,
+        "turnover": "1276941.60"
+      },
+      {
+        "security_id": 705,
+        "contracts": 17,
+        "quantity": 503,
+        "turnover": "506121.30"
+      },
+      {
+        "security_id": 706,
+        "contracts": 31,
+        "quantity": 2881,
+        "turnover": "1691866.90"
+      },
+      {
+        "security_id": 1741,
+        "contracts": 32,
+        "quantity": 3396,
+        "turnover": "1982008.20"
+      },
+      {
+        "security_id": 2742,
+        "contracts": 166,
+        "quantity": 52728,
+        "turnover": "13011502.40"
+      },
+      {
+        "security_id": 2743,
+        "contracts": 236,
+        "quantity": 111447,
+        "turnover": "44306178.60"
+      },
+      {
+        "security_id": 2744,
+        "contracts": 75,
+        "quantity": 8870,
+        "turnover": "7743371.60"
+      },
+      {
+        "security_id": 2746,
+        "contracts": 46,
+        "quantity": 4017,
+        "turnover": "4835388.10"
+      },
+      {
+        "security_id": 2748,
+        "contracts": 31,
+        "quantity": 3537,
+        "turnover": "2084265.20"
+      },
+      {
+        "security_id": 2751,
+        "contracts": 183,
+        "quantity": 51281,
+        "turnover": "13089944.15"
+      },
+      {
+        "security_id": 2754,
+        "contracts": 19,
+        "quantity": 3192,
+        "turnover": "842123.80"
+      },
+      {
+        "security_id": 2757,
+        "contracts": 157,
+        "quantity": 46027,
+        "turnover": "11531399.50"
+      },
+      {
+        "security_id": 2758,
+        "contracts": 38,
+        "quantity": 1477,
+        "turnover": "1168565.30"
+      },
+      {
+        "security_id": 2759,
+        "contracts": 142,
+        "quantity": 49692,
+        "turnover": "18031950.70"
+      },
+      {
+        "security_id": 2760,
+        "contracts": 117,
+        "quantity": 49066,
+        "turnover": "25912685.10"
+      },
+      {
+        "security_id": 2761,
+        "contracts": 45,
+        "quantity": 2829,
+        "turnover": "1637919.20"
+      },
+      {
+        "security_id": 2766,
+        "contracts": 79,
+        "quantity": 15214,
+        "turnover": "3834938.70"
+      },
+      {
+        "security_id": 2767,
+        "contracts": 189,
+        "quantity": 50473,
+        "turnover": "21343664.60"
+      },
+      {
+        "security_id": 2768,
+        "contracts": 18,
+        "quantity": 378,
+        "turnover": "433412.90"
+      },
+      {
+        "security_id": 2769,
+        "contracts": 20,
+        "quantity": 1573,
+        "turnover": "1014047.40"
+      },
+      {
+        "security_id": 2770,
+        "contracts": 5,
+        "quantity": 115914,
+        "turnover": "1170487.95"
+      },
+      {
+        "security_id": 2771,
+        "contracts": 7,
+        "quantity": 156,
+        "turnover": "269932.00"
+      },
+      {
+        "security_id": 2774,
+        "contracts": 26,
+        "quantity": 901,
+        "turnover": "753368.00"
+      },
+      {
+        "security_id": 2776,
+        "contracts": 141,
+        "quantity": 39752,
+        "turnover": "26775979.50"
+      },
+      {
+        "security_id": 2784,
+        "contracts": 29,
+        "quantity": 2238,
+        "turnover": "1321869.20"
+      },
+      {
+        "security_id": 2786,
+        "contracts": 37,
+        "quantity": 10794,
+        "turnover": "3287005.60"
+      },
+      {
+        "security_id": 2787,
+        "contracts": 51,
+        "quantity": 4753,
+        "turnover": "2225327.50"
+      },
+      {
+        "security_id": 2788,
+        "contracts": 205,
+        "quantity": 115481,
+        "turnover": "37278646.80"
+      },
+      {
+        "security_id": 2789,
+        "contracts": 73,
+        "quantity": 13887,
+        "turnover": "3508432.00"
+      },
+      {
+        "security_id": 2790,
+        "contracts": 62,
+        "quantity": 1989,
+        "turnover": "1445791.10"
+      },
+      {
+        "security_id": 2792,
+        "contracts": 270,
+        "quantity": 61055,
+        "turnover": "11609244.80"
+      },
+      {
+        "security_id": 2804,
+        "contracts": 28,
+        "quantity": 1095,
+        "turnover": "812261.50"
+      },
+      {
+        "security_id": 2806,
+        "contracts": 764,
+        "quantity": 545561,
+        "turnover": "176846274.70"
+      },
+      {
+        "security_id": 2807,
+        "contracts": 74,
+        "quantity": 5709,
+        "turnover": "6163549.20"
+      },
+      {
+        "security_id": 2809,
+        "contracts": 260,
+        "quantity": 67449,
+        "turnover": "44966763.80"
+      },
+      {
+        "security_id": 2810,
+        "contracts": 102,
+        "quantity": 31693,
+        "turnover": "10564932.70"
+      },
+      {
+        "security_id": 2811,
+        "contracts": 83,
+        "quantity": 35670,
+        "turnover": "9996727.50"
+      },
+      {
+        "security_id": 2813,
+        "contracts": 60,
+        "quantity": 8835,
+        "turnover": "3155646.60"
+      },
+      {
+        "security_id": 2815,
+        "contracts": 20,
+        "quantity": 993,
+        "turnover": "909732.20"
+      },
+      {
+        "security_id": 2824,
+        "contracts": 425,
+        "quantity": 186776,
+        "turnover": "52337625.10"
+      },
+      {
+        "security_id": 2825,
+        "contracts": 1,
+        "quantity": 10,
+        "turnover": "11070.00"
+      },
+      {
+        "security_id": 2826,
+        "contracts": 10,
+        "quantity": 278,
+        "turnover": "373115.00"
+      },
+      {
+        "security_id": 2829,
+        "contracts": 13,
+        "quantity": 160,
+        "turnover": "220249.00"
+      },
+      {
+        "security_id": 2831,
+        "contracts": 97,
+        "quantity": 21299,
+        "turnover": "7736825.40"
+      },
+      {
+        "security_id": 2832,
+        "contracts": 25,
+        "quantity": 2050,
+        "turnover": "1824893.20"
+      },
+      {
+        "security_id": 2835,
+        "contracts": 2,
+        "quantity": 400,
+        "turnover": "3607.00"
+      },
+      {
+        "security_id": 2841,
+        "contracts": 227,
+        "quantity": 71022,
+        "turnover": "11460238.40"
+      },
+      {
+        "security_id": 2842,
+        "contracts": 59,
+        "quantity": 8895,
+        "turnover": "2134696.50"
+      },
+      {
+        "security_id": 2850,
+        "contracts": 26,
+        "quantity": 1400,
+        "turnover": "1529557.80"
+      },
+      {
+        "security_id": 2859,
+        "contracts": 6,
+        "quantity": 257600,
+        "turnover": "2564000.00"
+      },
+      {
+        "security_id": 2860,
+        "contracts": 65,
+        "quantity": 12620,
+        "turnover": "7004948.00"
+      },
+      {
+        "security_id": 2863,
+        "contracts": 2,
+        "quantity": 240,
+        "turnover": "2213.20"
+      },
+      {
+        "security_id": 2878,
+        "contracts": 2,
+        "quantity": 500,
+        "turnover": "515000.00"
+      },
+      {
+        "security_id": 2880,
+        "contracts": 305,
+        "quantity": 121319,
+        "turnover": "25318227.10"
+      },
+      {
+        "security_id": 2881,
+        "contracts": 108,
+        "quantity": 10483,
+        "turnover": "8577889.50"
+      },
+      {
+        "security_id": 2882,
+        "contracts": 6,
+        "quantity": 260,
+        "turnover": "273470.00"
+      },
+      {
+        "security_id": 2887,
+        "contracts": 68,
+        "quantity": 4019,
+        "turnover": "1941683.90"
+      },
+      {
+        "security_id": 2892,
+        "contracts": 1,
+        "quantity": 200,
+        "turnover": "205800.00"
+      },
+      {
+        "security_id": 2896,
+        "contracts": 31,
+        "quantity": 725,
+        "turnover": "489663.10"
+      },
+      {
+        "security_id": 2898,
+        "contracts": 174,
+        "quantity": 23495,
+        "turnover": "32256905.00"
+      },
+      {
+        "security_id": 2902,
+        "contracts": 4,
+        "quantity": 3665,
+        "turnover": "35441.20"
+      },
+      {
+        "security_id": 2903,
+        "contracts": 448,
+        "quantity": 200370,
+        "turnover": "45409357.10"
+      },
+      {
+        "security_id": 2904,
+        "contracts": 12,
+        "quantity": 1027,
+        "turnover": "1078494.00"
+      },
+      {
+        "security_id": 2907,
+        "contracts": 398,
+        "quantity": 151362,
+        "turnover": "30410054.10"
+      },
+      {
+        "security_id": 2908,
+        "contracts": 91,
+        "quantity": 8720,
+        "turnover": "3282514.30"
+      },
+      {
+        "security_id": 2913,
+        "contracts": 191,
+        "quantity": 62804,
+        "turnover": "36599853.10"
+      },
+      {
+        "security_id": 2914,
+        "contracts": 69,
+        "quantity": 8667,
+        "turnover": "4311602.70"
+      },
+      {
+        "security_id": 2915,
+        "contracts": 112,
+        "quantity": 15265,
+        "turnover": "5557434.90"
+      },
+      {
+        "security_id": 2917,
+        "contracts": 90,
+        "quantity": 12456,
+        "turnover": "8683783.30"
+      },
+      {
+        "security_id": 2919,
+        "contracts": 301,
+        "quantity": 60559,
+        "turnover": "14740180.60"
+      },
+      {
+        "security_id": 2922,
+        "contracts": 2,
+        "quantity": 50,
+        "turnover": "55250.00"
+      },
+      {
+        "security_id": 2923,
+        "contracts": 6,
+        "quantity": 1900,
+        "turnover": "17462.40"
+      },
+      {
+        "security_id": 2924,
+        "contracts": 95,
+        "quantity": 18250,
+        "turnover": "4702245.80"
+      },
+      {
+        "security_id": 2925,
+        "contracts": 25,
+        "quantity": 842,
+        "turnover": "829898.90"
+      },
+      {
+        "security_id": 2931,
+        "contracts": 2,
+        "quantity": 65,
+        "turnover": "67189.50"
+      },
+      {
+        "security_id": 2932,
+        "contracts": 2,
+        "quantity": 50,
+        "turnover": "54015.00"
+      },
+      {
+        "security_id": 2933,
+        "contracts": 3,
+        "quantity": 1900,
+        "turnover": "18550.00"
+      },
+      {
+        "security_id": 2934,
+        "contracts": 251,
+        "quantity": 82466,
+        "turnover": "25850340.30"
+      },
+      {
+        "security_id": 2935,
+        "contracts": 101,
+        "quantity": 19247,
+        "turnover": "11361359.60"
+      },
+      {
+        "security_id": 2937,
+        "contracts": 8,
+        "quantity": 14680,
+        "turnover": "135546.90"
+      },
+      {
+        "security_id": 3946,
+        "contracts": 165,
+        "quantity": 23389,
+        "turnover": "51450096.50"
+      },
+      {
+        "security_id": 4947,
+        "contracts": 6,
+        "quantity": 6750,
+        "turnover": "79043.50"
+      },
+      {
+        "security_id": 4948,
+        "contracts": 3,
+        "quantity": 75,
+        "turnover": "86452.50"
+      },
+      {
+        "security_id": 4949,
+        "contracts": 7,
+        "quantity": 3110,
+        "turnover": "27718.10"
+      },
+      {
+        "security_id": 4951,
+        "contracts": 90,
+        "quantity": 4251,
+        "turnover": "5338210.00"
+      },
+      {
+        "security_id": 4967,
+        "contracts": 21,
+        "quantity": 120306,
+        "turnover": "1096212.62"
+      },
+      {
+        "security_id": 4968,
+        "contracts": 10,
+        "quantity": 4280,
+        "turnover": "39168.20"
+      },
+      {
+        "security_id": 5982,
+        "contracts": 160,
+        "quantity": 13719,
+        "turnover": "5095616.60"
+      },
+      {
+        "security_id": 5984,
+        "contracts": 1,
+        "quantity": 25,
+        "turnover": "27875.00"
+      },
+      {
+        "security_id": 7985,
+        "contracts": 1,
+        "quantity": 5,
+        "turnover": "5678.50"
+      },
+      {
+        "security_id": 8005,
+        "contracts": 24,
+        "quantity": 3258,
+        "turnover": "905785.60"
+      },
+      {
+        "security_id": 8018,
+        "contracts": 8,
+        "quantity": 458,
+        "turnover": "411924.60"
+      },
+      {
+        "security_id": 8020,
+        "contracts": 1,
+        "quantity": 25,
+        "turnover": "28625.00"
+      },
+      {
+        "security_id": 8021,
+        "contracts": 527,
+        "quantity": 121050,
+        "turnover": "91424845.00"
+      },
+      {
+        "security_id": 8022,
+        "contracts": 108,
+        "quantity": 24337,
+        "turnover": "9309375.10"
+      },
+      {
+        "security_id": 8023,
+        "contracts": 18,
+        "quantity": 5600,
+        "turnover": "49349.00"
+      },
+      {
+        "security_id": 8024,
+        "contracts": 9,
+        "quantity": 3600,
+        "turnover": "32578.00"
+      },
+      {
+        "security_id": 8025,
+        "contracts": 32,
+        "quantity": 3974,
+        "turnover": "1692075.30"
+      },
+      {
+        "security_id": 8026,
+        "contracts": 47,
+        "quantity": 4347,
+        "turnover": "1431861.50"
+      },
+      {
+        "security_id": 8027,
+        "contracts": 2,
+        "quantity": 50,
+        "turnover": "52037.50"
+      },
+      {
+        "security_id": 8029,
+        "contracts": 2,
+        "quantity": 51,
+        "turnover": "53040.00"
+      },
+      {
+        "security_id": 8031,
+        "contracts": 289,
+        "quantity": 52214,
+        "turnover": "17528238.30"
+      },
+      {
+        "security_id": 8032,
+        "contracts": 63,
+        "quantity": 13663,
+        "turnover": "3541392.80"
+      },
+      {
+        "security_id": 8033,
+        "contracts": 1,
+        "quantity": 25,
+        "turnover": "27252.50"
+      },
+      {
+        "security_id": 8034,
+        "contracts": 103,
+        "quantity": 15879,
+        "turnover": "7371140.10"
+      },
+      {
+        "security_id": 8041,
+        "contracts": 16,
+        "quantity": 583,
+        "turnover": "693643.50"
+      },
+      {
+        "security_id": 8043,
+        "contracts": 2,
+        "quantity": 35,
+        "turnover": "42375.00"
+      },
+      {
+        "security_id": 8044,
+        "contracts": 1,
+        "quantity": 100,
+        "turnover": "110000.00"
+      },
+      {
+        "security_id": 8045,
+        "contracts": 237,
+        "quantity": 123183,
+        "turnover": "67177689.90"
+      },
+      {
+        "security_id": 8055,
+        "contracts": 401,
+        "quantity": 143562,
+        "turnover": "31417761.40"
+      },
+      {
+        "security_id": 8063,
+        "contracts": 11,
+        "quantity": 226,
+        "turnover": "543370.00"
+      },
+      {
+        "security_id": 8065,
+        "contracts": 66,
+        "quantity": 2731,
+        "turnover": "2870078.10"
+      },
+      {
+        "security_id": 8066,
+        "contracts": 499,
+        "quantity": 279163,
+        "turnover": "109035741.00"
+      },
+      {
+        "security_id": 8070,
+        "contracts": 213,
+        "quantity": 47966,
+        "turnover": "13417504.90"
+      },
+      {
+        "security_id": 8073,
+        "contracts": 7,
+        "quantity": 2600,
+        "turnover": "23204.00"
+      },
+      {
+        "security_id": 8074,
+        "contracts": 28,
+        "quantity": 54550,
+        "turnover": "571498.50"
+      },
+      {
+        "security_id": 8075,
+        "contracts": 39,
+        "quantity": 4775,
+        "turnover": "2080516.00"
+      },
+      {
+        "security_id": 8076,
+        "contracts": 89,
+        "quantity": 17537,
+        "turnover": "6002977.00"
+      },
+      {
+        "security_id": 8097,
+        "contracts": 8,
+        "quantity": 862,
+        "turnover": "1086905.80"
+      },
+      {
+        "security_id": 8098,
+        "contracts": 2,
+        "quantity": 300,
+        "turnover": "395700.00"
+      },
+      {
+        "security_id": 8099,
+        "contracts": 84,
+        "quantity": 11018,
+        "turnover": "6616547.10"
+      },
+      {
+        "security_id": 8100,
+        "contracts": 284,
+        "quantity": 79178,
+        "turnover": "28661543.20"
+      },
+      {
+        "security_id": 8102,
+        "contracts": 101,
+        "quantity": 39136,
+        "turnover": "20741541.00"
+      },
+      {
+        "security_id": 8104,
+        "contracts": 96,
+        "quantity": 10573,
+        "turnover": "5730695.70"
+      },
+      {
+        "security_id": 8105,
+        "contracts": 2,
+        "quantity": 50,
+        "turnover": "47550.00"
+      },
+      {
+        "security_id": 8106,
+        "contracts": 6,
+        "quantity": 1700,
+        "turnover": "17062.00"
+      },
+      {
+        "security_id": 8108,
+        "contracts": 114,
+        "quantity": 27653,
+        "turnover": "7089054.90"
+      },
+      {
+        "security_id": 8111,
+        "contracts": 150,
+        "quantity": 103450,
+        "turnover": "19196338.10"
+      },
+      {
+        "security_id": 8116,
+        "contracts": 1,
+        "quantity": 25,
+        "turnover": "26025.00"
+      },
+      {
+        "security_id": 8117,
+        "contracts": 19,
+        "quantity": 650,
+        "turnover": "613811.00"
+      },
+      {
+        "security_id": 8121,
+        "contracts": 39,
+        "quantity": 3079,
+        "turnover": "1420752.20"
+      },
+      {
+        "security_id": 8122,
+        "contracts": 147,
+        "quantity": 18192,
+        "turnover": "5848096.50"
+      },
+      {
+        "security_id": 8123,
+        "contracts": 12,
+        "quantity": 326,
+        "turnover": "317580.00"
+      },
+      {
+        "security_id": 8125,
+        "contracts": 6,
+        "quantity": 1300,
+        "turnover": "13317.00"
+      },
+      {
+        "security_id": 8126,
+        "contracts": 81,
+        "quantity": 11643,
+        "turnover": "6985565.00"
+      },
+      {
+        "security_id": 8131,
+        "contracts": 31,
+        "quantity": 3484,
+        "turnover": "1108636.60"
+      },
+      {
+        "security_id": 8132,
+        "contracts": 18,
+        "quantity": 400,
+        "turnover": "472225.50"
+      },
+      {
+        "security_id": 8133,
+        "contracts": 519,
+        "quantity": 251301,
+        "turnover": "96435871.90"
+      },
+      {
+        "security_id": 9135,
+        "contracts": 45,
+        "quantity": 5281,
+        "turnover": "2191435.20"
+      },
+      {
+        "security_id": 9137,
+        "contracts": 1,
+        "quantity": 25,
+        "turnover": "28575.00"
+      },
+      {
+        "security_id": 9138,
+        "contracts": 10,
+        "quantity": 109000,
+        "turnover": "985249.00"
+      },
+      {
+        "security_id": 9139,
+        "contracts": 5,
+        "quantity": 38192,
+        "turnover": "358929.80"
+      },
+      {
+        "security_id": 9141,
+        "contracts": 1,
+        "quantity": 25,
+        "turnover": "26250.00"
+      },
+      {
+        "security_id": 9146,
+        "contracts": 237,
+        "quantity": 107369,
+        "turnover": "53676064.60"
+      },
+      {
+        "security_id": 9147,
+        "contracts": 33,
+        "quantity": 2831,
+        "turnover": "1501935.30"
+      },
+      {
+        "security_id": 9148,
+        "contracts": 109,
+        "quantity": 36917,
+        "turnover": "21785999.00"
+      },
+      {
+        "security_id": 9149,
+        "contracts": 56,
+        "quantity": 10708,
+        "turnover": "2841871.50"
+      },
+      {
+        "security_id": 9150,
+        "contracts": 20,
+        "quantity": 1002,
+        "turnover": "396845.00"
+      },
+      {
+        "security_id": 9151,
+        "contracts": 42,
+        "quantity": 5202,
+        "turnover": "2376395.00"
+      },
+      {
+        "security_id": 9154,
+        "contracts": 3,
+        "quantity": 500,
+        "turnover": "4451.00"
+      },
+      {
+        "security_id": 9156,
+        "contracts": 259,
+        "quantity": 78940,
+        "turnover": "46846269.90"
+      },
+      {
+        "security_id": 9158,
+        "contracts": 42,
+        "quantity": 6529,
+        "turnover": "1906187.90"
+      },
+      {
+        "security_id": 9159,
+        "contracts": 83,
+        "quantity": 9255,
+        "turnover": "3916724.20"
+      },
+      {
+        "security_id": 9161,
+        "contracts": 22,
+        "quantity": 551,
+        "turnover": "2506914.10"
+      },
+      {
+        "security_id": 9166,
+        "contracts": 349,
+        "quantity": 57662,
+        "turnover": "26719784.10"
+      },
+      {
+        "security_id": 9167,
+        "contracts": 45,
+        "quantity": 5880,
+        "turnover": "2865984.90"
+      },
+      {
+        "security_id": 9168,
+        "contracts": 2,
+        "quantity": 600,
+        "turnover": "666000.00"
+      },
+      {
+        "security_id": 9170,
+        "contracts": 237,
+        "quantity": 49920,
+        "turnover": "16738700.30"
+      },
+      {
+        "security_id": 9171,
+        "contracts": 113,
+        "quantity": 21490,
+        "turnover": "6541156.30"
+      },
+      {
+        "security_id": 9173,
+        "contracts": 231,
+        "quantity": 46915,
+        "turnover": "14927955.30"
+      },
+      {
+        "security_id": 9174,
+        "contracts": 1,
+        "quantity": 10000,
+        "turnover": "130000.00"
+      },
+      {
+        "security_id": 9175,
+        "contracts": 34,
+        "quantity": 3209,
+        "turnover": "821961.00"
+      },
+      {
+        "security_id": 9176,
+        "contracts": 76,
+        "quantity": 21310,
+        "turnover": "6533048.70"
+      },
+      {
+        "security_id": 9177,
+        "contracts": 2,
+        "quantity": 40,
+        "turnover": "44400.00"
+      },
+      {
+        "security_id": 9178,
+        "contracts": 6,
+        "quantity": 10900,
+        "turnover": "104768.00"
+      },
+      {
+        "security_id": 9179,
+        "contracts": 82,
+        "quantity": 5782,
+        "turnover": "1210376.00"
+      },
+      {
+        "security_id": 9181,
+        "contracts": 130,
+        "quantity": 22912,
+        "turnover": "9776589.80"
+      },
+      {
+        "security_id": 9182,
+        "contracts": 3,
+        "quantity": 500,
+        "turnover": "5391.00"
+      },
+      {
+        "security_id": 9183,
+        "contracts": 53,
+        "quantity": 4295,
+        "turnover": "1224036.10"
+      },
+      {
+        "security_id": 9184,
+        "contracts": 170,
+        "quantity": 8430,
+        "turnover": "3562236.50"
+      },
+      {
+        "security_id": 9191,
+        "contracts": 6,
+        "quantity": 2200,
+        "turnover": "20157.00"
+      },
+      {
+        "security_id": 9192,
+        "contracts": 23,
+        "quantity": 4115,
+        "turnover": "2025767.00"
+      },
+      {
+        "security_id": 9193,
+        "contracts": 359,
+        "quantity": 124875,
+        "turnover": "42675145.60"
+      },
+      {
+        "security_id": 9194,
+        "contracts": 25,
+        "quantity": 1820,
+        "turnover": "608051.40"
+      },
+      {
+        "security_id": 9195,
+        "contracts": 1,
+        "quantity": 25,
+        "turnover": "32702.50"
+      },
+      {
+        "security_id": 9196,
+        "contracts": 82,
+        "quantity": 5525,
+        "turnover": "4939954.90"
+      },
+      {
+        "security_id": 9198,
+        "contracts": 4,
+        "quantity": 900,
+        "turnover": "8194.00"
+      },
+      {
+        "security_id": 9199,
+        "contracts": 175,
+        "quantity": 10549,
+        "turnover": "4665728.60"
+      },
+      {
+        "security_id": 9201,
+        "contracts": 144,
+        "quantity": 10306,
+        "turnover": "4251324.10"
+      },
+      {
+        "security_id": 9203,
+        "contracts": 108,
+        "quantity": 24297,
+        "turnover": "5994903.40"
+      },
+      {
+        "security_id": 9208,
+        "contracts": 63,
+        "quantity": 7031,
+        "turnover": "2319844.90"
+      },
+      {
+        "security_id": 9209,
+        "contracts": 174,
+        "quantity": 19477,
+        "turnover": "8322823.70"
+      },
+      {
+        "security_id": 9212,
+        "contracts": 52,
+        "quantity": 3590,
+        "turnover": "3058675.70"
+      },
+      {
+        "security_id": 9213,
+        "contracts": 263,
+        "quantity": 64164,
+        "turnover": "26722364.40"
+      },
+      {
+        "security_id": 9214,
+        "contracts": 153,
+        "quantity": 29802,
+        "turnover": "16025274.90"
+      },
+      {
+        "security_id": 9215,
+        "contracts": 135,
+        "quantity": 42287,
+        "turnover": "22874465.60"
+      },
+      {
+        "security_id": 9216,
+        "contracts": 207,
+        "quantity": 38060,
+        "turnover": "16248335.20"
+      },
+      {
+        "security_id": 9217,
+        "contracts": 67,
+        "quantity": 11646,
+        "turnover": "4656211.00"
+      },
+      {
+        "security_id": 9218,
+        "contracts": 47,
+        "quantity": 4398,
+        "turnover": "1124088.40"
+      },
+      {
+        "security_id": 9221,
+        "contracts": 15,
+        "quantity": 33500,
+        "turnover": "382321.00"
+      },
+      {
+        "security_id": 9225,
+        "contracts": 174,
+        "quantity": 35768,
+        "turnover": "11257926.50"
+      },
+      {
+        "security_id": 9230,
+        "contracts": 64,
+        "quantity": 4106,
+        "turnover": "2542291.50"
+      },
+      {
+        "security_id": 9231,
+        "contracts": 3,
+        "quantity": 115,
+        "turnover": "147825.00"
+      },
+      {
+        "security_id": 9232,
+        "contracts": 172,
+        "quantity": 65216,
+        "turnover": "26114653.60"
+      },
+      {
+        "security_id": 9233,
+        "contracts": 48,
+        "quantity": 2637,
+        "turnover": "1124964.10"
+      },
+      {
+        "security_id": 9234,
+        "contracts": 379,
+        "quantity": 36494,
+        "turnover": "17068828.40"
+      },
+      {
+        "security_id": 9236,
+        "contracts": 10,
+        "quantity": 5500,
+        "turnover": "49103.00"
+      },
+      {
+        "security_id": 9238,
+        "contracts": 3,
+        "quantity": 100,
+        "turnover": "116500.00"
+      },
+      {
+        "security_id": 9241,
+        "contracts": 5,
+        "quantity": 700,
+        "turnover": "6195.00"
+      },
+      {
+        "security_id": 9242,
+        "contracts": 79,
+        "quantity": 6789,
+        "turnover": "5452847.30"
+      },
+      {
+        "security_id": 9244,
+        "contracts": 11,
+        "quantity": 104970,
+        "turnover": "922959.06"
+      },
+      {
+        "security_id": 9245,
+        "contracts": 7,
+        "quantity": 12900,
+        "turnover": "119689.00"
+      },
+      {
+        "security_id": 9246,
+        "contracts": 34,
+        "quantity": 735,
+        "turnover": "596691.50"
+      },
+      {
+        "security_id": 9248,
+        "contracts": 10,
+        "quantity": 1500,
+        "turnover": "13695.00"
+      },
+      {
+        "security_id": 9249,
+        "contracts": 3,
+        "quantity": 60,
+        "turnover": "70535.00"
+      },
+      {
+        "security_id": 9250,
+        "contracts": 90,
+        "quantity": 2340,
+        "turnover": "1572884.40"
+      },
+      {
+        "security_id": 9252,
+        "contracts": 195,
+        "quantity": 11994,
+        "turnover": "11724164.90"
+      },
+      {
+        "security_id": 9254,
+        "contracts": 8,
+        "quantity": 11100,
+        "turnover": "101543.00"
+      },
+      {
+        "security_id": 9255,
+        "contracts": 2,
+        "quantity": 50,
+        "turnover": "59500.00"
+      },
+      {
+        "security_id": 9256,
+        "contracts": 67,
+        "quantity": 2600,
+        "turnover": "1692672.00"
+      },
+      {
+        "security_id": 9257,
+        "contracts": 10,
+        "quantity": 25300,
+        "turnover": "246131.00"
+      },
+      {
+        "security_id": 9258,
+        "contracts": 45,
+        "quantity": 4129,
+        "turnover": "2807443.00"
+      },
+      {
+        "security_id": 9259,
+        "contracts": 8,
+        "quantity": 2000,
+        "turnover": "19148.60"
+      },
+      {
+        "security_id": 9262,
+        "contracts": 180,
+        "quantity": 9331,
+        "turnover": "4882115.50"
+      },
+      {
+        "security_id": 9263,
+        "contracts": 93,
+        "quantity": 5384,
+        "turnover": "2637362.70"
+      },
+      {
+        "security_id": 9264,
+        "contracts": 6,
+        "quantity": 226,
+        "turnover": "252057.50"
+      },
+      {
+        "security_id": 9266,
+        "contracts": 1,
+        "quantity": 50,
+        "turnover": "56500.00"
+      },
+      {
+        "security_id": 9267,
+        "contracts": 145,
+        "quantity": 14573,
+        "turnover": "7946495.50"
+      },
+      {
+        "security_id": 9269,
+        "contracts": 3,
+        "quantity": 600,
+        "turnover": "5576.00"
+      },
+      {
+        "security_id": 9270,
+        "contracts": 53,
+        "quantity": 6007,
+        "turnover": "3609601.20"
+      },
+      {
+        "security_id": 9287,
+        "contracts": 63,
+        "quantity": 3832,
+        "turnover": "1801509.10"
+      },
+      {
+        "security_id": 9290,
+        "contracts": 7,
+        "quantity": 2500,
+        "turnover": "21349.00"
+      },
+      {
+        "security_id": 9293,
+        "contracts": 109,
+        "quantity": 5692,
+        "turnover": "2655767.20"
+      },
+      {
+        "security_id": 9294,
+        "contracts": 40,
+        "quantity": 3253,
+        "turnover": "4733647.00"
+      },
+      {
+        "security_id": 9295,
+        "contracts": 21,
+        "quantity": 356,
+        "turnover": "473817.00"
+      },
+      {
+        "security_id": 9296,
+        "contracts": 304,
+        "quantity": 41758,
+        "turnover": "20171080.60"
+      },
+      {
+        "security_id": 9297,
+        "contracts": 228,
+        "quantity": 14540,
+        "turnover": "7201977.90"
+      },
+      {
+        "security_id": 9299,
+        "contracts": 5,
+        "quantity": 561,
+        "turnover": "648150.00"
+      },
+      {
+        "security_id": 9300,
+        "contracts": 26,
+        "quantity": 983,
+        "turnover": "779612.00"
+      },
+      {
+        "security_id": 9301,
+        "contracts": 99,
+        "quantity": 5984,
+        "turnover": "5149128.00"
+      },
+      {
+        "security_id": 9302,
+        "contracts": 9,
+        "quantity": 2700,
+        "turnover": "25277.00"
+      },
+      {
+        "security_id": 9303,
+        "contracts": 661,
+        "quantity": 45670,
+        "turnover": "50697196.90"
+      },
+      {
+        "security_id": 9304,
+        "contracts": 10,
+        "quantity": 7700,
+        "turnover": "69256.00"
+      },
+      {
+        "security_id": 9305,
+        "contracts": 151,
+        "quantity": 10715,
+        "turnover": "8224167.20"
+      },
+      {
+        "security_id": 9306,
+        "contracts": 705,
+        "quantity": 69523,
+        "turnover": "195237814.50"
+      },
+      {
+        "security_id": 9308,
+        "contracts": 260,
+        "quantity": 15721,
+        "turnover": "7346137.40"
+      },
+      {
+        "security_id": 9311,
+        "contracts": 494,
+        "quantity": 47455,
+        "turnover": "29672555.10"
+      },
+      {
+        "security_id": 9312,
+        "contracts": 14,
+        "quantity": 3900,
+        "turnover": "35201.00"
+      },
+      {
+        "security_id": 9322,
+        "contracts": 62,
+        "quantity": 2515,
+        "turnover": "1246081.40"
+      },
+      {
+        "security_id": 9323,
+        "contracts": 97,
+        "quantity": 4283,
+        "turnover": "2587800.20"
+      },
+      {
+        "security_id": 9324,
+        "contracts": 97,
+        "quantity": 7057,
+        "turnover": "4152451.70"
+      },
+      {
+        "security_id": 9325,
+        "contracts": 33,
+        "quantity": 609,
+        "turnover": "427138.00"
+      },
+      {
+        "security_id": 9327,
+        "contracts": 21,
+        "quantity": 607,
+        "turnover": "706584.30"
+      },
+      {
+        "security_id": 9329,
+        "contracts": 582,
+        "quantity": 62407,
+        "turnover": "31858358.30"
+      },
+      {
+        "security_id": 9330,
+        "contracts": 235,
+        "quantity": 7618,
+        "turnover": "4005018.60"
+      },
+      {
+        "security_id": 9334,
+        "contracts": 76,
+        "quantity": 3384,
+        "turnover": "1885427.40"
+      },
+      {
+        "security_id": 9336,
+        "contracts": 422,
+        "quantity": 24072,
+        "turnover": "13224696.20"
+      },
+      {
+        "security_id": 9337,
+        "contracts": 53,
+        "quantity": 934,
+        "turnover": "530550.80"
+      },
+      {
+        "security_id": 9342,
+        "contracts": 246,
+        "quantity": 19633,
+        "turnover": "8371844.10"
+      },
+      {
+        "security_id": 9343,
+        "contracts": 295,
+        "quantity": 27481,
+        "turnover": "11330488.70"
+      },
+      {
+        "security_id": 9344,
+        "contracts": 99,
+        "quantity": 5820,
+        "turnover": "3939467.00"
+      },
+      {
+        "security_id": 9345,
+        "contracts": 528,
+        "quantity": 22992,
+        "turnover": "10785683.60"
+      },
+      {
+        "security_id": 9346,
+        "contracts": 340,
+        "quantity": 16658,
+        "turnover": "6897084.50"
+      },
+      {
+        "security_id": 9347,
+        "contracts": 202,
+        "quantity": 12544,
+        "turnover": "12273150.40"
+      },
+      {
+        "security_id": 9348,
+        "contracts": 33,
+        "quantity": 15100,
+        "turnover": "147312.00"
+      },
+      {
+        "security_id": 9349,
+        "contracts": 26,
+        "quantity": 12850,
+        "turnover": "119269.00"
+      },
+      {
+        "security_id": 9350,
+        "contracts": 11,
+        "quantity": 2100,
+        "turnover": "19338.00"
+      },
+      {
+        "security_id": 9351,
+        "contracts": 23,
+        "quantity": 11700,
+        "turnover": "108404.00"
+      },
+      {
+        "security_id": 9352,
+        "contracts": 207,
+        "quantity": 4922,
+        "turnover": "2799930.90"
+      },
+      {
+        "security_id": 9353,
+        "contracts": 119,
+        "quantity": 5342,
+        "turnover": "4529525.80"
+      },
+      {
+        "security_id": 9354,
+        "contracts": 13,
+        "quantity": 412,
+        "turnover": "468348.70"
+      },
+      {
+        "security_id": 9355,
+        "contracts": 20,
+        "quantity": 2600,
+        "turnover": "3028569.50"
+      },
+      {
+        "security_id": 9356,
+        "contracts": 639,
+        "quantity": 47041,
+        "turnover": "33956953.60"
+      },
+      {
+        "security_id": 9357,
+        "contracts": 73,
+        "quantity": 12300,
+        "turnover": "109806.00"
+      },
+      {
+        "security_id": 9358,
+        "contracts": 103,
+        "quantity": 14300,
+        "turnover": "128111.00"
+      },
+      {
+        "security_id": 9359,
+        "contracts": 1843,
+        "quantity": 184234,
+        "turnover": "203735356.90"
+      }
+    ],
+    "quarantined_contracts": 48001,
+    "contract_coverage": 0,
+    "signal_eligible": false,
+    "signals": []
+  }
+]

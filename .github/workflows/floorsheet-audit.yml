@@ -1,0 +1,67 @@
+name: V12 floorsheet audit
+on:
+  push:
+    branches: [v12-pro-development]
+    paths:
+      - 'research/audit_floorsheet.py'
+      - 'research/report_broker_flow.py'
+      - 'research/multi_factor.py'
+      - 'research/full_market.py'
+      - 'research/build_scanner_dashboard.py'
+      - 'scanner.html'
+      - 'research/test_full_market.py'
+      - 'research/broker_intelligence.py'
+      - 'research/test_broker_intelligence.py'
+      - '.github/workflows/floorsheet-audit.yml'
+  workflow_dispatch:
+concurrency:
+  group: v12-floorsheet-publication
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/v12-pro-development'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s research -p 'test_broker_intelligence.py'
+      - run: python research/audit_floorsheet.py
+      - run: python research/report_broker_flow.py
+      - run: python research/multi_factor.py
+      - run: python -m unittest discover -s research -p 'test_full_market.py'
+      - run: python research/full_market.py
+      - run: python research/build_scanner_dashboard.py
+      - name: Publish historical bundle to development only
+        run: |
+          git fetch origin v12-pro-development
+          if [ "$(git rev-parse HEAD)" != "$(git rev-parse FETCH_HEAD)" ]; then
+            echo "::notice::Branch advanced; skipping stale publication and retaining artifacts"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/scanner-dashboard.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh historical scanner bundle"
+            if ! git push origin HEAD:refs/heads/v12-pro-development; then
+              git fetch origin v12-pro-development
+              if [ "$(git rev-parse HEAD^)" = "$(git rev-parse FETCH_HEAD)" ]; then exit 1; fi
+              echo "::notice::Branch advanced during publication; retaining artifacts without overwrite"
+            fi
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: floorsheet-audit
+          path: |
+            floorsheet-audit.json
+            broker-flow-report.json
+            multi-factor-report.json
+            full-market-report.json
+            research/scanner-dashboard.json

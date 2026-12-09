@@ -1,0 +1,61 @@
+name: V12 independent recovery probe
+on:
+  push:
+    branches: [v12-pro-development]
+    paths: ['.github/workflows/v12-recovery-probe.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pyarrow==22.0.0
+      - name: Reconcile actual contracts without publishing
+        run: |
+          python - <<'PY'
+          import sys,json,csv,io
+          from pathlib import Path
+          from decimal import Decimal
+          from urllib.request import urlopen
+          sys.path.insert(0,'research')
+          from recover_floorsheet import normalize,secondary,validated_superset
+          day='2026-12-02'
+          def read(url):
+              with urlopen(url,timeout=60) as r:
+                  b=r.read(60000001)
+              if len(b)>60000000: raise ValueError('Response too large')
+              return b
+          report={'date':day,'officially_verified':False,'status':'blocked'}
+          try:
+              primary=normalize(read('https://raw.githubusercontent.com/SamirWagle/Nepse-All-Scraper/main/data/floorsheet/floorsheet_'+day+'.csv'),day)
+              report['primary_count']=len(primary)
+              rows=list(csv.DictReader(io.StringIO(read('https://raw.githubusercontent.com/binayabaral/nepal-market-data/main/data/nepse/NEPSE_INDEX.csv').decode('utf-8-sig'))))
+              expected=[r['traded_amount'] for r in rows if r['published_date']==day]
+              if len(expected)!=1: raise ValueError('Benchmark missing or duplicate')
+              report['primary_turnover']=str(sum(Decimal(v[7]) for v in primary.values()))
+              report['benchmark_turnover']=expected[0]
+              report['turnover_gap']=str(Decimal(expected[0])-Decimal(report['primary_turnover']))
+              alt=normalize(secondary(read,day),day)
+              report['secondary_count']=len(alt)
+              report['additional_contracts']=len(alt.keys()-primary.keys())
+              report['missing_primary_contracts']=len(primary.keys()-alt.keys())
+              report['conflicting_contracts']=sum(primary[k]!=alt[k] for k in primary.keys()&alt.keys())
+              report['additional_turnover']=str(sum(Decimal(alt[k][7]) for k in alt.keys()-primary.keys()))
+              validated_superset(primary,alt,day,expected[0])
+              report['status']='third_party_reconciled'
+          except Exception as e: report['reason']=str(e)
+          print(json.dumps(report,indent=2))
+          Path('recovery-probe.json').write_text(json.dumps(report,indent=2))
+          if report['status']=='blocked': raise SystemExit(1)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: recovery-probe
+          path: recovery-probe.json

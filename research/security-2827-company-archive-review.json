@@ -1,0 +1,119 @@
+{
+  "scope": "research-only",
+  "officially_verified": false,
+  "promotion_eligible": false,
+  "target": 2827,
+  "findings": [
+    {
+      "repo": "SamirWagle/nepse-data",
+      "ref": "main",
+      "readme_license_claim": "MIT",
+      "license_file_verified": false,
+      "code_search_2827_hits": 0,
+      "src/constants/companyIdMap.py": {
+        "sha": "25eb4d7df461ec92a1443b4b444d8b5c1e3130ef",
+        "excerpt": "companyIdMap = {\n    # commercial banks\n    \"NMB\": 1,\n    \"SBL\": 2,\n    \"NCCB\": 3,\n    \"KBL\": 5,\n    \"LBL\": 6,\n    \"MBL\": 7,\n    \"EBL\": 10,\n    \"NBB\": 11,\n    \"SBI\": 12,\n    \"HBL\": 13,\n    \"SCB\": 14,\n    \"NIB\": 15,\n    \"NABIL\": 16,\n    \"CZBIL\": 18,\n    \"PCBL\": 22,\n    \"SRBL\": 23,\n    \"ADBL\": 24,\n    \"SANIMA\": 166,\n    \"MEGA\": 301,\n    \"CBL\": 325,\n    \"CCBL\": 335,\n    \"NBL\": 341,\n    \"GBIME\": 404,\n    \"NICA\": 446,\n    \"PRVU\": 509,\n    \"BOKL\": 634,\n    # development banks\n    \"CORBL\": 309,\n    \"ED",
+        "target_lines": []
+      },
+      "src/constants/url.py": {
+        "sha": "3029bf94940caa7531366c61031de05708b41e8d",
+        "excerpt": "historyUrl = \"https://www.sharesansar.com/company-price-history\"\ndailyPriceUrl = \"https://www.sharesansar.com/today-share-price\"\n",
+        "target_lines": []
+      },
+      "data/company-wise/NMB.csv": {
+        "sha": "b865ca0937cc182e48530b355a8e81ea6a88c600",
+        "excerpt": "published_date,open,high,low,close,per_change,traded_quantity,traded_amount,status\n2011-03-29,228.0,233.0,225.0,232.0,nan,1017.0,232392.0,0\n2011-03-30,232.0,235.0,228.0,235.0,1.29,250.0,57260.0,0\n2011-03-31,235.0,231.0,231.0,231.0,-1.70,1000.0,231000.0,0\n2011-04-04,231.0,227.0,225.0,226.0,-2.16,190.0,42871.0,0\n2011-04-06,226.0,225.0,225.0,225.0,-0.",
+        "target_lines": []
+      }
+    },
+    {
+      "repo": "axiomatic-42994/nepse-dataset",
+      "ref": "main",
+      "readme_license_claim": "MIT",
+      "license_file_verified": false,
+      "code_search_2827_hits": 0,
+      "src/constants/companyIdMap.py": {
+        "sha": "25eb4d7df461ec92a1443b4b444d8b5c1e3130ef",
+        "excerpt": "companyIdMap = {\n    # commercial banks\n    \"NMB\": 1,\n    \"SBL\": 2,\n    \"NCCB\": 3,\n    \"KBL\": 5,\n    \"LBL\": 6,\n    \"MBL\": 7,\n    \"EBL\": 10,\n    \"NBB\": 11,\n    \"SBI\": 12,\n    \"HBL\": 13,\n    \"SCB\": 14,\n    \"NIB\": 15,\n    \"NABIL\": 16,\n    \"CZBIL\": 18,\n    \"PCBL\": 22,\n    \"SRBL\": 23,\n    \"ADBL\": 24,\n    \"SANIMA\": 166,\n    \"MEGA\": 301,\n    \"CBL\": 325,\n    \"CCBL\": 335,\n    \"NBL\": 341,\n    \"GBIME\": 404,\n    \"NICA\": 446,\n    \"PRVU\": 509,\n    \"BOKL\": 634,\n    # development banks\n    \"CORBL\": 309,\n    \"ED",
+        "target_lines": []
+      },
+      "src/constants/url.py": {
+        "sha": "3029bf94940caa7531366c61031de05708b41e8d",
+        "excerpt": "historyUrl = \"https://www.sharesansar.com/company-price-history\"\ndailyPriceUrl = \"https://www.sharesansar.com/today-share-price\"\n",
+        "target_lines": []
+      },
+      "data/company-wise/NMB.csv": {
+        "sha": "be55eaa994ce393be4eea26284523731be6fbd40",
+        "excerpt": "published_date,open,high,low,close,per_change,traded_quantity,traded_amount,status\n2011-03-29,228.0,233.0,225.0,232.0,nan,1017.0,232392.0,0\n2011-03-30,232.0,235.0,228.0,235.0,1.29,250.0,57260.0,0\n2011-03-31,235.0,231.0,231.0,231.0,-1.70,1000.0,231000.0,0\n2011-04-04,231.0,227.0,225.0,226.0,-2.16,190.0,42871.0,0\n2011-04-06,226.0,225.0,225.0,225.0,-0.",
+        "target_lines": []
+      }
+    },
+    {
+      "repo": "theleanbow/nepse-data",
+      "ref": "main",
+      "readme_license_claim": "MIT",
+      "license_file_verified": false,
+      "code_search_2827_hits": 0,
+      "src/constants/companyIdMap.py": {
+        "sha": "25eb4d7df461ec92a1443b4b444d8b5c1e3130ef",
+        "excerpt": "companyIdMap = {\n    # commercial banks\n    \"NMB\": 1,\n    \"SBL\": 2,\n    \"NCCB\": 3,\n    \"KBL\": 5,\n    \"LBL\": 6,\n    \"MBL\": 7,\n    \"EBL\": 10,\n    \"NBB\": 11,\n    \"SBI\": 12,\n    \"HBL\": 13,\n    \"SCB\": 14,\n    \"NIB\": 15,\n    \"NABIL\": 16,\n    \"CZBIL\": 18,\n    \"PCBL\": 22,\n    \"SRBL\": 23,\n    \"ADBL\": 24,\n    \"SANIMA\": 166,\n    \"MEGA\": 301,\n    \"CBL\": 325,\n    \"CCBL\": 335,\n    \"NBL\": 341,\n    \"GBIME\": 404,\n    \"NICA\": 446,\n    \"PRVU\": 509,\n    \"BOKL\": 634,\n    # development banks\n    \"CORBL\": 309,\n    \"ED",
+        "target_lines": []
+      },
+      "src/constants/url.py": {
+        "sha": "3029bf94940caa7531366c61031de05708b41e8d",
+        "excerpt": "historyUrl = \"https://www.sharesansar.com/company-price-history\"\ndailyPriceUrl = \"https://www.sharesansar.com/today-share-price\"\n",
+        "target_lines": []
+      },
+      "data/company-wise/NMB.csv": {
+        "sha": "40f39529269f66dd2ec5f4a37c2f46795959ac94",
+        "excerpt": "published_date,open,high,low,close,per_change,traded_quantity,traded_amount,status\n2011-03-29,228.0,233.0,225.0,232.0,nan,1017.0,232392.0,0\n2011-03-30,232.0,235.0,228.0,235.0,1.29,250.0,57260.0,0\n2011-03-31,235.0,231.0,231.0,231.0,-1.70,1000.0,231000.0,0\n2011-04-04,231.0,227.0,225.0,226.0,-2.16,190.0,42871.0,0\n2011-04-06,226.0,225.0,225.0,225.0,-0.",
+        "target_lines": []
+      }
+    },
+    {
+      "repo": "scvishnu7/nepse-data",
+      "ref": "main",
+      "readme_license_claim": "MIT",
+      "license_file_verified": false,
+      "code_search_2827_hits": 0,
+      "src/constants/companyIdMap.py": {
+        "sha": "25eb4d7df461ec92a1443b4b444d8b5c1e3130ef",
+        "excerpt": "companyIdMap = {\n    # commercial banks\n    \"NMB\": 1,\n    \"SBL\": 2,\n    \"NCCB\": 3,\n    \"KBL\": 5,\n    \"LBL\": 6,\n    \"MBL\": 7,\n    \"EBL\": 10,\n    \"NBB\": 11,\n    \"SBI\": 12,\n    \"HBL\": 13,\n    \"SCB\": 14,\n    \"NIB\": 15,\n    \"NABIL\": 16,\n    \"CZBIL\": 18,\n    \"PCBL\": 22,\n    \"SRBL\": 23,\n    \"ADBL\": 24,\n    \"SANIMA\": 166,\n    \"MEGA\": 301,\n    \"CBL\": 325,\n    \"CCBL\": 335,\n    \"NBL\": 341,\n    \"GBIME\": 404,\n    \"NICA\": 446,\n    \"PRVU\": 509,\n    \"BOKL\": 634,\n    # development banks\n    \"CORBL\": 309,\n    \"ED",
+        "target_lines": []
+      },
+      "src/constants/url.py": {
+        "sha": "3029bf94940caa7531366c61031de05708b41e8d",
+        "excerpt": "historyUrl = \"https://www.sharesansar.com/company-price-history\"\ndailyPriceUrl = \"https://www.sharesansar.com/today-share-price\"\n",
+        "target_lines": []
+      },
+      "data/company-wise/NMB.csv": {
+        "sha": "02f22265eebfc2e3dd8f474cd894e39456fd2cfe",
+        "excerpt": "published_date,open,high,low,close,per_change,traded_quantity,traded_amount,status\n2011-03-29,228.0,233.0,225.0,232.0,nan,1017.0,232392.0,0\n2011-03-30,232.0,235.0,228.0,235.0,1.29,250.0,57260.0,0\n2011-03-31,235.0,231.0,231.0,231.0,-1.70,1000.0,231000.0,0\n2011-04-04,231.0,227.0,225.0,226.0,-2.16,190.0,42871.0,0\n2011-04-06,226.0,225.0,225.0,225.0,-0.",
+        "target_lines": []
+      }
+    },
+    {
+      "repo": "dsubedi/nepse-data",
+      "ref": "main",
+      "readme_license_claim": "MIT",
+      "license_file_verified": false,
+      "code_search_2827_hits": 0,
+      "src/constants/companyIdMap.py": {
+        "sha": "e88f68ea7ff24f267dc0b553107dc4f9847f2786",
+        "excerpt": "# AUTO-GENERATED by discoverCompanies.py - do not edit by hand.\n# Maps NEPSE symbol -> sharesansar internal company id.\ncompanyIdMap = {\n    \"ACLBSL\": 1039,\n    \"ADBL\": 24,\n    \"AHL\": 1010,\n    \"AHPC\": 121,\n    \"AKJCL\": 590,\n    \"AKPL\": 514,\n    \"ALBSL\": 670,\n    \"ALICL\": 143,\n    \"ANLB\": 997,\n    \"APHL\": 1548,\n    \"API\": 527,\n    \"AVYAN\": 1033,\n    \"BANDIPUR\": 1387,\n    \"BARUN\": 493,\n    \"BBC\": 123,\n    \"BEDC\": 851,\n    \"BFC\": 40,\n    \"BGWT\": 1138,\n    \"BHCL\": 1397,\n    \"BHDC\": 766,\n    \"BHL\": ",
+        "target_lines": []
+      },
+      "src/constants/url.py": {
+        "sha": "3029bf94940caa7531366c61031de05708b41e8d",
+        "excerpt": "historyUrl = \"https://www.sharesansar.com/company-price-history\"\ndailyPriceUrl = \"https://www.sharesansar.com/today-share-price\"\n",
+        "target_lines": []
+      },
+      "data/company-wise/NMB.csv": {
+        "sha": "bf16efd31869e611bf3d1db37ff17e9b616a1ec5",
+        "excerpt": "published_date,open,high,low,close,per_change,traded_quantity,traded_amount,status\n2011-03-29,228.0,233.0,225.0,232.0,nan,1017.0,232392.0,0\n2011-03-30,232.0,235.0,228.0,235.0,1.29,250.0,57260.0,0\n2011-03-31,235.0,231.0,231.0,231.0,-1.70,1000.0,231000.0,0\n2011-04-04,231.0,227.0,225.0,226.0,-2.16,190.0,42871.0,0\n2011-04-06,226.0,225.0,225.0,225.0,-0.",
+        "target_lines": []
+      }
+    }
+  ],
+  "limitations": "README license claim is not underlying market data authorization. Code search is not exhaustive. Company IDs may use different namespaces."
+}

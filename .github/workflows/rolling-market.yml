@@ -1,17 +1,6 @@
 name: V12 rolling market research
 on:
-  push:
-    branches: [v12-pro-development]
-    paths:
-      - research/rolling_market.py
-      - research/recover_floorsheet.py
-      - research/parquet_probe.py
-      - research/test_recover_floorsheet.py
-      - research/test_rolling_market.py
-      - .github/workflows/rolling-market.yml
   workflow_dispatch:
-  schedule:
-    - cron: '30 10,12,14 * * *'
 permissions:
   contents: write
 concurrency:
@@ -19,13 +8,13 @@ concurrency:
   cancel-in-progress: false
 jobs:
   refresh:
-    if: github.ref == 'refs/heads/v12-pro-development' || (github.event_name == 'schedule' && github.ref == 'refs/heads/main')
+    if: github.ref == 'refs/heads/v12-pro-development'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: v12-pro-development
+          ref: ${{ github.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -39,15 +28,51 @@ jobs:
       - run: python research/rolling_market.py
       - run: python research/full_market.py
       - run: python research/build_scanner_dashboard.py
+      - name: Stage the newly generated dashboard for diagnostics
+        run: |
+          mkdir -p rolling-artifacts
+          cp research/scanner-dashboard.json rolling-artifacts/
       - name: Publish only validated development research
         run: |
+          git fetch origin v12-pro-development
+          if [ "$(git rev-parse HEAD)" != "$(git rev-parse FETCH_HEAD)" ]; then
+            echo "::notice::Branch advanced; keeping the research bundle as an artifact"
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add research/scanner-dashboard.json
           if ! git diff --cached --quiet; then
             git commit -m "Refresh rolling research bundle"
-            git push origin HEAD:refs/heads/v12-pro-development
+            if ! git push origin HEAD:refs/heads/v12-pro-development; then
+              git fetch origin v12-pro-development
+              if git merge-base --is-ancestor HEAD FETCH_HEAD; then exit 0; fi
+              if [ "$(git rev-parse HEAD^)" = "$(git rev-parse FETCH_HEAD)" ] || ! git merge-base --is-ancestor HEAD^ FETCH_HEAD; then exit 1; fi
+              echo "::notice::Branch advanced during publication; keeping the research bundle as an artifact"
+            fi
           fi
+      - name: Explain blocked rolling publication
+        if: failure()
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from html import escape
+          from pathlib import Path
+
+          print("## Rolling publication failed")
+          path = Path("rolling-status.json")
+          if not path.is_file():
+              print("See the failed step logs for the reason.")
+          else:
+              status = json.loads(path.read_text())
+              if status.get("status") == "blocked":
+                  failures = status.get("session_failures") or {}
+                  details = "\n".join(f"{day}: {reason}" for day, reason in failures.items())
+                  print("<pre>" + escape(details or status.get("reason", "No reason recorded.")) + "</pre>")
+                  print("The workflow kept the previous dashboard and published no new signals.")
+              else:
+                  print("See the failed step logs and the rolling-market-report artifact.")
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -59,3 +84,4 @@ jobs:
             floorsheet-audit.json
             broker-flow-report.json
             full-market-report.json
+            rolling-artifacts/scanner-dashboard.json

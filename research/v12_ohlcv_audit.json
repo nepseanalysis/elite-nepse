@@ -1,0 +1,275 @@
+{
+  "source": "Third-party archive",
+  "audit": [
+    {
+      "symbol": "NABIL",
+      "total": 3573,
+      "duplicate": 1,
+      "invalid": 568,
+      "examples": [
+        {
+          "date": "2020-06-29",
+          "open": "627.0",
+          "high": "659.0",
+          "low": "594.0",
+          "ltp": "660.0",
+          "percent_change": "-0.91",
+          "qty": "40720",
+          "turnover": "25230100.0"
+        },
+        {
+          "date": "2018-11-06",
+          "open": "938.0",
+          "high": "900.0",
+          "low": "900.0",
+          "ltp": "946.0",
+          "percent_change": "0.85",
+          "qty": "230",
+          "turnover": "213380.0"
+        }
+      ]
+    },
+    {
+      "symbol": "AHPC",
+      "total": 3791,
+      "duplicate": 4,
+      "invalid": 589,
+      "examples": [
+        {
+          "date": "2020-08-05",
+          "open": "94.0",
+          "high": "99.0",
+          "low": "100.0",
+          "ltp": "96.0",
+          "percent_change": "3.23",
+          "qty": "61784",
+          "turnover": "5969085.0"
+        },
+        {
+          "date": "2020-02-03",
+          "open": "96.0",
+          "high": "99.0",
+          "low": "100.0",
+          "ltp": "97.0",
+          "percent_change": "0.0",
+          "qty": "43995",
+          "turnover": "4337094.0"
+        }
+      ]
+    },
+    {
+      "symbol": "API",
+      "total": 2527,
+      "duplicate": 0,
+      "invalid": 122,
+      "examples": [
+        {
+          "date": "2018-11-06",
+          "open": "176.0",
+          "high": "179.0",
+          "low": "176.0",
+          "ltp": "181.0",
+          "percent_change": "2.84",
+          "qty": "699",
+          "turnover": "126806.0"
+        },
+        {
+          "date": "2018-02-04",
+          "open": "392.0",
+          "high": "390.0",
+          "low": "383.0",
+          "ltp": "383.0",
+          "percent_change": "0.0",
+          "qty": "364",
+          "turnover": "140260.0"
+        }
+      ]
+    },
+    {
+      "symbol": "SHIVM",
+      "total": 1747,
+      "duplicate": 0,
+      "invalid": 1,
+      "examples": [
+        {
+          "date": "2020-06-29",
+          "open": "450.0",
+          "high": "499.0",
+          "low": "414.0",
+          "ltp": "500.0",
+          "percent_change": "8.5",
+          "qty": "45132",
+          "turnover": "20358700.0"
+        }
+      ]
+    },
+    {
+      "symbol": "NICA",
+      "total": 3052,
+      "duplicate": 0,
+      "invalid": 265,
+      "examples": [
+        {
+          "date": "2020-06-29",
+          "open": "459.0",
+          "high": "459.0",
+          "low": "422.0",
+          "ltp": "469.0",
+          "percent_change": "-4.27",
+          "qty": "75742",
+          "turnover": "32927742.0"
+        },
+        {
+          "date": "2018-11-06",
+          "open": "419.0",
+          "high": "421.0",
+          "low": "413.0",
+          "ltp": "423.0",
+          "percent_change": "0.95",
+          "qty": "2343",
+          "turnover": "984410.0"
+        }
+      ]
+    },
+    {
+      "symbol": "HBL",
+      "total": 3293,
+      "duplicate": 2,
+      "invalid": 628,
+      "examples": [
+        {
+          "date": "2018-11-06",
+          "open": "535.0",
+          "high": "532.0",
+          "low": "532.0",
+          "ltp": "542.0",
+          "percent_change": "1.31",
+          "qty": "147",
+          "turnover": "79674.0"
+        },
+        {
+          "date": "2018-02-15",
+          "open": "653.0",
+          "high": "675.0",
+          "low": "660.0",
+          "ltp": "667.0",
+          "percent_change": "0.0",
+          "qty": "7399",
+          "turnover": "4908233.0"
+        }
+      ]
+    },
+    {
+      "symbol": "EBL",
+      "total": 3579,
+      "duplicate": 2,
+      "invalid": 522,
+      "examples": [
+        {
+          "date": "2018-02-06",
+          "open": "854.0",
+          "high": "853.0",
+          "low": "844.0",
+          "ltp": "845.0",
+          "percent_change": "0.0",
+          "qty": "10160",
+          "turnover": "8610119.0"
+        },
+        {
+          "date": "2018-01-17",
+          "open": "893.0",
+          "high": "890.0",
+          "low": "872.0",
+          "ltp": "883.0",
+          "percent_change": "0.0",
+          "qty": "7133",
+          "turnover": "6271133.0"
+        }
+      ]
+    },
+    {
+      "symbol": "SANIMA",
+      "total": 3365,
+      "duplicate": 1,
+      "invalid": 365,
+      "examples": [
+        {
+          "date": "2018-02-04",
+          "open": "353.0",
+          "high": "359.0",
+          "low": "354.0",
+          "ltp": "354.0",
+          "percent_change": "0.0",
+          "qty": "43212",
+          "turnover": "15405205.0"
+        },
+        {
+          "date": "2018-02-01",
+          "open": "346.0",
+          "high": "353.0",
+          "low": "347.0",
+          "ltp": "353.0",
+          "percent_change": "0.0",
+          "qty": "43451",
+          "turnover": "15192933.0"
+        }
+      ]
+    },
+    {
+      "symbol": "GBIME",
+      "total": 2810,
+      "duplicate": 1,
+      "invalid": 212,
+      "examples": [
+        {
+          "date": "2018-08-29",
+          "open": "290.0",
+          "high": "297.0",
+          "low": "292.0",
+          "ltp": "293.0",
+          "percent_change": "-0.68",
+          "qty": "11161",
+          "turnover": "3276218.0"
+        },
+        {
+          "date": "2018-02-08",
+          "open": "320.0",
+          "high": "325.0",
+          "low": "321.0",
+          "ltp": "324.0",
+          "percent_change": "0.0",
+          "qty": "7514",
+          "turnover": "2421676.0"
+        }
+      ]
+    },
+    {
+      "symbol": "NMB",
+      "total": 3201,
+      "duplicate": 1,
+      "invalid": 442,
+      "examples": [
+        {
+          "date": "2018-02-08",
+          "open": "463.0",
+          "high": "470.0",
+          "low": "465.0",
+          "ltp": "468.0",
+          "percent_change": "0.0",
+          "qty": "2790",
+          "turnover": "1302641.0"
+        },
+        {
+          "date": "2018-02-06",
+          "open": "474.0",
+          "high": "471.0",
+          "low": "466.0",
+          "ltp": "466.0",
+          "percent_change": "0.0",
+          "qty": "8936",
+          "turnover": "4191790.0"
+        }
+      ]
+    }
+  ]
+}

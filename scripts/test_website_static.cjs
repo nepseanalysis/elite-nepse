@@ -1,0 +1,10 @@
+const fs=require('node:fs');
+const assert=require('node:assert/strict');
+const html=fs.readFileSync('index.html','utf8');
+const scripts=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter(m=>!/\bsrc=/.test(m[1]));
+assert.ok(scripts.length>0);
+for(const m of scripts)new Function(m[2]);
+const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
+assert.equal(new Set(ids).size,ids.length,'Duplicate HTML IDs');
+for(const id of ['v12BrokerSummary','v12BrokerStatus','v12BrokerFile','v12BrokerSymbol','v12BrokerWindow','v12BrokerRows','v12ResearchPanel'])assert.ok(ids.includes(id),id);
+console.log('Static HTML checks passed:',scripts.length,'inline scripts');

@@ -1,0 +1,138 @@
+{
+  "scope": "research-only",
+  "officially_verified": false,
+  "workflow": 47066511304,
+  "sessions": [
+    {
+      "date": "2026-08-19",
+      "revision": "d482aaa6bcd2c593ce7147d2189fcf5e1e86fb26",
+      "bytes": 884763,
+      "sha256": "0fe465640643d8c8ca54df5da5c677c5c23f260fca4d8450a93daf5a155c9dc5",
+      "yonepse_sha256": "31a0c6f746e3d6f30b18d37d85e8c71adec8f95fc1e7852195005037c4cfea6b",
+      "counts": {
+        "579": 0,
+        "609": 0,
+        "2827": 0
+      },
+      "matches": {}
+    },
+    {
+      "date": "2026-08-20",
+      "revision": "d482aaa6bcd2c593ce7147d2189fcf5e1e86fb26",
+      "bytes": 989143,
+      "sha256": "55e77450bd2de0cee25fed1f919f111b5dea9fc9f6ce6d5680dfb3579c2c327d",
+      "yonepse_sha256": "de24759d692a8778ccf60a336b584c399d0192905d97e8569c80ee8e4377c030",
+      "counts": {
+        "579": 0,
+        "609": 0,
+        "2827": 0
+      },
+      "matches": {}
+    },
+    {
+      "date": "2026-08-21",
+      "revision": "d482aaa6bcd2c593ce7147d2189fcf5e1e86fb26",
+      "bytes": 1133573,
+      "sha256": "c2cb9e9c0b5bdaf3b5c9a210da08f10c5d1986ac85d61cb44d6e7ad8715159cb",
+      "yonepse_sha256": "07d8ab57dfb74bfe24657730cc437ea41e39fc2d910b005641ac06ab87d6301e",
+      "counts": {
+        "579": 0,
+        "609": 0,
+        "2827": 0
+      },
+      "matches": {}
+    },
+    {
+      "date": "2026-08-24",
+      "revision": "d482aaa6bcd2c593ce7147d2189fcf5e1e86fb26",
+      "bytes": 1059096,
+      "sha256": "e14c5432fb072e1c961effc6e6fe65cbfccd2df8135f78b2ba098071029b48d9",
+      "yonepse_sha256": "dcf4300b2d5aab64daba3476c7730c74b4721d8be93111759ce7b965e87e4d5d",
+      "counts": {
+        "579": 0,
+        "609": 0,
+        "2827": 0
+      },
+      "matches": {}
+    },
+    {
+      "date": "2026-08-25",
+      "revision": "d482aaa6bcd2c593ce7147d2189fcf5e1e86fb26",
+      "bytes": 945279,
+      "sha256": "d5991e320d76355259daf7bc1cc6c5b2281fca6bf2ea4635fbd2860c113a0b52",
+      "yonepse_sha256": "0be8d1375ccbb895f19e93d0c5cfd986e5b451a5224df1f8db39a71a1716bc93",
+      "counts": {
+        "579": 0,
+        "609": 0,
+        "2827": 0
+      },
+      "matches": {}
+    },
+    {
+      "date": "2026-11-19",
+      "revision": "d482aaa6bcd2c593ce7147d2189fcf5e1e86fb26",
+      "bytes": 861238,
+      "sha256": "cecce1d713aabdf198f8df50b71b5a42a54d58918ae6890852ed9711c0ee6fc1",
+      "yonepse_sha256": "9f0bd0d9196bbd1faf4d23e5d19303655b0bff5b12f57fc7706a56e7e995e2ef",
+      "counts": {
+        "579": 0,
+        "609": 0,
+        "2827": 0
+      },
+      "matches": {}
+    },
+    {
+      "date": "2026-11-20",
+      "revision": "d482aaa6bcd2c593ce7147d2189fcf5e1e86fb26",
+      "bytes": 840136,
+      "sha256": "7f52d0004418a7aa82a5930e84438968022a14e3acf94ac9e3e51c431ccbc480",
+      "yonepse_sha256": "75ebcf8d73fea3f3712ab8b91b484092ca30b6236817615bb4b89e23fa2ebb70",
+      "counts": {
+        "579": 0,
+        "609": 1,
+        "2827": 0
+      },
+      "matches": {
+        "609": {
+          "MDBPO": 1
+        }
+      }
+    },
+    {
+      "date": "2026-11-24",
+      "revision": "d482aaa6bcd2c593ce7147d2189fcf5e1e86fb26",
+      "bytes": 1079733,
+      "sha256": "f84c71f66cdd027571e35492a6b7cd7125866bda1317beee718358c418248f0e",
+      "yonepse_sha256": "2cc67970f146e88abe19df92f53556aff3d6533f2e81a13a91f17823f1ab6c03",
+      "counts": {
+        "579": 0,
+        "609": 0,
+        "2827": 0
+      },
+      "matches": {}
+    },
+    {
+      "date": "2026-11-30",
+      "revision": "d482aaa6bcd2c593ce7147d2189fcf5e1e86fb26",
+      "bytes": 902062,
+      "sha256": "ada38e6d49b90f62d778682b63d36c056a5530f2cc2c08051bc60f7454a3a583",
+      "yonepse_sha256": "2e13876c0e7d4e482b3b6ec5127ef2856254bab981a74301b3241d9d92240977",
+      "counts": {
+        "579": 1,
+        "609": 0,
+        "2827": 0
+      },
+      "matches": {
+        "579": {
+          "JBBLPO": 1
+        }
+      }
+    },
+    {
+      "date": "2026-12-01",
+      "status": "unavailable"
+    }
+  ],
+  "promotion_eligible": false,
+  "reason": "No second trading date for JBBLPO; independent origin not established; ID 2827 absent from checked datasets"
+}

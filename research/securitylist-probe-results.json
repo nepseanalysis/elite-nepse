@@ -1,0 +1,42 @@
+{
+  "scope": "research-only",
+  "officially_verified": false,
+  "promotion_eligible": false,
+  "workflow": 298,
+  "run_id": 47080562191,
+  "job_id": 144163079612,
+  "probe_commit": "8527033618ffa115ea76f9c75120ccc0f7a10731",
+  "python_tests_passed": 94,
+  "probes": [
+    {
+      "url": "https://nepseapi.surajrimal.dev/SecurityList",
+      "http_status": 522,
+      "raw_sha256": null,
+      "records_retrieved": 0
+    },
+    {
+      "url": "https://www.nepalstock.com.np/api/nots/security?nonDelisted=true",
+      "http_status": 401,
+      "raw_sha256": null,
+      "records_retrieved": 0
+    }
+  ],
+  "historical_matches": [
+    {
+      "date": "2026-11-20",
+      "sid": 609,
+      "symbol": "MDBPO",
+      "count": 1
+    },
+    {
+      "date": "2026-11-30",
+      "sid": 579,
+      "symbol": "JBBLPO",
+      "count": 1
+    }
+  ],
+  "unresolved": [
+    2827
+  ],
+  "limitations": "No reference response bytes or authorization established; historical matches are reproduced existing evidence, not new independent reference identities."
+}
