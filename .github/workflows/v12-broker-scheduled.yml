@@ -1,10 +1,5 @@
 name: V12 scheduled broker synchronization
 on:
-  schedule:
-    - cron: '30 10,12 * * 0-4'
-  push:
-    branches: [v12-pro-development]
-    paths: ['.github/workflows/v12-broker-scheduled.yml', 'scripts/v12_fetch_broker_summary.py', 'scripts/test_broker_aggregation.py']
   workflow_dispatch:
 permissions:
   contents: write
@@ -13,7 +8,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   summarize:
-    if: github.event_name == 'schedule' || github.ref == 'refs/heads/v12-pro-development'
+    if: github.ref == 'refs/heads/v12-pro-development'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:

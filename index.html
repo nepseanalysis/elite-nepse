@@ -179,12 +179,8 @@ main button{min-height:40px}
     <!-- SIGNALS TAB -->
     <section id="tab-signals" class="tab-content hidden">
       <div class="card p-4 mb-4">
-        <h3 class="font-semibold mb-2">Buy / Sell Signals (Rule-based)</h3>
-        <p class="text-sm text-slate-400 mb-4">Signals are generated from latest EOD data using simple rules: strong volume + price move, near day high/low, and change threshold. Not financial advice.</p>
-        <div class="flex gap-3 mb-4">
-          <button onclick="generateSignals()" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-sm">Generate Signals</button>
-        </div>
-        <div id="signalsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        <h3 class="font-semibold mb-2">Trading Signals</h3>
+        <p role="status">Trading signals are disabled in this release. Use Manual Floorsheet Upload to analyze your CSV files.</p>
       </div>
     </section>
 
@@ -496,51 +492,6 @@ main button{min-height:40px}
           </div>
         </div>
       `;
-    }
-
-    // ========== SIGNALS ==========
-    function generateSignals() {
-      const buys = [];
-      const sells = [];
-      sortedStocks.forEach(s => {
-        const range = s.high - s.low;
-        const pos = range > 0 ? (s.ltp - s.low) / range : 0.5;
-        const volScore = s.qty > 50000 ? 1 : s.qty > 10000 ? 0.5 : 0;
-
-        // Simple rules
-        if (s.change > 2 && pos > 0.7 && volScore > 0) buys.push({ ...s, reason: 'Strong up move + close near high + volume' });
-        else if (s.change > 1.5 && pos > 0.6) buys.push({ ...s, reason: 'Positive momentum + strong close' });
-        if (s.change < -2 && pos < 0.3 && volScore > 0) sells.push({ ...s, reason: 'Strong down move + close near low + volume' });
-        else if (s.change < -1.5 && pos < 0.4) sells.push({ ...s, reason: 'Negative momentum + weak close' });
-      });
-
-      const html = `
-        <div class="card p-4">
-          <h4 class="font-medium positive mb-3">Buy Candidates (${buys.length})</h4>
-          ${buys.slice(0, 12).map(s => `
-            <div class="flex justify-between items-start py-2 border-b border-slate-800/50">
-              <div>
-                <span class="font-medium cursor-pointer hover:text-emerald-400" onclick="quickDetail('${s.symbol}')">${s.symbol}</span>
-                <p class="text-xs text-slate-400">${s.reason}</p>
-              </div>
-              <span class="positive text-sm">+${s.change.toFixed(2)}%</span>
-            </div>
-          `).join('') || '<p class="text-slate-500">None</p>'}
-        </div>
-        <div class="card p-4">
-          <h4 class="font-medium negative mb-3">Sell / Caution (${sells.length})</h4>
-          ${sells.slice(0, 12).map(s => `
-            <div class="flex justify-between items-start py-2 border-b border-slate-800/50">
-              <div>
-                <span class="font-medium cursor-pointer hover:text-emerald-400" onclick="quickDetail('${s.symbol}')">${s.symbol}</span>
-                <p class="text-xs text-slate-400">${s.reason}</p>
-              </div>
-              <span class="negative text-sm">${s.change.toFixed(2)}%</span>
-            </div>
-          `).join('') || '<p class="text-slate-500">None</p>'}
-        </div>
-      `;
-      document.getElementById('signalsList').innerHTML = html;
     }
 
     // ========== BROKERS ==========

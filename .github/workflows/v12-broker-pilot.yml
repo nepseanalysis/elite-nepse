@@ -1,15 +1,6 @@
 name: V12 broker archive pilot
 on:
-  push:
-    branches: [v12-pro-development]
-    paths:
-      - 'scripts/v12_fetch_broker_summary.py'
-      - 'scripts/v12_broker_flow.py'
-      - '.github/workflows/v12-broker-pilot.yml'
   workflow_dispatch:
-  schedule:
-    # Nepal time: 15:45, 16:45, 17:45, 18:45, 19:45 Sunday–Thursday.
-    - cron: '0 10-14 * * 0-4'
 permissions:
   contents: write
 concurrency:
@@ -17,6 +8,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   summarize:
+    if: github.ref == 'refs/heads/v12-pro-development'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:

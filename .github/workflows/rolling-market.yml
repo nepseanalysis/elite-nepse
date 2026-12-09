@@ -1,18 +1,6 @@
 name: V12 rolling market research
 on:
-  push:
-    branches: [v12-pro-development]
-    paths:
-      - research/rolling_market.py
-      - research/recover_floorsheet.py
-      - research/parquet_probe.py
-      - research/test_recover_floorsheet.py
-      - research/test_rolling_market.py
-      - .github/workflows/rolling-market.yml
   workflow_dispatch:
-  schedule:
-    # Monday–Friday at 16:15, 18:15 and 20:15 Nepal time.
-    - cron: '30 10,12,14 * * 1-5'
 permissions:
   contents: write
 concurrency:
@@ -20,13 +8,13 @@ concurrency:
   cancel-in-progress: false
 jobs:
   refresh:
-    if: github.ref == 'refs/heads/v12-pro-development' || (github.event_name == 'schedule' && github.ref == 'refs/heads/main')
+    if: github.ref == 'refs/heads/v12-pro-development'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event_name == 'schedule' && 'v12-pro-development' || github.sha }}
+          ref: ${{ github.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
