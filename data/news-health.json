@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-09T19:49:36.370999+00:00",
+  "checked_at": "2026-12-09T21:16:36.783915+00:00",
   "languages": {
     "en": {
-      "count": 2411,
+      "count": 2413,
       "publishers": {
         "ShareSansar": {
-          "status": "reachable",
-          "new_unique": 0
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
         },
         "Mero Lagani": {
           "status": "reachable",
@@ -21,8 +21,8 @@
           "new_unique": 0
         },
         "Chukul": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Bizshala": {
           "status": "reachable",
@@ -30,7 +30,7 @@
         },
         "Share Hub": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Bizmandu": {
           "status": "reachable",
@@ -45,12 +45,12 @@
           "new_unique": 0
         },
         "Clickmandu": {
-          "status": "error",
-          "message": "<urlopen error _ssl.c:1063: The handshake operation timed out>"
-        },
-        "Financial Notices": {
           "status": "reachable",
           "new_unique": 0
+        },
+        "Financial Notices": {
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
         },
         "Bizpati": {
           "status": "reachable",
@@ -65,8 +65,8 @@
           "new_unique": 0
         },
         "Aarthik Abhiyan": {
-          "status": "reachable",
-          "new_unique": 0
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
         },
         "Banking Khabar": {
           "status": "reachable",
@@ -81,8 +81,8 @@
           "new_unique": 0
         },
         "Corporate Khabar": {
-          "status": "reachable",
-          "new_unique": 0
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
         },
         "Insurance Khabar": {
           "status": "reachable",
@@ -101,8 +101,8 @@
           "new_unique": 0
         },
         "Nepal Rastra Bank": {
-          "status": "error",
-          "message": "<urlopen error _ssl.c:1063: The handshake operation timed out>"
+          "status": "reachable",
+          "new_unique": 1
         },
         "SEBON": {
           "status": "reachable",
