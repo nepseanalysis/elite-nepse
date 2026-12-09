@@ -63,6 +63,28 @@ jobs:
               echo "::notice::Branch advanced during publication; keeping the research bundle as an artifact"
             fi
           fi
+      - name: Explain blocked rolling publication
+        if: failure()
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from html import escape
+          from pathlib import Path
+
+          print("## Rolling publication failed")
+          path = Path("rolling-status.json")
+          if not path.is_file():
+              print("See the failed step logs for the reason.")
+          else:
+              status = json.loads(path.read_text())
+              if status.get("status") == "blocked":
+                  failures = status.get("session_failures") or {}
+                  details = "\n".join(f"{day}: {reason}" for day, reason in failures.items())
+                  print("<pre>" + escape(details or status.get("reason", "No reason recorded.")) + "</pre>")
+                  print("The workflow kept the previous dashboard and published no new signals.")
+              else:
+                  print("See the failed step logs and the rolling-market-report artifact.")
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
