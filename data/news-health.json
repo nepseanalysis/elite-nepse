@@ -1,8 +1,8 @@
 {
-  "checked_at": "2026-12-10T19:35:17.868357+00:00",
+  "checked_at": "2026-12-10T20:54:29.824107+00:00",
   "languages": {
     "en": {
-      "count": 2684,
+      "count": 2688,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
@@ -10,7 +10,7 @@
         },
         "Mero Lagani": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 2
         },
         "Nepse Alpha": {
           "status": "reachable",
@@ -94,7 +94,7 @@
         },
         "Kantipur": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Kathmandu Post": {
           "status": "reachable",
@@ -106,7 +106,7 @@
         },
         "SEBON": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         }
       }
     },
