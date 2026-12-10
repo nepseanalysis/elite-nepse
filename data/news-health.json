@@ -1,28 +1,28 @@
 {
-  "checked_at": "2026-12-10T06:28:34.098061+00:00",
+  "checked_at": "2026-12-10T08:55:10.004275+00:00",
   "languages": {
     "en": {
-      "count": 2594,
+      "count": 2623,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
-          "new_unique": 8
+          "new_unique": 14
         },
         "Mero Lagani": {
           "status": "reachable",
-          "new_unique": 3
+          "new_unique": 0
         },
         "Nepse Alpha": {
           "status": "reachable",
-          "new_unique": 3
+          "new_unique": 1
         },
         "Nepal Stock Exchange": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Chukul": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Bizshala": {
           "status": "reachable",
@@ -30,7 +30,7 @@
         },
         "Share Hub": {
           "status": "reachable",
-          "new_unique": 5
+          "new_unique": 8
         },
         "Bizmandu": {
           "status": "reachable",
@@ -38,19 +38,19 @@
         },
         "Artha Sarokar": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 1
         },
         "Arthapath": {
           "status": "reachable",
           "new_unique": 0
         },
         "Clickmandu": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Financial Notices": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Bizpati": {
           "status": "reachable",
@@ -86,11 +86,11 @@
         },
         "Insurance Khabar": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 1
         },
         "Onlinekhabar": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 1
         },
         "Kantipur": {
           "status": "reachable",
@@ -106,12 +106,12 @@
         },
         "SEBON": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 3
         }
       }
     },
     "ne": {
-      "count": 33,
+      "count": 34,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
@@ -122,8 +122,8 @@
           "new_unique": 0
         },
         "Nepse Alpha": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 1
         },
         "Nepal Stock Exchange": {
           "status": "reachable",
