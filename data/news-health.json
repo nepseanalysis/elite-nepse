@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-11T22:14:26.419522+00:00",
+  "checked_at": "2026-12-11T23:41:33.026877+00:00",
   "languages": {
     "en": {
-      "count": 2926,
+      "count": 2927,
       "publishers": {
         "ShareSansar": {
-          "status": "reachable",
-          "new_unique": 1
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
         },
         "Mero Lagani": {
           "status": "reachable",
@@ -50,7 +50,7 @@
         },
         "Financial Notices": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Bizpati": {
           "status": "reachable",
@@ -174,8 +174,8 @@
           "new_unique": 0
         },
         "Aarthik Abhiyan": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Banking Khabar": {
           "status": "reachable",
