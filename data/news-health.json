@@ -1,8 +1,8 @@
 {
-  "checked_at": "2026-12-12T21:12:40.792003+00:00",
+  "checked_at": "2026-12-12T22:27:14.832809+00:00",
   "languages": {
     "en": {
-      "count": 3035,
+      "count": 3037,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
@@ -10,11 +10,11 @@
         },
         "Mero Lagani": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 1
         },
         "Nepse Alpha": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 1
         },
         "Nepal Stock Exchange": {
           "status": "reachable",
@@ -22,7 +22,7 @@
         },
         "Chukul": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Bizshala": {
           "status": "reachable",
