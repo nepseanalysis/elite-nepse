@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-12T18:34:24.278867+00:00",
+  "checked_at": "2026-12-12T19:57:08.362478+00:00",
   "languages": {
     "en": {
-      "count": 3029,
+      "count": 3034,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 2
         },
         "Mero Lagani": {
           "status": "reachable",
@@ -14,7 +14,7 @@
         },
         "Nepse Alpha": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 1
         },
         "Nepal Stock Exchange": {
           "status": "reachable",
@@ -38,7 +38,7 @@
         },
         "Artha Sarokar": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 1
         },
         "Arthapath": {
           "status": "reachable",
