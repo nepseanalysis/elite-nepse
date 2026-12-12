@@ -1,8 +1,8 @@
 {
-  "checked_at": "2026-12-12T13:25:32.369351+00:00",
+  "checked_at": "2026-12-12T14:50:26.192245+00:00",
   "languages": {
     "en": {
-      "count": 3021,
+      "count": 3024,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
@@ -14,7 +14,7 @@
         },
         "Nepse Alpha": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Nepal Stock Exchange": {
           "status": "reachable",
@@ -22,7 +22,7 @@
         },
         "Chukul": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Bizshala": {
           "status": "reachable",
@@ -30,7 +30,7 @@
         },
         "Share Hub": {
           "status": "reachable",
-          "new_unique": 2
+          "new_unique": 1
         },
         "Bizmandu": {
           "status": "reachable",
@@ -50,7 +50,7 @@
         },
         "Financial Notices": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Bizpati": {
           "status": "reachable",
@@ -98,15 +98,15 @@
         },
         "Kathmandu Post": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 1
         },
         "Nepal Rastra Bank": {
           "status": "reachable",
           "new_unique": 0
         },
         "SEBON": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 1
         }
       }
     },
@@ -162,8 +162,8 @@
           "new_unique": 0
         },
         "Bizpati": {
-          "status": "reachable",
-          "new_unique": 0
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
         },
         "Bikash News": {
           "status": "reachable",
@@ -174,8 +174,8 @@
           "new_unique": 0
         },
         "Aarthik Abhiyan": {
-          "status": "reachable",
-          "new_unique": 0
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
         },
         "Banking Khabar": {
           "status": "reachable",
