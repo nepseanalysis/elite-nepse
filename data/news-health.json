@@ -1,8 +1,8 @@
 {
-  "checked_at": "2026-12-12T11:44:59.785614+00:00",
+  "checked_at": "2026-12-12T13:25:32.369351+00:00",
   "languages": {
     "en": {
-      "count": 3015,
+      "count": 3021,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
@@ -13,12 +13,12 @@
           "new_unique": 0
         },
         "Nepse Alpha": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 1
         },
         "Nepal Stock Exchange": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Chukul": {
           "status": "reachable",
@@ -30,7 +30,7 @@
         },
         "Share Hub": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 2
         },
         "Bizmandu": {
           "status": "reachable",
@@ -38,11 +38,11 @@
         },
         "Artha Sarokar": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Arthapath": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Clickmandu": {
           "status": "reachable",
@@ -50,7 +50,7 @@
         },
         "Financial Notices": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 1
         },
         "Bizpati": {
           "status": "reachable",
@@ -105,8 +105,8 @@
           "new_unique": 0
         },
         "SEBON": {
-          "status": "reachable",
-          "new_unique": 1
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
         }
       }
     },
@@ -122,8 +122,8 @@
           "new_unique": 0
         },
         "Nepse Alpha": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Nepal Stock Exchange": {
           "status": "reachable",
