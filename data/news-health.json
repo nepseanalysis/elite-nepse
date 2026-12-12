@@ -1,12 +1,121 @@
 {
-  "checked_at": "2026-12-11T23:41:33.026877+00:00",
+  "checked_at": "2026-12-12T00:40:12.603974+00:00",
   "languages": {
     "en": {
-      "count": 2927,
+      "count": 2989,
       "publishers": {
         "ShareSansar": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 24
+        },
+        "Mero Lagani": {
+          "status": "reachable",
+          "new_unique": 4
+        },
+        "Nepse Alpha": {
+          "status": "reachable",
+          "new_unique": 8
+        },
+        "Nepal Stock Exchange": {
+          "status": "reachable",
+          "new_unique": 1
+        },
+        "Chukul": {
+          "status": "reachable",
+          "new_unique": 0
+        },
+        "Bizshala": {
+          "status": "reachable",
+          "new_unique": 0
+        },
+        "Share Hub": {
+          "status": "reachable",
+          "new_unique": 4
+        },
+        "Bizmandu": {
+          "status": "reachable",
+          "new_unique": 0
+        },
+        "Artha Sarokar": {
+          "status": "reachable",
+          "new_unique": 4
+        },
+        "Arthapath": {
+          "status": "reachable",
+          "new_unique": 0
+        },
+        "Clickmandu": {
+          "status": "reachable",
+          "new_unique": 4
+        },
+        "Financial Notices": {
+          "status": "reachable",
+          "new_unique": 4
+        },
+        "Bizpati": {
+          "status": "reachable",
+          "new_unique": 0
+        },
+        "Bikash News": {
+          "status": "reachable",
+          "new_unique": 0
+        },
+        "Arthasansar": {
+          "status": "reachable",
+          "new_unique": 0
+        },
+        "Aarthik Abhiyan": {
+          "status": "reachable",
+          "new_unique": 0
+        },
+        "Banking Khabar": {
+          "status": "reachable",
+          "new_unique": 1
+        },
+        "Aarthik News": {
+          "status": "reachable",
+          "new_unique": 0
+        },
+        "Corporate Nepal": {
+          "status": "reachable",
+          "new_unique": 0
+        },
+        "Corporate Khabar": {
+          "status": "reachable",
+          "new_unique": 0
+        },
+        "Insurance Khabar": {
+          "status": "reachable",
+          "new_unique": 3
+        },
+        "Onlinekhabar": {
+          "status": "reachable",
+          "new_unique": 1
+        },
+        "Kantipur": {
+          "status": "reachable",
+          "new_unique": 1
+        },
+        "Kathmandu Post": {
+          "status": "reachable",
+          "new_unique": 1
+        },
+        "Nepal Rastra Bank": {
+          "status": "reachable",
+          "new_unique": 2
+        },
+        "SEBON": {
+          "status": "reachable",
+          "new_unique": 0
+        }
+      }
+    },
+    "ne": {
+      "count": 40,
+      "publishers": {
+        "ShareSansar": {
+          "status": "reachable",
+          "new_unique": 1
         },
         "Mero Lagani": {
           "status": "reachable",
@@ -14,7 +123,7 @@
         },
         "Nepse Alpha": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 1
         },
         "Nepal Stock Exchange": {
           "status": "reachable",
@@ -103,115 +212,6 @@
         "Nepal Rastra Bank": {
           "status": "reachable",
           "new_unique": 1
-        },
-        "SEBON": {
-          "status": "reachable",
-          "new_unique": 0
-        }
-      }
-    },
-    "ne": {
-      "count": 37,
-      "publishers": {
-        "ShareSansar": {
-          "status": "reachable",
-          "new_unique": 0
-        },
-        "Mero Lagani": {
-          "status": "reachable",
-          "new_unique": 0
-        },
-        "Nepse Alpha": {
-          "status": "reachable",
-          "new_unique": 0
-        },
-        "Nepal Stock Exchange": {
-          "status": "reachable",
-          "new_unique": 0
-        },
-        "Chukul": {
-          "status": "reachable",
-          "new_unique": 0
-        },
-        "Bizshala": {
-          "status": "reachable",
-          "new_unique": 0
-        },
-        "Share Hub": {
-          "status": "reachable",
-          "new_unique": 0
-        },
-        "Bizmandu": {
-          "status": "reachable",
-          "new_unique": 0
-        },
-        "Artha Sarokar": {
-          "status": "reachable",
-          "new_unique": 0
-        },
-        "Arthapath": {
-          "status": "reachable",
-          "new_unique": 0
-        },
-        "Clickmandu": {
-          "status": "reachable",
-          "new_unique": 0
-        },
-        "Financial Notices": {
-          "status": "reachable",
-          "new_unique": 0
-        },
-        "Bizpati": {
-          "status": "reachable",
-          "new_unique": 0
-        },
-        "Bikash News": {
-          "status": "reachable",
-          "new_unique": 0
-        },
-        "Arthasansar": {
-          "status": "reachable",
-          "new_unique": 0
-        },
-        "Aarthik Abhiyan": {
-          "status": "reachable",
-          "new_unique": 0
-        },
-        "Banking Khabar": {
-          "status": "reachable",
-          "new_unique": 0
-        },
-        "Aarthik News": {
-          "status": "reachable",
-          "new_unique": 0
-        },
-        "Corporate Nepal": {
-          "status": "reachable",
-          "new_unique": 0
-        },
-        "Corporate Khabar": {
-          "status": "reachable",
-          "new_unique": 0
-        },
-        "Insurance Khabar": {
-          "status": "reachable",
-          "new_unique": 0
-        },
-        "Onlinekhabar": {
-          "status": "reachable",
-          "new_unique": 0
-        },
-        "Kantipur": {
-          "status": "reachable",
-          "new_unique": 0
-        },
-        "Kathmandu Post": {
-          "status": "reachable",
-          "new_unique": 0
-        },
-        "Nepal Rastra Bank": {
-          "status": "reachable",
-          "new_unique": 0
         },
         "SEBON": {
           "status": "reachable",
