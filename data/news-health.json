@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-12T05:39:07.522188+00:00",
+  "checked_at": "2026-12-12T07:00:04.060920+00:00",
   "languages": {
     "en": {
-      "count": 2997,
+      "count": 3004,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 3
         },
         "Mero Lagani": {
           "status": "reachable",
@@ -30,7 +30,7 @@
         },
         "Share Hub": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 2
         },
         "Bizmandu": {
           "status": "reachable",
@@ -38,7 +38,7 @@
         },
         "Artha Sarokar": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 1
         },
         "Arthapath": {
           "status": "reachable",
@@ -123,7 +123,7 @@
         },
         "Nepse Alpha": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Nepal Stock Exchange": {
           "status": "reachable",
@@ -159,7 +159,7 @@
         },
         "Financial Notices": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Bizpati": {
           "status": "reachable",
