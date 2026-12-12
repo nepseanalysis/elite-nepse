@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-12T16:15:30.718315+00:00",
+  "checked_at": "2026-12-12T17:40:12.335532+00:00",
   "languages": {
     "en": {
       "count": 3027,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Mero Lagani": {
           "status": "reachable",
@@ -30,7 +30,7 @@
         },
         "Share Hub": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Bizmandu": {
           "status": "reachable",
@@ -50,7 +50,7 @@
         },
         "Financial Notices": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Bizpati": {
           "status": "reachable",
@@ -111,7 +111,7 @@
       }
     },
     "ne": {
-      "count": 44,
+      "count": 45,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
@@ -154,20 +154,20 @@
           "new_unique": 0
         },
         "Clickmandu": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Financial Notices": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 1
         },
         "Bizpati": {
           "status": "reachable",
           "new_unique": 0
         },
         "Bikash News": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Arthasansar": {
           "status": "reachable",
