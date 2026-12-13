@@ -1,16 +1,16 @@
 {
-  "checked_at": "2026-12-13T18:34:45.937046+00:00",
+  "checked_at": "2026-12-13T19:55:39.672831+00:00",
   "languages": {
     "en": {
-      "count": 3140,
+      "count": 3143,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 2
         },
         "Mero Lagani": {
           "status": "reachable",
-          "new_unique": 2
+          "new_unique": 0
         },
         "Nepse Alpha": {
           "status": "reachable",
@@ -38,7 +38,7 @@
         },
         "Artha Sarokar": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 1
         },
         "Arthapath": {
           "status": "reachable",
