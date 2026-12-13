@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-13T04:56:48.636192+00:00",
+  "checked_at": "2026-12-13T07:09:08.037620+00:00",
   "languages": {
     "en": {
-      "count": 3086,
+      "count": 3095,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
-          "new_unique": 4
+          "new_unique": 6
         },
         "Mero Lagani": {
           "status": "reachable",
@@ -30,7 +30,7 @@
         },
         "Share Hub": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 3
         },
         "Bizmandu": {
           "status": "reachable",
@@ -38,7 +38,7 @@
         },
         "Artha Sarokar": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Arthapath": {
           "status": "reachable",
@@ -50,7 +50,7 @@
         },
         "Financial Notices": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Bizpati": {
           "status": "reachable",
