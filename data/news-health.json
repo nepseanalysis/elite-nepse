@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-16T22:41:13.968442+00:00",
+  "checked_at": "2026-12-16T23:13:32.910850+00:00",
   "languages": {
     "en": {
       "count": 3551,
@@ -10,7 +10,7 @@
         },
         "Mero Lagani": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Nepse Alpha": {
           "status": "reachable",
