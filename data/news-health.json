@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-18T18:10:21.047012+00:00",
+  "checked_at": "2026-12-18T18:55:38.839521+00:00",
   "languages": {
     "en": {
-      "count": 3906,
+      "count": 3907,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
-          "new_unique": 2
+          "new_unique": 0
         },
         "Mero Lagani": {
           "status": "reachable",
@@ -30,7 +30,7 @@
         },
         "Share Hub": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Bizmandu": {
           "status": "reachable",
@@ -94,7 +94,7 @@
         },
         "Kantipur": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Kathmandu Post": {
           "status": "reachable",
@@ -106,7 +106,7 @@
         },
         "SEBON": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 1
         }
       }
     },
@@ -162,16 +162,16 @@
           "new_unique": 0
         },
         "Bizpati": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Bikash News": {
           "status": "reachable",
           "new_unique": 0
         },
         "Arthasansar": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Aarthik Abhiyan": {
           "status": "reachable",
@@ -182,24 +182,24 @@
           "new_unique": 0
         },
         "Aarthik News": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Corporate Nepal": {
           "status": "reachable",
           "new_unique": 0
         },
         "Corporate Khabar": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Insurance Khabar": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Onlinekhabar": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Kantipur": {
           "status": "reachable",
