@@ -1,8 +1,8 @@
 {
-  "checked_at": "2026-12-18T22:42:12.576883+00:00",
+  "checked_at": "2026-12-18T23:12:27.993195+00:00",
   "languages": {
     "en": {
-      "count": 3924,
+      "count": 3926,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
@@ -10,11 +10,11 @@
         },
         "Mero Lagani": {
           "status": "reachable",
-          "new_unique": 4
+          "new_unique": 0
         },
         "Nepse Alpha": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 1
         },
         "Nepal Stock Exchange": {
           "status": "reachable",
