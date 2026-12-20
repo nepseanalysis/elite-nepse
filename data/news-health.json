@@ -1,8 +1,8 @@
 {
-  "checked_at": "2026-12-20T18:21:55.462428+00:00",
+  "checked_at": "2026-12-20T19:23:40.581233+00:00",
   "languages": {
     "en": {
-      "count": 4325,
+      "count": 4324,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
@@ -30,7 +30,7 @@
         },
         "Share Hub": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Bizmandu": {
           "status": "reachable",
