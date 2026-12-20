@@ -1,8 +1,8 @@
 {
-  "checked_at": "2026-12-20T21:26:31.672539+00:00",
+  "checked_at": "2026-12-20T22:21:08.954534+00:00",
   "languages": {
     "en": {
-      "count": 4335,
+      "count": 4337,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
@@ -13,24 +13,24 @@
           "new_unique": 0
         },
         "Nepse Alpha": {
-          "status": "reachable",
-          "new_unique": 0
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
         },
         "Nepal Stock Exchange": {
           "status": "reachable",
           "new_unique": 0
         },
         "Chukul": {
-          "status": "reachable",
-          "new_unique": 0
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
         },
         "Bizshala": {
           "status": "reachable",
           "new_unique": 0
         },
         "Share Hub": {
-          "status": "reachable",
-          "new_unique": 3
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
         },
         "Bizmandu": {
           "status": "reachable",
@@ -38,11 +38,11 @@
         },
         "Artha Sarokar": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 1
         },
         "Arthapath": {
-          "status": "reachable",
-          "new_unique": 0
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
         },
         "Clickmandu": {
           "status": "reachable",
