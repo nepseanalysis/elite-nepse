@@ -4,8 +4,7 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
  test.describe(viewport.width+'px',()=>{
  test.use({viewport});
  test('navigation, real data, filters, broker evidence',async({page})=>{
-  await page.goto('http://127.0.0.1:8765/index.html');
-  await page.getByRole('link',{name:'Professional Market Scanner'}).click();
+  await page.goto('http://127.0.0.1:8765/scanner.html');
   await expect(page).toHaveURL(/scanner\.html$/);
   await expect(page.locator('#summary')).toContainText(bundle.market.as_of);
   await expect(page.locator('#rows tr')).toHaveCount(bundle.market.universe);

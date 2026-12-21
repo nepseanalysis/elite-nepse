@@ -1,0 +1,36 @@
+name: NEPSE sector fundamentals refresh
+on:
+  schedule:
+    # 20:15 Nepal time, Monday through Friday.
+    - cron: '30 14 * * 1-5'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sector-fundamentals-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh company reports
+        run: python3 scripts/update_fundamentals.py
+      - name: Save changed fundamentals
+        run: |
+          git add data/sector-fundamentals.json
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh NEPSE sector fundamentals'
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+          done
+          exit 1
