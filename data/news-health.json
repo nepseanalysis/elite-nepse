@@ -1,16 +1,16 @@
 {
-  "checked_at": "2026-12-21T22:18:10.584096+00:00",
+  "checked_at": "2026-12-21T23:15:08.573454+00:00",
   "languages": {
     "en": {
-      "count": 4559,
+      "count": 4560,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 1
         },
         "Mero Lagani": {
           "status": "reachable",
-          "new_unique": 11
+          "new_unique": 0
         },
         "Nepse Alpha": {
           "status": "reachable",
@@ -30,7 +30,7 @@
         },
         "Share Hub": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Bizmandu": {
           "status": "reachable",
@@ -106,7 +106,7 @@
         },
         "SEBON": {
           "status": "reachable",
-          "new_unique": 6
+          "new_unique": 0
         }
       }
     },
@@ -115,7 +115,7 @@
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Mero Lagani": {
           "status": "reachable",
