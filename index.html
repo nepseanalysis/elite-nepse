@@ -41,7 +41,9 @@ a { color: var(--accent); text-underline-offset: .2em; }
 .masthead nav a { color: #d2e7db; text-decoration: none; }
 .masthead nav a:hover { text-decoration: underline; }
 main { padding-block: clamp(1.8rem, 5vw, 4rem); }
-.page-title { margin: 0 0 1.65rem; }
+.page-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .9rem 1.5rem; margin-bottom: 1.65rem; }
+.research-link { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .55rem .95rem; border-radius: .48rem; color: white; background: var(--accent); font-weight: 650; text-decoration: none; }
+.research-link:hover { background: #124b3c; }
 h1, h2 { line-height: 1.15; margin: 0; }
 h1 { font: 500 clamp(2.25rem, 5vw, 4.15rem)/1.05 Georgia, serif; letter-spacing: -.045em; }
 h2 { font-size: clamp(1.17rem, 2.1vw, 1.5rem); letter-spacing: -.025em; }
@@ -131,7 +133,10 @@ small { display: block; color: var(--muted); font-size: .76rem; font-weight: 500
 </div>
 </header>
 <main class="wrap" id="top">
-<h1 class="page-title">Fundamental Analysis</h1>
+<div class="page-heading">
+<h1>Fundamental Analysis</h1>
+<a class="research-link" href="#market-research">Open Sector Market Research</a>
+</div>
 <section id="rankings" aria-labelledby="balance-title">
 <div class="section-head">
 <h2 id="balance-title">Top 10 stocks by sector</h2>

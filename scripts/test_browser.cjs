@@ -24,6 +24,8 @@ async function checkPage(page) {
     }
   }
 
+  await page.getByRole('link', {name:'Open Sector Market Research'}).click();
+  assert.equal(new URL(page.url()).hash, '#market-research');
   await page.waitForFunction(() => !document.getElementById('market-sector').disabled);
   const market = page.locator('#market-view');
   for (const [mode, heading] of [['performance','Close change'], ['active','Turnover (NPR)'],
