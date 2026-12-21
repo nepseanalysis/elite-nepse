@@ -24,6 +24,27 @@ async function checkPage(page) {
     }
   }
 
+  await page.getByRole('link', {name:'Open Sector Market Research'}).click();
+  assert.equal(new URL(page.url()).hash, '#market-research');
+  await page.waitForFunction(() => !document.getElementById('market-sector').disabled);
+  const market = page.locator('#market-view');
+  for (const [mode, heading] of [['performance','Close change'], ['active','Turnover (NPR)'],
+    ['swing','5-session return'], ['pressure','Close in range']]) {
+    await market.selectOption(mode);
+    assert.match(await page.locator('#market-head').innerText(), new RegExp(heading.replace(/[()]/g, '.')));
+  }
+  await market.selectOption('broker');
+  const sample = 'date,contract_no,stock_symbol,buyer,seller,quantity,amount\n' +
+    '2026-12-09,20261209001,NABIL,58,41,10,2000\n' +
+    '2026-12-09,20261209002,NABIL,41,58,5,1200\n';
+  await page.locator('#market-floorsheet').setInputFiles({
+    name:'floorsheet.csv', mimeType:'text/csv', buffer:Buffer.from(sample),
+  });
+  await page.waitForFunction(() => !document.getElementById('market-broker').disabled);
+  await page.locator('#market-broker').selectOption('58');
+  assert.match(await page.locator('#market-rows').innerText(), /NABIL.*2,000\.00.*1,200\.00.*800\.00/s);
+  assert.match(await page.locator('#market-status').innerText(), /Uploaded research/);
+
   const today = new Date().toISOString().slice(0, 10);
   const csv = 'symbol,sector,report_date,source,price,eps,bvps,roe,growth,dividend_yield\n' +
     'TEST,bank,' + today + ',"Annual, report",120,20,60,15%,12,6\n';
