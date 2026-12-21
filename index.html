@@ -5,37 +5,142 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NEPSE Fundamental Analysis V12.0</title>
 <style>
-:root{color-scheme:dark;--bg:#0c1715;--panel:#11211e;--line:#304641;--text:#eef5ed;--muted:#b0c5bb;--accent:#93e3bb}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.5 system-ui,sans-serif}
-main{max-width:1180px;margin:auto;padding:clamp(20px,5vw,64px)}
-h1{font:normal clamp(2.25rem,6vw,4.3rem)/1.03 Georgia,serif;margin:0 0 12px}h2{margin:0 0 12px;font-size:1.2rem}
-p{margin:0 0 16px;color:var(--muted)}section{padding:clamp(16px,3vw,25px);margin:24px 0;background:var(--panel);border:1px solid var(--line);border-radius:14px}
-.actions,.filters{display:flex;align-items:end;flex-wrap:wrap;gap:12px}.fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
-label{display:grid;gap:5px;font-size:.875rem}input,select,button{font:inherit;max-width:100%;min-width:0;border-radius:7px;padding:9px 11px}input,select{color:var(--text);border:1px solid var(--line);background:var(--bg)}
-button{color:var(--bg);background:var(--accent);border:1px solid transparent;font-weight:650;cursor:pointer}button.secondary{background:transparent;color:var(--accent);border-color:var(--line)}
-summary{cursor:pointer;font-weight:650;margin-top:18px}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-#status{margin:14px 0 0}.scroll{overflow:auto;margin-top:16px}table{width:100%;border-collapse:collapse;font-size:.875rem;white-space:nowrap}th,td{padding:10px;text-align:left;border-bottom:1px solid var(--line)}th{color:var(--muted)}small{display:block;color:var(--muted)}.note{margin:14px 0 0;font-size:.875rem}
-@media(max-width:760px){.fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+:root {
+  color-scheme: light;
+  --background: #f2f5f2;
+  --surface: #fff;
+  --ink: #182d29;
+  --muted: #506662;
+  --accent: #175b49;
+  --line: #d9e4df;
+  --subtle: #f5f8f6;
+  --positive: #146249;
+  --negative: #a2313e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--ink);
+  font: 1rem/1.55 "Inter", system-ui, sans-serif;
+}
+a { color: var(--accent); text-underline-offset: .2em; }
+.wrap { width: min(100% - 2rem, 84rem); margin-inline: auto; }
+.masthead { background: #12392f; color: #f7faf6; }
+.masthead-inner {
+  min-height: 4.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem 1.5rem;
+  padding-block: .8rem;
+}
+.brand { color: inherit; font-weight: 750; text-decoration: none; }
+.masthead nav { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; font-size: .88rem; }
+.masthead nav a { color: #d2e7db; text-decoration: none; }
+.masthead nav a:hover { text-decoration: underline; }
+main { padding-block: clamp(1.8rem, 5vw, 4rem); }
+.page-title { margin: 0 0 1.65rem; }
+h1, h2 { line-height: 1.15; margin: 0; }
+h1 { font: 500 clamp(2.25rem, 5vw, 4.15rem)/1.05 Georgia, serif; letter-spacing: -.045em; }
+h2 { font-size: clamp(1.17rem, 2.1vw, 1.5rem); letter-spacing: -.025em; }
+p { margin: .55rem 0 1rem; color: var(--muted); }
+section {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  margin-bottom: 1.1rem;
+  padding: clamp(1rem, 2.4vw, 1.8rem);
+  box-shadow: 0 2px 6px #16302c08;
+}
+.section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.actions, .filters { display: flex; align-items: end; flex-wrap: wrap; gap: .75rem; }
+.fields { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .8rem; margin: 1rem 0; }
+label { display: grid; gap: .35rem; color: var(--muted); font-size: .84rem; font-weight: 650; }
+input, select, button {
+  max-width: 100%;
+  min-width: 0;
+  min-height: 2.7rem;
+  border: 1px solid var(--line);
+  border-radius: .48rem;
+  padding: .48rem .7rem;
+  font: inherit;
+}
+input, select { color: var(--ink); background: var(--surface); }
+input::file-selector-button {
+  margin-right: .6rem;
+  border: 0;
+  border-radius: .28rem;
+  padding: .22rem .48rem;
+  color: var(--accent);
+  background: #e7f2eb;
+  font: inherit;
+  cursor: pointer;
+}
+button { color: white; background: var(--accent); border-color: var(--accent); font-weight: 650; cursor: pointer; }
+button:hover { background: #124b3c; }
+button.secondary { background: var(--surface); color: var(--accent); border-color: var(--line); }
+button.secondary:hover { background: #eaf4ed; }
+summary { cursor: pointer; font-weight: 650; color: var(--accent); }
+details { border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 1rem; }
+:focus-visible { outline: 3px solid #328b71; outline-offset: 2px; }
+#status, #rank-status { font-size: .875rem; }
+#status { margin: .8rem 0 0; }
+#rank-status { margin: .65rem 0 0; }
+.scroll { overflow: auto; margin-top: 1rem; border: 1px solid var(--line); border-radius: 9px; }
+table { width: 100%; border-spacing: 0; font: 0.875rem/1.4 "Inter",system-ui,sans-serif; font-variant-numeric: tabular-nums; }
+th, td { padding: .68rem .78rem; text-align: left; border-bottom: 1px solid var(--line); }
+thead th { color: var(--muted); background: #eaf1ec; font-size: .77rem; vertical-align: bottom; }
+tbody td { white-space: nowrap; }
+tbody tr:last-child > * { border-bottom: 0; }
+tbody tr:nth-child(even) { background: var(--subtle); }
+tbody tr:hover { background: #eaf4ed; }
+small { display: block; color: var(--muted); font-size: .76rem; font-weight: 500; }
+.ranking-table { min-width: 65rem; }
+.ranking-table th:nth-child(1), .ranking-table td:nth-child(1) { width: 3rem; text-align: center; }
+.ranking-table th:nth-child(2) { width: 13rem; overflow-wrap: anywhere; }
+.ranking-table th:nth-child(n+3), .ranking-table td:nth-child(n+3) { text-align: right; }
+.ranking-table tbody td:nth-child(3) { font-weight: 750; color: var(--accent); }
+.ranking-table .positive { color: var(--positive); }
+.ranking-table .negative { color: var(--negative); }
+.comparison-table { min-width: 51rem; }
+.note { margin: .7rem 0 0; font-size: .86rem; }
+@media (max-width: 760px) {
+  .fields { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .ranking-table { min-width: 57rem; }
+  .ranking-table th:nth-child(2) { width: 8rem; }
+  .ranking-table tr > :first-child, .ranking-table tr > :nth-child(2) {
+    position: sticky; z-index: 1; background: var(--surface);
+  }
+  .ranking-table tr > :first-child { left: 0; }
+  .ranking-table tr > :nth-child(2) { left: 3rem; border-right: 1px solid var(--line); }
+  .ranking-table thead tr > :nth-child(-n+2) { background: #eaf1ec; }
+  .ranking-table tbody tr:nth-child(even) > :nth-child(-n+2) { background: var(--subtle); }
+}
 </style>
 </head>
 <body>
-<main>
-<header>
-<h1>Fundamental Analysis</h1>
-<p>NEPSE V12.0 · Company financials and sector comparisons</p>
+<header class="masthead">
+<div class="wrap masthead-inner">
+<a class="brand" href="#top">NEPSE Fundamentals · V12.0</a>
+<nav aria-label="Main navigation"><a href="#rankings">Sector rankings</a><a href="#financials">Company financials</a></nav>
+</div>
 </header>
-<section aria-labelledby="balance-title">
+<main class="wrap" id="top">
+<h1 class="page-title">Fundamental Analysis</h1>
+<section id="rankings" aria-labelledby="balance-title">
+<div class="section-head">
 <h2 id="balance-title">Top 10 stocks by sector</h2>
-<div class="filters">
-<label>Ranking sector<select id="rank-sector" disabled></select></label>
+<label>Sector<select id="rank-sector" disabled></select></label>
 </div>
 <p id="rank-status" role="status">Loading financial reports and closing prices…</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Sector stock rankings">
-<table>
+<table class="ranking-table">
 <thead><tr>
 <th scope="col">Rank</th><th scope="col">Company</th><th scope="col">Score / 100</th>
 <th scope="col">Reserves (NPR m)</th><th scope="col">Reserve / assets</th>
-<th scope="col">Distributable profit / capital</th><th scope="col">Net profit (NPR m)</th>
+<th scope="col">Dividend capacity</th><th scope="col">Net profit (NPR m)</th>
 <th scope="col">EPS</th><th scope="col">Profit / assets</th><th scope="col">ROE</th>
 <th scope="col">Equity / assets</th><th scope="col">Close change</th>
 </tr></thead>
@@ -49,7 +154,7 @@ summary{cursor:pointer;font-weight:650;margin-top:18px}:focus-visible{outline:2p
 <p class="note"><a href="https://nepsealpha.com/financials-comparision">Nepse Alpha financial reports</a> · <a href="https://github.com/SamirWagle/Nepse-All-Scraper">Closing price archive</a></p>
 </details>
 </section>
-<section aria-labelledby="input-title">
+<section id="financials" aria-labelledby="input-title">
 <h2 id="input-title">Company financials</h2>
 <p>Use comparable trailing 12-month reports. Enter ROE, earnings growth and dividend yield as percentages, such as 12.5 for 12.5%.</p>
 <div class="actions">
@@ -72,7 +177,7 @@ summary{cursor:pointer;font-weight:650;margin-top:18px}:focus-visible{outline:2p
 <label>Sector<select id="sector"><option value="">All sectors</option></select></label>
 </div>
 <div class="scroll" tabindex="0" role="region" aria-label="Company comparison results">
-<table>
+<table class="comparison-table">
 <thead><tr><th scope="col">Company</th><th scope="col">Report / source</th><th scope="col">Price (NPR)</th><th scope="col">EPS</th><th scope="col">BVPS</th><th scope="col">P/E</th><th scope="col">P/B</th><th scope="col">ROE %</th><th scope="col">Growth %</th><th scope="col">Yield %</th><th scope="col">Peer score</th></tr></thead>
 <tbody id="rows"></tbody>
 </table>
