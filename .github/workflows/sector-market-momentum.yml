@@ -1,0 +1,40 @@
+name: Refresh sector momentum
+on:
+  schedule:
+    # 20:30 Nepal time on weekdays.
+    - cron: '45 14 * * 1-5'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sector-market-momentum
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Summarize latest technical chart history
+        run: |
+          git fetch --depth=1 origin v12-pro-development
+          chart_dir=$(mktemp -d)
+          git archive FETCH_HEAD research/charts | tar -x -C "$chart_dir"
+          python3 scripts/update_market_momentum.py "$chart_dir/research/charts"
+      - name: Save changed snapshot
+        run: |
+          git add data/market-momentum.json
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh NEPSE sector momentum'
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+          done
+          exit 1
