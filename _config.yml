@@ -1,0 +1,6 @@
+exclude:
+  - scanner.html
+  - technical.html
+  - patterns.html
+  - research
+  - tests
