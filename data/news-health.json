@@ -1,8 +1,8 @@
 {
-  "checked_at": "2026-12-21T21:18:48.205984+00:00",
+  "checked_at": "2026-12-21T22:18:10.584096+00:00",
   "languages": {
     "en": {
-      "count": 4541,
+      "count": 4559,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
@@ -10,7 +10,7 @@
         },
         "Mero Lagani": {
           "status": "reachable",
-          "new_unique": 8
+          "new_unique": 11
         },
         "Nepse Alpha": {
           "status": "reachable",
@@ -45,8 +45,8 @@
           "new_unique": 0
         },
         "Clickmandu": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Financial Notices": {
           "status": "reachable",
@@ -105,21 +105,21 @@
           "new_unique": 0
         },
         "SEBON": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 6
         }
       }
     },
     "ne": {
-      "count": 61,
+      "count": 62,
       "publishers": {
         "ShareSansar": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 1
         },
         "Mero Lagani": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Nepse Alpha": {
           "status": "reachable",
@@ -170,8 +170,8 @@
           "new_unique": 0
         },
         "Arthasansar": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Aarthik Abhiyan": {
           "status": "reachable",
@@ -194,8 +194,8 @@
           "new_unique": 0
         },
         "Insurance Khabar": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Onlinekhabar": {
           "status": "reachable",
