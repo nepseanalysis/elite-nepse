@@ -25,7 +25,8 @@ async function checkPage(page) {
   }
 
   await page.getByRole('link', {name:'Open Sector Market Research'}).click();
-  assert.equal(new URL(page.url()).hash, '#market-research');
+  await page.waitForURL('**/market-research.html');
+  assert.match(await page.title(), /Sector Market Research/);
   await page.waitForFunction(() => !document.getElementById('market-sector').disabled);
   const market = page.locator('#market-view');
   for (const [mode, heading] of [['performance','Close change'], ['active','Turnover (NPR)'],
@@ -45,6 +46,8 @@ async function checkPage(page) {
   assert.match(await page.locator('#market-rows').innerText(), /NABIL.*2,000\.00.*1,200\.00.*800\.00/s);
   assert.match(await page.locator('#market-status').innerText(), /Uploaded research/);
 
+  await page.getByRole('link', {name:'Back to Fundamentals'}).click();
+  await page.waitForURL('**/index.html');
   const today = new Date().toISOString().slice(0, 10);
   const csv = 'symbol,sector,report_date,source,price,eps,bvps,roe,growth,dividend_yield\n' +
     'TEST,bank,' + today + ',"Annual, report",120,20,60,15%,12,6\n';

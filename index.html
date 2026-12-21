@@ -4,138 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NEPSE Fundamental Analysis V12.0</title>
-<style>
-:root {
-  color-scheme: light;
-  --background: #f2f5f2;
-  --surface: #fff;
-  --ink: #182d29;
-  --muted: #506662;
-  --accent: #175b49;
-  --line: #d9e4df;
-  --subtle: #f5f8f6;
-  --positive: #146249;
-  --negative: #a2313e;
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: var(--background);
-  color: var(--ink);
-  font: 1rem/1.55 "Inter", system-ui, sans-serif;
-}
-a { color: var(--accent); text-underline-offset: .2em; }
-.wrap { width: min(100% - 2rem, 84rem); margin-inline: auto; }
-.masthead { background: #12392f; color: #f7faf6; }
-.masthead-inner {
-  min-height: 4.25rem;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: .6rem 1.5rem;
-  padding-block: .8rem;
-}
-.brand { color: inherit; font-weight: 750; text-decoration: none; }
-.masthead nav { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; font-size: .88rem; }
-.masthead nav a { color: #d2e7db; text-decoration: none; }
-.masthead nav a:hover { text-decoration: underline; }
-main { padding-block: clamp(1.8rem, 5vw, 4rem); }
-.page-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .9rem 1.5rem; margin-bottom: 1.65rem; }
-.research-link { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .55rem .95rem; border-radius: .48rem; color: white; background: var(--accent); font-weight: 650; text-decoration: none; }
-.research-link:hover { background: #124b3c; }
-h1, h2 { line-height: 1.15; margin: 0; }
-h1 { font: 500 clamp(2.25rem, 5vw, 4.15rem)/1.05 Georgia, serif; letter-spacing: -.045em; }
-h2 { font-size: clamp(1.17rem, 2.1vw, 1.5rem); letter-spacing: -.025em; }
-p { margin: .55rem 0 1rem; color: var(--muted); }
-section {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  margin-bottom: 1.1rem;
-  padding: clamp(1rem, 2.4vw, 1.8rem);
-  box-shadow: 0 2px 6px #16302c08;
-}
-.section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
-.actions, .filters { display: flex; align-items: end; flex-wrap: wrap; gap: .75rem; }
-.fields { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .8rem; margin: 1rem 0; }
-label { display: grid; gap: .35rem; color: var(--muted); font-size: .84rem; font-weight: 650; }
-input, select, button {
-  max-width: 100%;
-  min-width: 0;
-  min-height: 2.7rem;
-  border: 1px solid var(--line);
-  border-radius: .48rem;
-  padding: .48rem .7rem;
-  font: inherit;
-}
-input, select { color: var(--ink); background: var(--surface); }
-input::file-selector-button {
-  margin-right: .6rem;
-  border: 0;
-  border-radius: .28rem;
-  padding: .22rem .48rem;
-  color: var(--accent);
-  background: #e7f2eb;
-  font: inherit;
-  cursor: pointer;
-}
-button { color: white; background: var(--accent); border-color: var(--accent); font-weight: 650; cursor: pointer; }
-button:hover { background: #124b3c; }
-button.secondary { background: var(--surface); color: var(--accent); border-color: var(--line); }
-button.secondary:hover { background: #eaf4ed; }
-summary { cursor: pointer; font-weight: 650; color: var(--accent); }
-details { border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 1rem; }
-:focus-visible { outline: 3px solid #328b71; outline-offset: 2px; }
-#status, #rank-status { font-size: .875rem; }
-#status { margin: .8rem 0 0; }
-#rank-status { margin: .65rem 0 0; }
-.scroll { overflow: auto; margin-top: 1rem; border: 1px solid var(--line); border-radius: 9px; }
-table { width: 100%; border-spacing: 0; font: 0.875rem/1.4 "Inter",system-ui,sans-serif; font-variant-numeric: tabular-nums; }
-th, td { padding: .68rem .78rem; text-align: left; border-bottom: 1px solid var(--line); }
-thead th { color: var(--muted); background: #eaf1ec; font-size: .77rem; vertical-align: bottom; }
-tbody td { white-space: nowrap; }
-tbody tr:last-child > * { border-bottom: 0; }
-tbody tr:nth-child(even) { background: var(--subtle); }
-tbody tr:hover { background: #eaf4ed; }
-small { display: block; color: var(--muted); font-size: .76rem; font-weight: 500; }
-.ranking-table { min-width: 65rem; }
-.ranking-table th:nth-child(1), .ranking-table td:nth-child(1) { width: 3rem; text-align: center; }
-.ranking-table th:nth-child(2) { width: 13rem; overflow-wrap: anywhere; }
-.ranking-table th:nth-child(n+3), .ranking-table td:nth-child(n+3) { text-align: right; }
-.ranking-table tbody td:nth-child(3) { font-weight: 750; color: var(--accent); }
-.ranking-table .positive { color: var(--positive); }
-.ranking-table .negative { color: var(--negative); }
-.comparison-table { min-width: 51rem; }
-#broker-controls { margin-top: 1rem; }
-#broker-controls[hidden] { display: none; }
-#market-status { margin: .7rem 0 0; font-size: .875rem; }
-.note { margin: .7rem 0 0; font-size: .86rem; }
-@media (max-width: 760px) {
-  .fields { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .ranking-table { min-width: 57rem; }
-  .ranking-table th:nth-child(2) { width: 8rem; }
-  .ranking-table tr > :first-child, .ranking-table tr > :nth-child(2) {
-    position: sticky; z-index: 1; background: var(--surface);
-  }
-  .ranking-table tr > :first-child { left: 0; }
-  .ranking-table tr > :nth-child(2) { left: 3rem; border-right: 1px solid var(--line); }
-  .ranking-table thead tr > :nth-child(-n+2) { background: #eaf1ec; }
-  .ranking-table tbody tr:nth-child(even) > :nth-child(-n+2) { background: var(--subtle); }
-}
-</style>
+<link rel="stylesheet" href="dashboard.css">
 </head>
 <body>
 <header class="masthead">
 <div class="wrap masthead-inner">
 <a class="brand" href="#top">NEPSE Fundamentals · V12.0</a>
-<nav aria-label="Main navigation"><a href="#rankings">Sector rankings</a><a href="#market-research">Market research</a><a href="#financials">Company financials</a></nav>
+<nav aria-label="Main navigation"><a href="#rankings">Sector rankings</a><a href="market-research.html">Market research</a><a href="#financials">Company financials</a></nav>
 </div>
 </header>
 <main class="wrap" id="top">
 <div class="page-heading">
 <h1>Fundamental Analysis</h1>
-<a class="research-link" href="#market-research">Open Sector Market Research</a>
+<a class="research-link" href="market-research.html">Open Sector Market Research</a>
 </div>
 <section id="rankings" aria-labelledby="balance-title">
 <div class="section-head">
@@ -161,29 +42,6 @@ small { display: block; color: var(--muted); font-size: .76rem; font-weight: 500
 <p class="note">Distributable profit relative to paid-up capital measures reported dividend capacity. Actual dividends depend on company and regulatory approval. Figures remain tied to their reporting quarter. Price action uses one closing session and excludes older quotes.</p>
 <p class="note"><a href="https://nepsealpha.com/financials-comparision">Nepse Alpha financial reports</a> · <a href="https://github.com/SamirWagle/Nepse-All-Scraper">Closing price archive</a></p>
 </details>
-</section>
-<section id="market-research" aria-labelledby="market-title">
-<div class="section-head">
-<h2 id="market-title">Sector market research</h2>
-<div class="filters">
-<label>Sector<select id="market-sector" disabled></select></label>
-<label>View<select id="market-view">
-<option value="performance">Stock performance</option>
-<option value="active">Most active stocks</option>
-<option value="swing">Swing momentum</option>
-<option value="pressure">Aggressive buying proxy</option>
-<option value="broker">Broker favourites</option>
-</select></label>
-</div>
-</div>
-<div class="filters" id="broker-controls" hidden>
-<label>Floorsheet CSV<input id="market-floorsheet" type="file" accept=".csv,text/csv"></label>
-<label>Broker<select id="market-broker" disabled></select></label>
-</div>
-<p id="market-status" role="status">Loading sector data…</p>
-<div class="scroll" tabindex="0" role="region" aria-label="Sector market results">
-<table><thead id="market-head"></thead><tbody id="market-rows"></tbody></table>
-</div>
 </section>
 <section id="financials" aria-labelledby="input-title">
 <h2 id="input-title">Company financials</h2>
@@ -216,6 +74,7 @@ small { display: block; color: var(--muted); font-size: .76rem; font-weight: 500
 <p class="note">Peer scores compare at least three companies in the same sector with complete metrics, reports within 100 days of each other and no report older than 180 days. Lower positive P/E and P/B and higher ROE, growth and yield improve the score. Figures come from your inputs and stay in this browser tab.</p>
 </section>
 </main>
+<script src="scripts/parse-csv.js"></script>
 <script>
 const fields = [
   ['symbol','Stock symbol','text'], ['sector','Sector','text'],
@@ -241,25 +100,6 @@ for (const [key, title, type] of fields) {
   if (type === 'number') input.step = 'any';
   label.append(input);
   byId('fields').append(label);
-}
-
-function parseCSV(text) {
-  const rows = [];
-  const pattern = /(?:^|,)(?:"((?:[^"]|"")*)"|([^",]*))/g;
-  // Financial report rows are one record per line. Quoted fields may contain commas.
-  for (const line of text.replace(/^\uFEFF/, '').trim().split(/\r?\n/)) {
-    if (!line.trim()) continue;
-    const cells = [];
-    let offset = 0;
-    for (const match of line.matchAll(pattern)) {
-      if (match.index !== offset) throw Error('Invalid CSV quoting.');
-      cells.push(match[1] === undefined ? match[2] : match[1].replaceAll('""','"'));
-      offset += match[0].length;
-    }
-    if (offset !== line.length) throw Error('Invalid CSV row.');
-    rows.push(cells);
-  }
-  return rows;
 }
 
 function normalize(record) {
@@ -395,6 +235,5 @@ sector.addEventListener('change',render);
 render();
 </script>
 <script src="scripts/sector-rankings.js" defer></script>
-<script src="scripts/sector-market.js" defer></script>
 </body>
 </html>
