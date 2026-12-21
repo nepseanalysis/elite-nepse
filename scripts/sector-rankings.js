@@ -73,6 +73,8 @@
         format(row.priceChange, '%'),
       ];
       for (const text of cells) tr.insertCell().textContent = text;
+      if (row.priceChange > 0) tr.lastElementChild.classList.add('positive');
+      if (row.priceChange < 0) tr.lastElementChild.classList.add('negative');
     }
     const counts = companies.length >= 10
       ? 'Top 10 of ' + companies.length + ' companies with usable reports'
