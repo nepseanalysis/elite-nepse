@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-22T19:54:31.036662+00:00",
+  "checked_at": "2026-12-22T20:50:24.715164+00:00",
   "languages": {
     "en": {
-      "count": 4763,
+      "count": 4770,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 3
         },
         "Mero Lagani": {
           "status": "reachable",
@@ -30,7 +30,7 @@
         },
         "Share Hub": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Bizmandu": {
           "status": "reachable",
@@ -54,7 +54,7 @@
         },
         "Bizpati": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 1
         },
         "Bikash News": {
           "status": "reachable",
@@ -106,7 +106,7 @@
         },
         "SEBON": {
           "status": "reachable",
-          "new_unique": 4
+          "new_unique": 3
         }
       }
     },
@@ -150,12 +150,12 @@
           "new_unique": 0
         },
         "Arthapath": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Clickmandu": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Financial Notices": {
           "status": "reachable",
@@ -210,8 +210,8 @@
           "new_unique": 0
         },
         "Nepal Rastra Bank": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "SEBON": {
           "status": "reachable",
