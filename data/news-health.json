@@ -1,24 +1,24 @@
 {
-  "checked_at": "2026-12-22T10:52:05.349522+00:00",
+  "checked_at": "2026-12-22T11:49:30.867229+00:00",
   "languages": {
     "en": {
-      "count": 4716,
+      "count": 4729,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
-          "new_unique": 5
+          "new_unique": 1
         },
         "Mero Lagani": {
           "status": "reachable",
-          "new_unique": 4
+          "new_unique": 0
         },
         "Nepse Alpha": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Nepal Stock Exchange": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Chukul": {
           "status": "reachable",
@@ -30,7 +30,7 @@
         },
         "Share Hub": {
           "status": "reachable",
-          "new_unique": 3
+          "new_unique": 8
         },
         "Bizmandu": {
           "status": "reachable",
@@ -38,7 +38,7 @@
         },
         "Artha Sarokar": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 1
         },
         "Arthapath": {
           "status": "reachable",
@@ -50,7 +50,7 @@
         },
         "Financial Notices": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 3
         },
         "Bizpati": {
           "status": "reachable",
@@ -122,8 +122,8 @@
           "new_unique": 0
         },
         "Nepse Alpha": {
-          "status": "reachable",
-          "new_unique": 0
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
         },
         "Nepal Stock Exchange": {
           "status": "reachable",
@@ -138,8 +138,8 @@
           "new_unique": 0
         },
         "Share Hub": {
-          "status": "reachable",
-          "new_unique": 0
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
         },
         "Bizmandu": {
           "status": "reachable",
@@ -150,8 +150,8 @@
           "new_unique": 0
         },
         "Arthapath": {
-          "status": "reachable",
-          "new_unique": 0
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
         },
         "Clickmandu": {
           "status": "reachable",
@@ -214,8 +214,8 @@
           "new_unique": 0
         },
         "SEBON": {
-          "status": "reachable",
-          "new_unique": 0
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
         }
       }
     }
