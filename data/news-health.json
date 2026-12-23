@@ -1,20 +1,20 @@
 {
-  "checked_at": "2026-12-23T21:44:21.239072+00:00",
+  "checked_at": "2026-12-23T22:45:27.817672+00:00",
   "languages": {
     "en": {
-      "count": 4967,
+      "count": 4975,
       "publishers": {
         "ShareSansar": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Mero Lagani": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 3
         },
         "Nepse Alpha": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 4
         },
         "Nepal Stock Exchange": {
           "status": "reachable",
@@ -33,8 +33,8 @@
           "new_unique": 0
         },
         "Bizmandu": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Artha Sarokar": {
           "status": "reachable",
@@ -106,7 +106,7 @@
         },
         "SEBON": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 1
         }
       }
     },
