@@ -1,8 +1,8 @@
 {
-  "checked_at": "2026-12-23T18:56:26.751348+00:00",
+  "checked_at": "2026-12-23T19:51:22.582170+00:00",
   "languages": {
     "en": {
-      "count": 4966,
+      "count": 4967,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
@@ -106,7 +106,7 @@
         },
         "SEBON": {
           "status": "reachable",
-          "new_unique": 3
+          "new_unique": 0
         }
       }
     },
@@ -142,8 +142,8 @@
           "new_unique": 0
         },
         "Bizmandu": {
-          "status": "reachable",
-          "new_unique": 0
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
         },
         "Artha Sarokar": {
           "status": "reachable",
