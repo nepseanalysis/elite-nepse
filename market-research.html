@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sector Market Research · NEPSE V12.0</title>
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+<header class="masthead">
+<div class="wrap masthead-inner">
+<a class="brand" href="index.html">NEPSE Fundamentals · V12.0</a>
+<nav aria-label="Main navigation"><a href="index.html">Back to Fundamentals</a></nav>
+</div>
+</header>
+<main class="wrap">
+<h1 class="page-heading">Sector Market Research</h1>
+<section id="market-research" aria-labelledby="market-title">
+<div class="section-head">
+<h2 id="market-title">Stock screener</h2>
+<div class="filters">
+<label>Sector<select id="market-sector" disabled></select></label>
+<label>View<select id="market-view">
+<option value="performance">Stock performance</option>
+<option value="active">Most active stocks</option>
+<option value="swing">Swing momentum</option>
+<option value="pressure">Aggressive buying proxy</option>
+<option value="broker">Broker favourites</option>
+</select></label>
+</div>
+</div>
+<div class="filters" id="broker-controls" hidden>
+<label>Floorsheet CSV<input id="market-floorsheet" type="file" accept=".csv,text/csv"></label>
+<label>Broker<select id="market-broker" disabled></select></label>
+</div>
+<p id="market-status" role="status">Loading sector data…</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Sector market results">
+<table><thead id="market-head"></thead><tbody id="market-rows"></tbody></table>
+</div>
+</section>
+</main>
+<script src="scripts/parse-csv.js" defer></script>
+<script src="scripts/sector-market.js" defer></script>
+</body>
+</html>

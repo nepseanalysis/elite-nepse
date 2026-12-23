@@ -3,6 +3,10 @@ on:
   push:
     paths:
       - index.html
+      - market-research.html
+      - dashboard.css
+      - scripts/parse-csv.js
+      - scripts/sector-market.js
       - _config.yml
       - scripts/sector-rankings.js
       - scripts/test_website_static.cjs
