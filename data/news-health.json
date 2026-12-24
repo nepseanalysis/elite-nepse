@@ -1,8 +1,8 @@
 {
-  "checked_at": "2026-12-24T14:28:16.592284+00:00",
+  "checked_at": "2026-12-24T15:27:50.917900+00:00",
   "languages": {
     "en": {
-      "count": 5054,
+      "count": 5057,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
@@ -30,7 +30,7 @@
         },
         "Share Hub": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 3
         },
         "Bizmandu": {
           "status": "reachable",
@@ -69,8 +69,8 @@
           "new_unique": 0
         },
         "Banking Khabar": {
-          "status": "reachable",
-          "new_unique": 0
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
         },
         "Aarthik News": {
           "status": "reachable",
@@ -90,7 +90,7 @@
         },
         "Onlinekhabar": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Kantipur": {
           "status": "reachable",
