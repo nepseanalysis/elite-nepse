@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-24T10:32:08.670225+00:00",
+  "checked_at": "2026-12-24T11:26:19.999564+00:00",
   "languages": {
     "en": {
-      "count": 5044,
+      "count": 5049,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 1
         },
         "Mero Lagani": {
           "status": "reachable",
@@ -30,7 +30,7 @@
         },
         "Share Hub": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 3
         },
         "Bizmandu": {
           "status": "reachable",
@@ -50,7 +50,7 @@
         },
         "Financial Notices": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Bizpati": {
           "status": "reachable",
