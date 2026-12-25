@@ -1,8 +1,8 @@
 {
-  "checked_at": "2026-12-25T04:34:06.882373+00:00",
+  "checked_at": "2026-12-25T05:31:58.481024+00:00",
   "languages": {
     "en": {
-      "count": 5148,
+      "count": 5152,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
@@ -10,7 +10,7 @@
         },
         "Mero Lagani": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 2
         },
         "Nepse Alpha": {
           "status": "reachable",
@@ -50,7 +50,7 @@
         },
         "Financial Notices": {
           "status": "reachable",
-          "new_unique": 2
+          "new_unique": 0
         },
         "Bizpati": {
           "status": "reachable",
@@ -73,8 +73,8 @@
           "new_unique": 0
         },
         "Aarthik News": {
-          "status": "reachable",
-          "new_unique": 0
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
         },
         "Corporate Nepal": {
           "status": "reachable",
