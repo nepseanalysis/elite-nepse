@@ -1,16 +1,16 @@
 {
-  "checked_at": "2026-12-25T21:18:32.103734+00:00",
+  "checked_at": "2026-12-25T22:16:24.713873+00:00",
   "languages": {
     "en": {
-      "count": 5208,
+      "count": 5211,
       "publishers": {
         "ShareSansar": {
-          "status": "reachable",
-          "new_unique": 1
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
         },
         "Mero Lagani": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 2
         },
         "Nepse Alpha": {
           "status": "reachable",
@@ -29,8 +29,8 @@
           "new_unique": 0
         },
         "Share Hub": {
-          "status": "reachable",
-          "new_unique": 1
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
         },
         "Bizmandu": {
           "status": "reachable",
