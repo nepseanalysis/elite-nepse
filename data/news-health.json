@@ -1,24 +1,24 @@
 {
-  "checked_at": "2026-12-25T00:12:48.049998+00:00",
+  "checked_at": "2026-12-25T01:17:53.935125+00:00",
   "languages": {
     "en": {
-      "count": 5125,
+      "count": 5133,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
-          "new_unique": 17
+          "new_unique": 0
         },
         "Mero Lagani": {
           "status": "reachable",
-          "new_unique": 4
+          "new_unique": 3
         },
         "Nepse Alpha": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Nepal Stock Exchange": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Chukul": {
           "status": "reachable",
@@ -30,7 +30,7 @@
         },
         "Share Hub": {
           "status": "reachable",
-          "new_unique": 6
+          "new_unique": 4
         },
         "Bizmandu": {
           "status": "reachable",
@@ -38,7 +38,7 @@
         },
         "Artha Sarokar": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Arthapath": {
           "status": "reachable",
@@ -46,11 +46,11 @@
         },
         "Clickmandu": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Financial Notices": {
           "status": "reachable",
-          "new_unique": 4
+          "new_unique": 1
         },
         "Bizpati": {
           "status": "reachable",
@@ -86,7 +86,7 @@
         },
         "Insurance Khabar": {
           "status": "reachable",
-          "new_unique": 2
+          "new_unique": 0
         },
         "Onlinekhabar": {
           "status": "reachable",
@@ -159,7 +159,7 @@
         },
         "Financial Notices": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Bizpati": {
           "status": "reachable",
