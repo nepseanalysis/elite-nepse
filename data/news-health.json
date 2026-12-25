@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-25T07:48:25.959614+00:00",
+  "checked_at": "2026-12-25T08:56:09.707990+00:00",
   "languages": {
     "en": {
-      "count": 5164,
+      "count": 5166,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
-          "new_unique": 3
+          "new_unique": 1
         },
         "Mero Lagani": {
           "status": "reachable",
@@ -30,7 +30,7 @@
         },
         "Share Hub": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 2
         },
         "Bizmandu": {
           "status": "reachable",
@@ -90,7 +90,7 @@
         },
         "Onlinekhabar": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 1
         },
         "Kantipur": {
           "status": "reachable",
@@ -98,7 +98,7 @@
         },
         "Kathmandu Post": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Nepal Rastra Bank": {
           "status": "reachable",
@@ -111,7 +111,7 @@
       }
     },
     "ne": {
-      "count": 77,
+      "count": 78,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
@@ -211,7 +211,7 @@
         },
         "Nepal Rastra Bank": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 1
         },
         "SEBON": {
           "status": "reachable",
