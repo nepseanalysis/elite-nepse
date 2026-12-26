@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-26T17:41:30.599861+00:00",
+  "checked_at": "2026-12-26T18:11:15.277022+00:00",
   "languages": {
     "en": {
       "count": 5232,
       "publishers": {
         "ShareSansar": {
-          "status": "reachable",
-          "new_unique": 0
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
         },
         "Mero Lagani": {
           "status": "reachable",
@@ -17,8 +17,8 @@
           "new_unique": 0
         },
         "Nepal Stock Exchange": {
-          "status": "reachable",
-          "new_unique": 0
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
         },
         "Chukul": {
           "status": "reachable",
@@ -150,24 +150,24 @@
           "new_unique": 0
         },
         "Arthapath": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Clickmandu": {
           "status": "reachable",
           "new_unique": 0
         },
         "Financial Notices": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Bizpati": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Bikash News": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Arthasansar": {
           "status": "reachable",
@@ -186,16 +186,16 @@
           "new_unique": 0
         },
         "Corporate Nepal": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Corporate Khabar": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Insurance Khabar": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Onlinekhabar": {
           "status": "reachable",
