@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-26T08:48:28.168823+00:00",
+  "checked_at": "2026-12-26T09:43:20.467531+00:00",
   "languages": {
     "en": {
       "count": 5214,
@@ -10,7 +10,7 @@
         },
         "Mero Lagani": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Nepse Alpha": {
           "status": "reachable",
@@ -38,7 +38,7 @@
         },
         "Artha Sarokar": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Arthapath": {
           "status": "reachable",
