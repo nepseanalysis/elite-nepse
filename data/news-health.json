@@ -1,24 +1,24 @@
 {
-  "checked_at": "2026-12-25T23:14:08.101647+00:00",
+  "checked_at": "2026-12-26T00:10:00.394978+00:00",
   "languages": {
     "en": {
-      "count": 5212,
+      "count": 5228,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 2
         },
         "Mero Lagani": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 2
         },
         "Nepse Alpha": {
           "status": "reachable",
           "new_unique": 0
         },
         "Nepal Stock Exchange": {
-          "status": "reachable",
-          "new_unique": 0
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
         },
         "Chukul": {
           "status": "reachable",
@@ -30,11 +30,11 @@
         },
         "Share Hub": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 7
         },
         "Bizmandu": {
-          "status": "reachable",
-          "new_unique": 0
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
         },
         "Artha Sarokar": {
           "status": "reachable",
@@ -50,7 +50,7 @@
         },
         "Financial Notices": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 4
         },
         "Bizpati": {
           "status": "reachable",
@@ -94,7 +94,7 @@
         },
         "Kantipur": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 1
         },
         "Kathmandu Post": {
           "status": "reachable",
