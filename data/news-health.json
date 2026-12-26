@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-26T14:14:25.479296+00:00",
+  "checked_at": "2026-12-26T15:11:41.234095+00:00",
   "languages": {
     "en": {
-      "count": 5218,
+      "count": 5219,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Mero Lagani": {
           "status": "reachable",
@@ -18,7 +18,7 @@
         },
         "Nepal Stock Exchange": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Chukul": {
           "status": "reachable",
@@ -98,7 +98,7 @@
         },
         "Kathmandu Post": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 1
         },
         "Nepal Rastra Bank": {
           "status": "reachable",
@@ -118,8 +118,8 @@
           "new_unique": 0
         },
         "Mero Lagani": {
-          "status": "reachable",
-          "new_unique": 0
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
         },
         "Nepse Alpha": {
           "status": "reachable",
@@ -142,8 +142,8 @@
           "new_unique": 0
         },
         "Bizmandu": {
-          "status": "reachable",
-          "new_unique": 0
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
         },
         "Artha Sarokar": {
           "status": "reachable",
@@ -154,12 +154,12 @@
           "new_unique": 0
         },
         "Clickmandu": {
-          "status": "reachable",
-          "new_unique": 0
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
         },
         "Financial Notices": {
-          "status": "reachable",
-          "new_unique": 0
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
         },
         "Bizpati": {
           "status": "reachable",
@@ -170,8 +170,8 @@
           "new_unique": 0
         },
         "Arthasansar": {
-          "status": "reachable",
-          "new_unique": 0
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
         },
         "Aarthik Abhiyan": {
           "status": "reachable",
@@ -182,8 +182,8 @@
           "new_unique": 0
         },
         "Aarthik News": {
-          "status": "reachable",
-          "new_unique": 0
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
         },
         "Corporate Nepal": {
           "status": "reachable",
@@ -214,8 +214,8 @@
           "new_unique": 0
         },
         "SEBON": {
-          "status": "reachable",
-          "new_unique": 0
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
         }
       }
     }
