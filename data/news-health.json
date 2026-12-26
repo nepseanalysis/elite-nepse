@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-26T18:11:15.277022+00:00",
+  "checked_at": "2026-12-26T18:52:53.132026+00:00",
   "languages": {
     "en": {
       "count": 5232,
       "publishers": {
         "ShareSansar": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Mero Lagani": {
           "status": "reachable",
@@ -17,8 +17,8 @@
           "new_unique": 0
         },
         "Nepal Stock Exchange": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Chukul": {
           "status": "reachable",
