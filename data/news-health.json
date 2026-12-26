@@ -1,16 +1,16 @@
 {
-  "checked_at": "2026-12-26T04:51:33.946486+00:00",
+  "checked_at": "2026-12-26T05:46:29.605847+00:00",
   "languages": {
     "en": {
-      "count": 5232,
+      "count": 5234,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 2
         },
         "Mero Lagani": {
           "status": "reachable",
-          "new_unique": 2
+          "new_unique": 0
         },
         "Nepse Alpha": {
           "status": "reachable",
