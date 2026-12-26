@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-26T06:59:10.428652+00:00",
+  "checked_at": "2026-12-26T07:58:10.782227+00:00",
   "languages": {
     "en": {
       "count": 5236,
@@ -30,7 +30,7 @@
         },
         "Share Hub": {
           "status": "reachable",
-          "new_unique": 2
+          "new_unique": 0
         },
         "Bizmandu": {
           "status": "reachable",
