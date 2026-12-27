@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-27T19:42:14.809133+00:00",
+  "checked_at": "2026-12-27T20:12:09.350651+00:00",
   "languages": {
     "en": {
       "count": 5305,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
-          "new_unique": 3
+          "new_unique": 0
         },
         "Mero Lagani": {
           "status": "reachable",
