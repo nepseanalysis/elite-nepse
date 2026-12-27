@@ -1,16 +1,16 @@
 {
-  "checked_at": "2026-12-27T09:44:55.995606+00:00",
+  "checked_at": "2026-12-27T10:41:32.579163+00:00",
   "languages": {
     "en": {
-      "count": 5293,
+      "count": 5295,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 1
         },
         "Mero Lagani": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 1
         },
         "Nepse Alpha": {
           "status": "reachable",
@@ -30,11 +30,11 @@
         },
         "Share Hub": {
           "status": "reachable",
-          "new_unique": 2
+          "new_unique": 0
         },
         "Bizmandu": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Artha Sarokar": {
           "status": "reachable",
