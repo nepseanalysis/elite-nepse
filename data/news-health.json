@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-28T17:27:02.138475+00:00",
+  "checked_at": "2026-12-28T18:22:05.998839+00:00",
   "languages": {
     "en": {
-      "count": 5403,
+      "count": 5404,
       "publishers": {
         "ShareSansar": {
-          "status": "reachable",
-          "new_unique": 0
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
         },
         "Mero Lagani": {
           "status": "reachable",
@@ -21,8 +21,8 @@
           "new_unique": 0
         },
         "Chukul": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Bizshala": {
           "status": "reachable",
@@ -114,8 +114,8 @@
       "count": 82,
       "publishers": {
         "ShareSansar": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 0
         },
         "Mero Lagani": {
           "status": "reachable",
