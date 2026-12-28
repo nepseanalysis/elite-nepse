@@ -1,16 +1,16 @@
 {
-  "checked_at": "2026-12-28T22:18:55.308123+00:00",
+  "checked_at": "2026-12-28T23:22:17.860284+00:00",
   "languages": {
     "en": {
-      "count": 5421,
+      "count": 5422,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
-          "new_unique": 2
+          "new_unique": 0
         },
         "Mero Lagani": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Nepse Alpha": {
           "status": "reachable",
@@ -38,7 +38,7 @@
         },
         "Artha Sarokar": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Arthapath": {
           "status": "reachable",
@@ -98,11 +98,11 @@
         },
         "Kathmandu Post": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Nepal Rastra Bank": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "SEBON": {
           "status": "reachable",
