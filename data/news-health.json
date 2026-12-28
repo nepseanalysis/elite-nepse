@@ -1,8 +1,8 @@
 {
-  "checked_at": "2026-12-28T19:29:05.618421+00:00",
+  "checked_at": "2026-12-28T20:17:14.317109+00:00",
   "languages": {
     "en": {
-      "count": 5406,
+      "count": 5408,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
@@ -38,7 +38,7 @@
         },
         "Artha Sarokar": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Arthapath": {
           "status": "reachable",
@@ -49,8 +49,8 @@
           "new_unique": 0
         },
         "Financial Notices": {
-          "status": "reachable",
-          "new_unique": 0
+          "status": "error",
+          "message": "HTTP Error 429: Too Many Requests"
         },
         "Bizpati": {
           "status": "reachable",
@@ -70,7 +70,7 @@
         },
         "Banking Khabar": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Aarthik News": {
           "status": "reachable",
@@ -82,7 +82,7 @@
         },
         "Corporate Khabar": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 1
         },
         "Insurance Khabar": {
           "status": "reachable",
@@ -98,7 +98,7 @@
         },
         "Kathmandu Post": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 1
         },
         "Nepal Rastra Bank": {
           "status": "reachable",
