@@ -1,20 +1,20 @@
 {
-  "checked_at": "2026-12-30T01:19:08.393086+00:00",
+  "checked_at": "2026-12-30T08:38:24.665368+00:00",
   "languages": {
     "en": {
-      "count": 5563,
+      "count": 5592,
       "publishers": {
         "ShareSansar": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 9
         },
         "Mero Lagani": {
           "status": "reachable",
-          "new_unique": 5
+          "new_unique": 14
         },
         "Nepse Alpha": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 4
         },
         "Nepal Stock Exchange": {
           "status": "reachable",
@@ -22,15 +22,15 @@
         },
         "Chukul": {
           "status": "reachable",
-          "new_unique": 3
+          "new_unique": 0
         },
         "Bizshala": {
           "status": "reachable",
           "new_unique": 0
         },
         "Share Hub": {
-          "status": "error",
-          "message": "HTTP Error 429: Too Many Requests"
+          "status": "reachable",
+          "new_unique": 7
         },
         "Bizmandu": {
           "status": "reachable",
@@ -50,7 +50,7 @@
         },
         "Financial Notices": {
           "status": "reachable",
-          "new_unique": 4
+          "new_unique": 2
         },
         "Bizpati": {
           "status": "reachable",
@@ -86,23 +86,23 @@
         },
         "Insurance Khabar": {
           "status": "reachable",
-          "new_unique": 2
+          "new_unique": 0
         },
         "Onlinekhabar": {
           "status": "reachable",
-          "new_unique": 2
+          "new_unique": 3
         },
         "Kantipur": {
           "status": "reachable",
-          "new_unique": 10
+          "new_unique": 0
         },
         "Kathmandu Post": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 0
         },
         "Nepal Rastra Bank": {
           "status": "reachable",
-          "new_unique": 1
+          "new_unique": 2
         },
         "SEBON": {
           "status": "reachable",
@@ -111,7 +111,7 @@
       }
     },
     "ne": {
-      "count": 85,
+      "count": 87,
       "publishers": {
         "ShareSansar": {
           "status": "reachable",
@@ -123,7 +123,7 @@
         },
         "Nepse Alpha": {
           "status": "reachable",
-          "new_unique": 0
+          "new_unique": 2
         },
         "Nepal Stock Exchange": {
           "status": "reachable",
